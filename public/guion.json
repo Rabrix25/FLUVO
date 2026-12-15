@@ -1,0 +1,241 @@
+{
+  "titulo": "Conquista del corazón japonés",
+  "audioArchivo": "assets/narracion_guion.wav",
+  "duracionSeg": 39.44,
+  "escenas": [
+    {
+      "id": 1,
+      "etiqueta": "INTRO",
+      "rol": "introduccion",
+      "tipoVisual": "flujo_pasos",
+      "titulo": "Conquistar el corazón de una japonesa",
+      "subtitulo": "Saber que la clave está en la conexión emocional",
+      "consultaPixabay": "Conquistar corazón una",
+      "inicioSeg": 0.0,
+      "finSeg": 8.17,
+      "imagenArchivo": "assets/media/escena_1.jpg",
+      "nodos": [
+        "Comprender la importancia de",
+        "Encontrar intereses comunes ",
+        "Ser auténtico y genuino en t"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Conocer la cultura"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Crear una conexión"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "La cultura japonesa es conocida por su formalidad y respeto mutuo.",
+          "inicioSeg": 0.0,
+          "finSeg": 3.73
+        },
+        {
+          "texto": "Pero detrás de esta fachada, hay una persona que busca la conexión emocional.",
+          "inicioSeg": 3.79,
+          "finSeg": 8.01
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "etiqueta": "SITUACION",
+      "rol": "situacion",
+      "tipoVisual": "comparativa_ui",
+      "titulo": "El problema común",
+      "subtitulo": "¿Por qué es tan difícil conquistar a una japonesa?",
+      "consultaPixabay": "problema común Como",
+      "inicioSeg": 8.17,
+      "finSeg": 16.51,
+      "imagenArchivo": "assets/media/escena_2.jpg",
+      "nodos": [
+        "Pensar en la importancia de ",
+        "Encontrar formas de mostrar ",
+        "No juzgar a tu pareja por su"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Comunicación efect"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Respeto mutuo"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "La falta de conocimiento sobre la cultura japonesa puede generar malentendidos.",
+          "inicioSeg": 8.17,
+          "finSeg": 12.57
+        },
+        {
+          "texto": "La falta de autenticidad puede hacer que la conexión emocional se pierda.",
+          "inicioSeg": 12.63,
+          "finSeg": 16.35
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "etiqueta": "PASO 1",
+      "rol": "paso",
+      "tipoVisual": "checklist_accion",
+      "titulo": "Conectar emocionalmente",
+      "subtitulo": "Encontrar intereses comunes y mostrar autenticidad",
+      "consultaPixabay": "Conectar emocionalmente Como",
+      "inicioSeg": 16.51,
+      "finSeg": 22.39,
+      "imagenArchivo": "assets/media/escena_3.jpg",
+      "nodos": [
+        "Preguntar sobre los interese",
+        "Encontrar formas de mostrar ",
+        "No juzgar a tu pareja por su"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Conectar emocional"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Encontrar interese"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "Preguntar sobre los intereses y pasatiempos de tu pareja",
+          "inicioSeg": 16.51,
+          "finSeg": 19.54
+        },
+        {
+          "texto": "Mostrar autenticidad y genuino en tus acciones",
+          "inicioSeg": 19.6,
+          "finSeg": 22.23
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "etiqueta": "PASO 2",
+      "rol": "paso",
+      "tipoVisual": "flujo_pasos",
+      "titulo": "Ser auténtico",
+      "subtitulo": "No fingir ser alguien que no eres",
+      "consultaPixabay": "Ser auténtico Como",
+      "inicioSeg": 22.39,
+      "finSeg": 26.81,
+      "imagenArchivo": "assets/media/escena_4.jpg",
+      "nodos": [
+        "Encontrar formas de mostrar ",
+        "No juzgar a tu pareja por su",
+        "Ser auténtico en tus palabra"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Ser auténtico"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Mostrar vulnerabil"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "No fingir ser alguien que no eres",
+          "inicioSeg": 22.39,
+          "finSeg": 24.43
+        },
+        {
+          "texto": "Mostrar vulnerabilidad y ser genuino",
+          "inicioSeg": 24.49,
+          "finSeg": 26.65
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "etiqueta": "PASO 3",
+      "rol": "paso",
+      "tipoVisual": "stock_pix",
+      "titulo": "Mostrar respeto",
+      "subtitulo": "Encontrar formas de mostrar respeto y amabilidad",
+      "consultaPixabay": "Mostrar respeto Como",
+      "inicioSeg": 26.81,
+      "finSeg": 32.8,
+      "imagenArchivo": "assets/media/escena_5.jpg",
+      "nodos": [
+        "No juzgar a tu pareja por su",
+        "Ser auténtico en tus palabra",
+        "Mostrar respeto y amabilidad"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Mostrar respeto"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Respeto mutuo"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "Encontrar formas de mostrar respeto y amabilidad",
+          "inicioSeg": 26.81,
+          "finSeg": 29.68
+        },
+        {
+          "texto": "No juzgar a tu pareja por sus diferencias culturales",
+          "inicioSeg": 29.74,
+          "finSeg": 32.64
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "etiqueta": "CIERRE",
+      "rol": "cierre",
+      "tipoVisual": "flujo_pasos",
+      "titulo": "Mantener el resultado",
+      "subtitulo": "Consejos para mantener la conexión emocional",
+      "consultaPixabay": "Mantener resultado Como",
+      "inicioSeg": 32.8,
+      "finSeg": 39.44,
+      "imagenArchivo": "assets/media/escena_6.jpg",
+      "nodos": [
+        "Comunicarse de manera efecti",
+        "Mostrar respeto y amabilidad",
+        "Revisar y mejorar constantem"
+      ],
+      "metricas": [
+        {
+          "etiqueta": "Aspecto",
+          "valor": "Conectar emocional"
+        },
+        {
+          "etiqueta": "Meta",
+          "valor": "Mantener la conexi"
+        }
+      ],
+      "subtitulosFrases": [
+        {
+          "texto": "Mantener la conexión emocional requiere esfuerzo y dedicación.",
+          "inicioSeg": 32.8,
+          "finSeg": 36.16
+        },
+        {
+          "texto": "Comunicarse de manera efectiva y mostrar respeto mutuo",
+          "inicioSeg": 36.22,
+          "finSeg": 39.28
+        }
+      ]
+    }
+  ]
+}

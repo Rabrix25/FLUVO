@@ -1,7 +1,30 @@
-node_modules
+﻿node_modules
 dist
 .DS_Store
 .env
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Entornos virtuales y cache de Python
+.venv-voz/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Videos y medios generados / temporales
+renders/
+public/assets/*.wav
+public/assets/*.mp3
+public/assets/media/
+voz_local/*.wav
+
+# Archivos del sistema y configuracion local del editor
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
