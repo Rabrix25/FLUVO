@@ -1,44 +1,44 @@
 {
-  "titulo": "Conquista del corazón japonés",
+  "titulo": "Actualización de Fortnite: Conoce la nueva temporada",
   "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": 39.44,
+  "duracionSeg": 47.96,
   "escenas": [
     {
       "id": 1,
       "etiqueta": "INTRO",
       "rol": "introduccion",
       "tipoVisual": "flujo_pasos",
-      "titulo": "Conquistar el corazón de una japonesa",
-      "subtitulo": "Saber que la clave está en la conexión emocional",
-      "consultaPixabay": "Conquistar corazón una",
+      "titulo": "¿Qué es Fortnite y por qué es importante en la actualidad?",
+      "subtitulo": "Fortnite es un juego de disparos en primera persona que se ha vuelto muy popular entre los jóvenes",
+      "consultaPixabay": "Qué Fortnite por",
       "inicioSeg": 0.0,
-      "finSeg": 8.17,
+      "finSeg": 8.68,
       "imagenArchivo": "assets/media/escena_1.jpg",
       "nodos": [
-        "Comprender la importancia de",
-        "Encontrar intereses comunes ",
-        "Ser auténtico y genuino en t"
+        "Necesitamos actualizaciones ",
+        "Fortnite es un juego de tend",
+        "La comunidad de Fortnite es "
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Conocer la cultura"
+          "valor": "Interés en la actu"
         },
         {
           "etiqueta": "Meta",
-          "valor": "Crear una conexión"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "La cultura japonesa es conocida por su formalidad y respeto mutuo.",
+          "texto": "En Fortnite, los jugadores deben luchar por supervivencia en un entorno hostil",
           "inicioSeg": 0.0,
-          "finSeg": 3.73
+          "finSeg": 4.47
         },
         {
-          "texto": "Pero detrás de esta fachada, hay una persona que busca la conexión emocional.",
-          "inicioSeg": 3.79,
-          "finSeg": 8.01
+          "texto": "La actualidad del juego es clave para mantener a sus jugadores interesados",
+          "inicioSeg": 4.53,
+          "finSeg": 8.52
         }
       ]
     },
@@ -47,154 +47,154 @@
       "etiqueta": "SITUACION",
       "rol": "situacion",
       "tipoVisual": "comparativa_ui",
-      "titulo": "El problema común",
-      "subtitulo": "¿Por qué es tan difícil conquistar a una japonesa?",
-      "consultaPixabay": "problema común Como",
-      "inicioSeg": 8.17,
-      "finSeg": 16.51,
+      "titulo": "¿Qué pasa si no actualizamos Fortnite?",
+      "subtitulo": "La falta de actualizaciones puede hacer que los jugadores pierdan interés",
+      "consultaPixabay": "Qué pasa actualizamos",
+      "inicioSeg": 8.68,
+      "finSeg": 16.5,
       "imagenArchivo": "assets/media/escena_2.jpg",
       "nodos": [
-        "Pensar en la importancia de ",
-        "Encontrar formas de mostrar ",
-        "No juzgar a tu pareja por su"
+        "La falta de contenido nuevo ",
+        "Fortnite es un juego de tend",
+        "La actualidad del juego es c"
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Comunicación efect"
+          "valor": "Falta de contenido"
         },
         {
           "etiqueta": "Meta",
-          "valor": "Respeto mutuo"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "La falta de conocimiento sobre la cultura japonesa puede generar malentendidos.",
-          "inicioSeg": 8.17,
-          "finSeg": 12.57
+          "texto": "Sin actualizaciones, Fortnite se vuelve más monótono y predecible",
+          "inicioSeg": 8.68,
+          "finSeg": 12.63
         },
         {
-          "texto": "La falta de autenticidad puede hacer que la conexión emocional se pierda.",
-          "inicioSeg": 12.63,
-          "finSeg": 16.35
+          "texto": "Los jugadores que no se sienten satisfechos pueden abandonar el juego",
+          "inicioSeg": 12.69,
+          "finSeg": 16.34
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "PASO 1",
+      "etiqueta": "PASO",
       "rol": "paso",
       "tipoVisual": "checklist_accion",
-      "titulo": "Conectar emocionalmente",
-      "subtitulo": "Encontrar intereses comunes y mostrar autenticidad",
-      "consultaPixabay": "Conectar emocionalmente Como",
-      "inicioSeg": 16.51,
-      "finSeg": 22.39,
+      "titulo": "¿Cómo podemos hacer que Fortnite sea más atractivo?",
+      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
+      "consultaPixabay": "Cómo podemos hacer",
+      "inicioSeg": 16.5,
+      "finSeg": 23.72,
       "imagenArchivo": "assets/media/escena_3.jpg",
       "nodos": [
-        "Preguntar sobre los interese",
-        "Encontrar formas de mostrar ",
-        "No juzgar a tu pareja por su"
+        "La actualidad del juego es c",
+        "Necesitamos agregar nuevos p",
+        "Los jugadores deben tener má"
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Conectar emocional"
+          "valor": "Nuevos personajes "
         },
         {
           "etiqueta": "Meta",
-          "valor": "Encontrar interese"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Preguntar sobre los intereses y pasatiempos de tu pareja",
-          "inicioSeg": 16.51,
-          "finSeg": 19.54
+          "texto": "Necesitamos agregar nuevos personajes y entornos",
+          "inicioSeg": 16.5,
+          "finSeg": 19.43
         },
         {
-          "texto": "Mostrar autenticidad y genuino en tus acciones",
-          "inicioSeg": 19.6,
-          "finSeg": 22.23
+          "texto": "Los jugadores deben tener más opciones para personalizar sus personajes",
+          "inicioSeg": 19.49,
+          "finSeg": 23.56
         }
       ]
     },
     {
       "id": 4,
-      "etiqueta": "PASO 2",
+      "etiqueta": "PASO",
       "rol": "paso",
       "tipoVisual": "flujo_pasos",
-      "titulo": "Ser auténtico",
-      "subtitulo": "No fingir ser alguien que no eres",
-      "consultaPixabay": "Ser auténtico Como",
-      "inicioSeg": 22.39,
-      "finSeg": 26.81,
+      "titulo": "¿Cómo podemos hacer que Fortnite sea más desafiante?",
+      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
+      "consultaPixabay": "Cómo podemos hacer",
+      "inicioSeg": 23.72,
+      "finSeg": 30.41,
       "imagenArchivo": "assets/media/escena_4.jpg",
       "nodos": [
-        "Encontrar formas de mostrar ",
-        "No juzgar a tu pareja por su",
-        "Ser auténtico en tus palabra"
+        "La actualidad del juego es c",
+        "Necesitamos agregar más muro",
+        "Los jugadores deben tener má"
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Ser auténtico"
+          "valor": "Muros y obstáculos"
         },
         {
           "etiqueta": "Meta",
-          "valor": "Mostrar vulnerabil"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "No fingir ser alguien que no eres",
-          "inicioSeg": 22.39,
-          "finSeg": 24.43
+          "texto": "Necesitamos agregar más muros y obstáculos",
+          "inicioSeg": 23.72,
+          "finSeg": 26.48
         },
         {
-          "texto": "Mostrar vulnerabilidad y ser genuino",
-          "inicioSeg": 24.49,
-          "finSeg": 26.65
+          "texto": "Los jugadores deben tener más opciones para mejorar sus habilidades",
+          "inicioSeg": 26.54,
+          "finSeg": 30.25
         }
       ]
     },
     {
       "id": 5,
-      "etiqueta": "PASO 3",
+      "etiqueta": "PASO",
       "rol": "paso",
       "tipoVisual": "stock_pix",
-      "titulo": "Mostrar respeto",
-      "subtitulo": "Encontrar formas de mostrar respeto y amabilidad",
-      "consultaPixabay": "Mostrar respeto Como",
-      "inicioSeg": 26.81,
-      "finSeg": 32.8,
+      "titulo": "¿Cómo podemos hacer que Fortnite sea más accesible?",
+      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
+      "consultaPixabay": "Cómo podemos hacer",
+      "inicioSeg": 30.41,
+      "finSeg": 38.21,
       "imagenArchivo": "assets/media/escena_5.jpg",
       "nodos": [
-        "No juzgar a tu pareja por su",
-        "Ser auténtico en tus palabra",
-        "Mostrar respeto y amabilidad"
+        "La actualidad del juego es c",
+        "Necesitamos agregar más opci",
+        "Los jugadores deben tener má"
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Mostrar respeto"
+          "valor": "Opciones de person"
         },
         {
           "etiqueta": "Meta",
-          "valor": "Respeto mutuo"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Encontrar formas de mostrar respeto y amabilidad",
-          "inicioSeg": 26.81,
-          "finSeg": 29.68
+          "texto": "Necesitamos agregar más opciones para personalizar los personajes",
+          "inicioSeg": 30.41,
+          "finSeg": 34.27
         },
         {
-          "texto": "No juzgar a tu pareja por sus diferencias culturales",
-          "inicioSeg": 29.74,
-          "finSeg": 32.64
+          "texto": "Los jugadores deben tener más opciones para mejorar sus habilidades",
+          "inicioSeg": 34.33,
+          "finSeg": 38.05
         }
       ]
     },
@@ -203,37 +203,37 @@
       "etiqueta": "CIERRE",
       "rol": "cierre",
       "tipoVisual": "flujo_pasos",
-      "titulo": "Mantener el resultado",
-      "subtitulo": "Consejos para mantener la conexión emocional",
-      "consultaPixabay": "Mantener resultado Como",
-      "inicioSeg": 32.8,
-      "finSeg": 39.44,
+      "titulo": "¿Cómo podemos mantener la actualidad de Fortnite?",
+      "subtitulo": "Un resumen de los pasos prácticos para mantener a los jugadores interesados",
+      "consultaPixabay": "Cómo podemos mantener",
+      "inicioSeg": 38.21,
+      "finSeg": 47.96,
       "imagenArchivo": "assets/media/escena_6.jpg",
       "nodos": [
-        "Comunicarse de manera efecti",
-        "Mostrar respeto y amabilidad",
-        "Revisar y mejorar constantem"
+        "La actualidad del juego es c",
+        "Necesitamos agregar nuevos p",
+        "Los jugadores deben tener má"
       ],
       "metricas": [
         {
           "etiqueta": "Aspecto",
-          "valor": "Conectar emocional"
+          "valor": "La actualidad del "
         },
         {
           "etiqueta": "Meta",
-          "valor": "Mantener la conexi"
+          "valor": "Mantener a los jug"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Mantener la conexión emocional requiere esfuerzo y dedicación.",
-          "inicioSeg": 32.8,
-          "finSeg": 36.16
+          "texto": "La actualidad del juego es clave para mantener a sus jugadores",
+          "inicioSeg": 38.21,
+          "finSeg": 41.51
         },
         {
-          "texto": "Comunicarse de manera efectiva y mostrar respeto mutuo",
-          "inicioSeg": 36.22,
-          "finSeg": 39.28
+          "texto": "Necesitamos agregar nuevos personajes y entornos, y más opciones para personalizar y mejorar las habilidades",
+          "inicioSeg": 41.57,
+          "finSeg": 47.8
         }
       ]
     }

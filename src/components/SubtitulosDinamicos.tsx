@@ -5,6 +5,28 @@ import { GuionConfig } from "../guionData";
 
 const guion = guionRaw as GuionConfig;
 
+const PALABRAS_CLAVE = new Set([
+  "no",
+  "si",
+  "sí",
+  "clave",
+  "real",
+  "mejor",
+  "peor",
+  "paso",
+  "pasos",
+  "flujo",
+  "sistema",
+  "control",
+  "visual",
+  "simple",
+  "claro",
+]);
+
+function limpiarPalabra(palabra: string): string {
+  return palabra.toLowerCase().replace(/[.,;:!?¿¡"()]/g, "");
+}
+
 export const SubtitulosDinamicos: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -19,51 +41,71 @@ export const SubtitulosDinamicos: React.FC = () => {
 
   const entrada = interpolate(
     tiempoActual,
-    [activa.inicioSeg, activa.inicioSeg + 0.16],
+    [activa.inicioSeg, activa.inicioSeg + 0.12],
     [0, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
   const salida = interpolate(
     tiempoActual,
-    [activa.finSeg - 0.14, activa.finSeg],
+    [activa.finSeg - 0.12, activa.finSeg],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
   const visibilidad = Math.min(entrada, salida);
+  const palabras = activa.texto.trim().split(/\s+/).filter(Boolean);
 
   return (
     <div
       style={{
         position: "absolute",
-        bottom: 220,
-        width: "100%",
+        top: 84,
+        left: 0,
+        right: 0,
         display: "flex",
         justifyContent: "center",
-        padding: "0 52px",
+        padding: "0 48px",
         boxSizing: "border-box",
         pointerEvents: "none",
+        zIndex: 15,
       }}
     >
       <div
         style={{
           opacity: visibilidad,
-          transform: `translateY(${interpolate(visibilidad, [0, 1], [14, 0])}px) scale(${interpolate(visibilidad, [0, 1], [0.96, 1])})`,
-          backgroundColor: "rgba(20, 16, 13, 0.90)",
-          border: "1.5px solid rgba(243, 213, 165, 0.45)",
-          color: "#FFF9F0",
-          fontSize: 38,
-          fontWeight: 700,
-          lineHeight: 1.32,
+          transform: `translateY(${interpolate(visibilidad, [0, 1], [-8, 0])}px)`,
+          maxWidth: 960,
           textAlign: "center",
-          padding: "22px 34px",
-          borderRadius: 24,
-          boxShadow: "0 16px 38px rgba(0, 0, 0, 0.42)",
-          maxWidth: 940,
+          fontSize: 40,
+          fontWeight: 800,
+          lineHeight: 1.24,
+          letterSpacing: 0.6,
+          textTransform: "uppercase",
+          textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          columnGap: 12,
+          rowGap: 4,
         }}
       >
-        {activa.texto}
+        {palabras.map((palabra, index) => {
+          const limpia = limpiarPalabra(palabra);
+          const esDestacada =
+            PALABRAS_CLAVE.has(limpia) || /\d/.test(limpia) || limpia.length >= 8;
+
+          return (
+            <span
+              key={`${palabra}-${index}`}
+              style={{
+                color: esDestacada ? "#F3C64F" : "#F6F7FA",
+              }}
+            >
+              {palabra}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
