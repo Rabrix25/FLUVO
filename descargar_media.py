@@ -40,7 +40,7 @@ def limpiar_consulta_fallback() -> str:
         p for p in re.sub(r"[^\w\sáéíóúñÁÉÍÓÚÑ]", " ", tema_general, flags=re.UNICODE).split()
         if len(p) > 2 and p.lower() not in STOPWORDS_URL
     ]
-    return " ".join(palabras[:3]) or "desk workspace"
+    return " ".join(palabras[:3]) or "space galaxy"
 
 def limpiar_consulta(texto: str) -> str:
     sin_urls = re.sub(r"https?://\S+", " ", str(texto or ""))
@@ -51,51 +51,84 @@ def limpiar_consulta(texto: str) -> str:
     ]
     return " ".join(palabras[:4]) or limpiar_consulta_fallback()
 
+def buscar_hits_pixabay(query: str, lang: str = "es", per_page: int = 15) -> list[dict]:
+    params_dict = {
+        "key": api_key,
+        "q": query,
+        "image_type": "photo",
+        "per_page": per_page,
+        "safesearch": "true",
+    }
+    if lang:
+        params_dict["lang"] = lang
+    url = f"https://pixabay.com/api/?{urllib.parse.urlencode(params_dict)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "FLUVO-Studio/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data.get("hits") or []
+
+def elegir_hit_nuevo(hits: list[dict], ids_usados: set, urls_usadas: set) -> dict | None:
+    for hit in hits:
+        hit_id = hit.get("id")
+        img_url = str(hit.get("largeImageURL") or hit.get("webformatURL") or "").strip()
+        if not img_url.startswith(("http://", "https://")):
+            continue
+        if (hit_id is not None and hit_id in ids_usados) or img_url in urls_usadas:
+            continue
+        return hit
+    return None
+
 archivos_activos = set()
+ids_usados = set()
+urls_usadas = set()
+consulta_fb = limpiar_consulta_fallback()
 
 for idx, escena in enumerate(escenas, start=1):
     base_consulta = escena.get("consultaPixabay") or f"{escena.get('titulo', '')} {tema_general}"
     consulta = limpiar_consulta(base_consulta)
-    params = urllib.parse.urlencode({
-        "key": api_key,
-        "q": consulta,
-        "lang": "es",
-        "image_type": "photo",
-        "per_page": 5,
-        "safesearch": "true",
-    })
-    url = f"https://pixabay.com/api/?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": "MiEditorAutomatico/1.0"})
 
     imagen_relativa = escena.get("imagenArchivo", "")
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        hits = data.get("hits") or []
-        if not hits and consulta != limpiar_consulta_fallback():
-            params_fb = urllib.parse.urlencode({
-                "key": api_key,
-                "q": limpiar_consulta_fallback(),
-                "image_type": "photo",
-                "per_page": 5,
-                "safesearch": "true",
-            })
-            with urllib.request.urlopen(f"https://pixabay.com/api/?{params_fb}", timeout=20) as resp_fb:
-                hits = (json.loads(resp_fb.read().decode("utf-8")).get("hits") or [])
+    hit_elegido = None
 
-        if hits:
-            img_url = str(hits[0].get("largeImageURL") or hits[0].get("webformatURL") or "").strip()
-            if img_url.startswith("http://") or img_url.startswith("https://"):
-                ext = Path(urllib.parse.urlparse(img_url).path).suffix.lower()
-                if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
-                    ext = ".jpg"
-                nombre_archivo = f"escena_{idx}{ext}"
-                destino = media_dir / nombre_archivo
-                img_req = urllib.request.Request(img_url, headers={"User-Agent": "MiEditorAutomatico/1.0"})
-                with urllib.request.urlopen(img_req, timeout=30) as img_resp:
-                    destino.write_bytes(img_resp.read())
-                imagen_relativa = f"assets/media/{nombre_archivo}"
-                print(f"Escena {idx}: descargada '{imagen_relativa}' para '{consulta}'")
+    try:
+        # 1) Intento principal en español
+        hits = buscar_hits_pixabay(consulta, lang="es", per_page=15)
+        hit_elegido = elegir_hit_nuevo(hits, ids_usados, urls_usadas)
+
+        # 2) Si no hay hits nuevos, intenta misma consulta sin restringir idioma
+        if not hit_elegido:
+            hits_intl = buscar_hits_pixabay(consulta, lang="", per_page=15)
+            hit_elegido = elegir_hit_nuevo(hits_intl, ids_usados, urls_usadas)
+
+        # 3) Fallback al tema general en español
+        if not hit_elegido and consulta != consulta_fb:
+            hits_fb = buscar_hits_pixabay(consulta_fb, lang="es", per_page=15)
+            hit_elegido = elegir_hit_nuevo(hits_fb, ids_usados, urls_usadas)
+
+        # 4) Último fallback: tema general sin filtro de idioma
+        if not hit_elegido and consulta != consulta_fb:
+            hits_fb_intl = buscar_hits_pixabay(consulta_fb, lang="", per_page=15)
+            hit_elegido = elegir_hit_nuevo(hits_fb_intl, ids_usados, urls_usadas)
+
+        if hit_elegido:
+            img_url = str(hit_elegido.get("largeImageURL") or hit_elegido.get("webformatURL") or "").strip()
+            hit_id = hit_elegido.get("id")
+            if hit_id is not None:
+                ids_usados.add(hit_id)
+            urls_usadas.add(img_url)
+
+            ext = Path(urllib.parse.urlparse(img_url).path).suffix.lower()
+            if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
+                ext = ".jpg"
+            nombre_archivo = f"escena_{idx}{ext}"
+            destino = media_dir / nombre_archivo
+            img_req = urllib.request.Request(img_url, headers={"User-Agent": "FLUVO-Studio/1.0"})
+            with urllib.request.urlopen(img_req, timeout=30) as img_resp:
+                destino.write_bytes(img_resp.read())
+            imagen_relativa = f"assets/media/{nombre_archivo}"
+            print(f"Escena {idx}: descargada '{imagen_relativa}' (id={hit_id}) para '{consulta}'")
+        else:
+            print(f"Escena {idx}: sin foto nueva disponible para '{consulta}'")
     except Exception as exc:
         print(f"Escena {idx}: aviso al descargar para '{consulta}': {exc}")
 
