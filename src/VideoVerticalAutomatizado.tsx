@@ -11,8 +11,7 @@ import {
 } from "remotion";
 import guionRaw from "../public/guion.json";
 import { GuionConfig } from "./guionData";
-import { EscenaIlustrada } from "./components/EscenaIlustrada";
-import { TarjetaEditorial } from "./components/TarjetaEditorial";
+import { MotorVisualGuion } from "./components/MotorVisualGuion";
 import { SubtitulosDinamicos } from "./components/SubtitulosDinamicos";
 
 const guion = guionRaw as GuionConfig;
@@ -25,12 +24,40 @@ export const VideoVerticalAutomatizado: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: "linear-gradient(160deg, #F6EFE4 0%, #E7D8C3 100%)",
+        background:
+          "radial-gradient(circle at 50% 34%, #151821 0%, #0B0D12 58%, #07080B 100%)",
         fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         overflow: "hidden",
+        color: "#F4F6FA",
       }}
     >
       <Audio src={staticFile(guion.audioArchivo)} />
+
+      {/* Horizonte sutil y reflejo tenue */}
+      <div
+        style={{
+          position: "absolute",
+          left: "8%",
+          right: "8%",
+          top: "74%",
+          height: 1,
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.14) 22%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.14) 78%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: "74%",
+          height: "26%",
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(11,13,18,0.65) 45%, #07080B 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
       {guion.escenas.map((escena, idx) => {
         const from = Math.round(escena.inicioSeg * fps);
@@ -46,20 +73,20 @@ export const VideoVerticalAutomatizado: React.FC = () => {
         const zoom = interpolate(
           t,
           [0, 1],
-          idx % 2 === 0 ? [1.04, 1.15] : [1.14, 1.03]
+          idx % 2 === 0 ? [1.02, 1.09] : [1.08, 1.02]
         );
         const moverX = interpolate(
           t,
           [0, 1],
-          idx % 2 === 0 ? [-18, 18] : [18, -18]
+          idx % 2 === 0 ? [-10, 10] : [10, -10]
         );
         const moverY = interpolate(
           t,
           [0, 1],
-          idx % 3 === 0 ? [-12, 12] : [12, -12]
+          idx % 3 === 0 ? [-6, 6] : [6, -6]
         );
 
-        const opacidadEntrada = interpolate(localFrame, [0, 8], [0, 1], {
+        const opacidadEntrada = interpolate(localFrame, [0, 10], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
@@ -74,8 +101,10 @@ export const VideoVerticalAutomatizado: React.FC = () => {
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    filter: esStockPrincipal ? "none" : "blur(8px) brightness(0.92)",
-                    opacity: esStockPrincipal ? 1 : 0.2,
+                    filter: esStockPrincipal
+                      ? "brightness(0.55) contrast(1.05)"
+                      : "blur(10px) brightness(0.35)",
+                    opacity: esStockPrincipal ? 0.55 : 0.16,
                     transform: `scale(${zoom}) translate3d(${moverX}px, ${moverY}px, 0)`,
                   }}
                 />
@@ -84,8 +113,8 @@ export const VideoVerticalAutomatizado: React.FC = () => {
               <AbsoluteFill
                 style={{
                   background: esStockPrincipal
-                    ? "linear-gradient(180deg, rgba(16,14,12,0.34) 0%, rgba(16,14,12,0.16) 52%, rgba(16,14,12,0.68) 100%)"
-                    : "radial-gradient(circle at 50% 25%, rgba(255,250,242,0.62) 0%, rgba(224,206,182,0.72) 100%)",
+                    ? "linear-gradient(180deg, rgba(8,9,13,0.72) 0%, rgba(8,9,13,0.42) 48%, rgba(8,9,13,0.86) 100%)"
+                    : "radial-gradient(circle at 50% 45%, rgba(20,24,33,0.15) 0%, rgba(8,9,13,0.78) 100%)",
                 }}
               />
 
@@ -93,38 +122,35 @@ export const VideoVerticalAutomatizado: React.FC = () => {
                 style={{
                   justifyContent: "center",
                   alignItems: "center",
-                  padding: "0 46px",
-                  paddingBottom: 175,
+                  padding: "230px 48px 140px",
                 }}
               >
-                {esStockPrincipal ? (
-                  <TarjetaEditorial escena={escena} />
-                ) : (
-                  <EscenaIlustrada escena={escena} />
-                )}
+                <MotorVisualGuion escena={escena} />
               </AbsoluteFill>
             </AbsoluteFill>
           </Sequence>
         );
       })}
 
+      {/* Barra de progreso discreta arriba */}
       <div
         style={{
           position: "absolute",
-          top: 64,
-          left: 64,
-          right: 64,
-          height: 8,
-          backgroundColor: "rgba(35, 29, 24, 0.16)",
+          top: 52,
+          left: 56,
+          right: 56,
+          height: 5,
+          backgroundColor: "rgba(255, 255, 255, 0.12)",
           borderRadius: 99,
           overflow: "hidden",
+          zIndex: 20,
         }}
       >
         <div
           style={{
             width: `${progresoTotal}%`,
             height: "100%",
-            backgroundColor: "#C87D4B",
+            backgroundColor: "#E8B84B",
           }}
         />
       </div>
