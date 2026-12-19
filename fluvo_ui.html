@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLUVO Studio</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141922;
+      --panel-2: #1b2230;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef2f7;
+      --muted: #98a4b8;
+      --accent: #f3c64f;
+      --ok: #58d68d;
+      --err: #ff6b6b;
+      --container-w: 820px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(243, 198, 79, 0.11), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Splash de entrada */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #090c10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .logo-fluvo {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      background: linear-gradient(90deg, #fff8e6, var(--accent), var(--ok));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulsoLogo 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes pulsoLogo {
+      from { transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(243,198,79,0)); }
+      to { transform: scale(1.03); filter: drop-shadow(0 0 24px rgba(243,198,79,0.35)); }
+    }
+    .splash-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Barra superior limpia */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 15, 20, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar {
+      max-width: var(--container-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 28px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.14em; color: var(--accent); font-size: 0.95rem; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .header-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      opacity: 0.85;
+    }
+    .header-status.busy { color: var(--text); }
+    .header-status.busy::before {
+      background: var(--accent);
+      animation: pulsoDot 1s ease-in-out infinite alternate;
+    }
+    @keyframes pulsoDot { from { opacity: 0.35; } to { opacity: 1; } }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
+
+    .progress-wrap {
+      max-width: var(--container-w);
+      margin: 8px auto 0;
+      height: 3px;
+      background: var(--panel-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.35s ease;
+    }
+
+    /* Área de chat */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-w);
+      margin: 0 auto;
+      padding: 28px 24px 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .empty-state {
+      margin: auto 0;
+      text-align: center;
+      padding: 36px 16px;
+    }
+    .empty-state h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 700; }
+    .empty-state p { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); }
+
+    .msg {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+    .msg.user {
+      align-self: flex-end;
+      max-width: 72%;
+      background: var(--panel-2);
+      border-color: rgba(243, 198, 79, 0.35);
+    }
+    .msg-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+
+    /* Tarjeta viva de progreso estilo chat */
+    .live-card {
+      background: linear-gradient(180deg, rgba(27, 34, 48, 0.92), rgba(20, 25, 34, 0.98));
+      border: 1px solid rgba(243, 198, 79, 0.25);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .live-card.done { border-color: rgba(88, 214, 141, 0.42); }
+    .live-card.error { border-color: rgba(255, 107, 107, 0.5); }
+    .live-card.waiting { border-color: rgba(243, 198, 79, 0.55); }
+
+    .live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .live-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent);
+      animation: girar 0.85s linear infinite;
+      flex-shrink: 0;
+    }
+    .live-card.waiting .spinner {
+      animation: none;
+      border-color: var(--accent);
+      background: rgba(243, 198, 79, 0.16);
+    }
+    .live-card.done .spinner {
+      animation: none;
+      border-color: var(--ok);
+      background: rgba(88, 214, 141, 0.16);
+    }
+    .live-card.error .spinner {
+      animation: none;
+      border-color: var(--err);
+      background: rgba(255, 107, 107, 0.16);
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    .live-stage { font-weight: 700; font-size: 0.93rem; }
+    .live-sub { color: var(--muted); font-size: 0.82rem; margin-top: 1px; }
+    .live-pct {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .live-card.done .live-pct { color: var(--ok); }
+    .live-card.error .live-pct { color: var(--err); }
+
+    .live-bar-wrap {
+      height: 5px;
+      background: #0b0e14;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .live-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.35s ease;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 6px;
+    }
+    .step-chip {
+      background: rgba(12, 15, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-chip.active { border-color: var(--accent); color: var(--text); }
+    .step-chip.done { border-color: rgba(88, 214, 141, 0.45); color: var(--ok); }
+    .step-chip.err { border-color: rgba(255, 107, 107, 0.55); color: var(--err); }
+
+    /* Panel de grabación de voz propia */
+    .voice-recorder {
+      background: rgba(12, 15, 20, 0.72);
+      border: 1px solid rgba(243, 198, 79, 0.3);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .voice-script {
+      background: #090c10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #eef2f7;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .voice-controls select {
+      flex: 1;
+      min-width: 190px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+    .btn-mic {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(243, 198, 79, 0.45);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-mic.recording {
+      background: rgba(255, 107, 107, 0.18);
+      border-color: var(--err);
+      color: #ffd6d6;
+    }
+    .btn-upload {
+      background: var(--ok);
+      color: #09130d;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-upload:disabled, .btn-mic:disabled { opacity: 0.45; cursor: not-allowed; }
+    .voice-meta { font-size: 0.8rem; color: var(--muted); }
+    .voice-audio { width: 100%; height: 36px; }
+
+    details { margin-top: 2px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 0.8rem; }
+    pre {
+      margin: 6px 0 0;
+      padding: 9px;
+      background: #090c10;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      overflow-x: auto;
+      color: #c8d3e3;
+      white-space: pre-wrap;
+    }
+    video {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 13px;
+      margin: 10px auto 2px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    /* Composer inferior */
+    footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, var(--bg) 76%, transparent);
+      padding: 14px 20px 18px;
+    }
+    .composer {
+      max-width: var(--container-w);
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .composer-row { display: flex; gap: 8px; align-items: center; }
+    input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.94rem;
+      padding: 5px 4px;
+    }
+    button.send {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button.send:disabled { opacity: 0.45; cursor: not-allowed; }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .voice-modes { display: flex; align-items: center; gap: 12px; }
+    label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="logo-fluvo">FLUVO</div>
+    <button class="splash-btn" id="skipSplash">Entrar al estudio</button>
+  </div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">FLUVO</div>
+      <div class="header-actions">
+        <span class="header-status" id="headerStatus">Studio local</span>
+        <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
+      </div>
+    </div>
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main id="chat">
+    <div class="empty-state" id="emptyState">
+      <h1>¿Sobre qué será el video de hoy?</h1>
+      <p>Escribe un tema y FLUVO ejecutará el guion, medios, voz, sincronización y render en vivo.</p>
+      <div class="chips">
+        <button class="chip" data-tema="El calentamiento global">El calentamiento global</button>
+        <button class="chip" data-tema="Cómo funciona la memoria a corto plazo">Memoria a corto plazo</button>
+        <button class="chip" data-tema="Historia de los viajes espaciales">Viajes espaciales</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <form class="composer" id="form">
+      <div class="composer-row">
+        <input id="temaInput" type="text" placeholder="Sobre qué será el video de hoy..." autocomplete="off" required />
+        <button class="send" id="btnEnviar" type="submit">Crear</button>
+      </div>
+      <div class="options">
+        <div class="voice-modes" role="radiogroup" aria-label="Modo de voz">
+          <label><input type="radio" name="modoVoz" value="ia" checked /> Usar voz IA</label>
+          <label><input type="radio" name="modoVoz" value="propia" /> Usar mi propia voz</label>
+        </div>
+        <label><input type="checkbox" id="chkRender" checked /> Renderizar MP4 con Remotion</label>
+        <span id="jobHint">127.0.0.1:8000</span>
+      </div>
+    </form>
+  </footer>
+
+  <script>
+    const splash = document.getElementById("splash");
+    const cerrarSplash = () => splash.classList.add("hide");
+    document.getElementById("skipSplash").addEventListener("click", cerrarSplash);
+    setTimeout(cerrarSplash, 1500);
+
+    const chat = document.getElementById("chat");
+    const emptyState = document.getElementById("emptyState");
+    const form = document.getElementById("form");
+    const temaInput = document.getElementById("temaInput");
+    const btnEnviar = document.getElementById("btnEnviar");
+    const chkRender = document.getElementById("chkRender");
+
+    const headerStatus = document.getElementById("headerStatus");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressBar = document.getElementById("progressBar");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+
+    const ETAPAS = [
+      { key: "guion", label: "Guion" },
+      { key: "media", label: "Medios" },
+      { key: "voz", label: "Voz" },
+      { key: "sync", label: "Sincronía" },
+      { key: "render", label: "Render" },
+    ];
+
+    function getModoVoz() {
+      const sel = document.querySelector('input[name="modoVoz"]:checked');
+      return sel ? sel.value : "ia";
+    }
+
+    function setHeaderBusy(activa, texto) {
+      headerStatus.textContent = texto;
+      headerStatus.classList.toggle("busy", activa);
+      progressWrap.hidden = !activa;
+    }
+
+    btnLimpiar.addEventListener("click", () => {
+      chat.innerHTML = "";
+      chat.appendChild(emptyState);
+      btnLimpiar.hidden = true;
+      progressBar.style.width = "0%";
+      setHeaderBusy(false, "Studio local");
+    });
+
+    function addUserMsg(tema, modoVoz) {
+      if (emptyState.parentNode) emptyState.remove();
+      btnLimpiar.hidden = false;
+      const el = document.createElement("div");
+      el.className = "msg user";
+      const title = document.createElement("div");
+      title.className = "msg-title";
+      title.textContent = modoVoz === "propia" ? "Tema · Voz propia" : "Tema · Voz IA";
+      const body = document.createElement("div");
+      body.textContent = tema;
+      el.append(title, body);
+      chat.appendChild(el);
+      el.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
+    function extraerNarracionDeEscenas(escenas) {
+      if (!Array.isArray(escenas) || !escenas.length) return "";
+      return escenas
+        .map((e) => {
+          if (typeof e === "string") return e.trim();
+          const directa = (e?.narracion || e?.texto || e?.guion || e?.locucion || "").trim();
+          if (directa) return directa;
+          if (Array.isArray(e?.subtitulosFrases)) {
+            return e.subtitulosFrases
+              .map((f) => (f?.texto || "").trim())
+              .filter(Boolean)
+              .join(" ");
+          }
+          return "";
+        })
+        .filter(Boolean)
+        .join("\n\n");
+    }
+
+    function formatearGuionParaLeer(data) {
+      const limpiarTextoPlano = (texto) =>
+        texto
+          .replace(/```json|```/gi, "")
+          .replace(/^\s*(Escena\s+\d+\s*:|\[.*?\]|\*\*.*?\*\*)\s*/gim, "")
+          .trim();
+
+      const desdeEscenas = extraerNarracionDeEscenas(data.guion?.escenas);
+      if (desdeEscenas) return desdeEscenas;
+
+      if (typeof data.guion_texto === "string" && data.guion_texto.trim()) {
+        const raw = data.guion_texto.trim();
+        if (raw.startsWith("{") || raw.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(raw);
+            const escenas = Array.isArray(parsed) ? parsed : parsed?.escenas;
+            const textoJson = extraerNarracionDeEscenas(escenas);
+            if (textoJson) return textoJson;
+          } catch (_) {
+            // Si no es JSON válido, se limpia como texto plano
+          }
+        }
+        return limpiarTextoPlano(raw);
+      }
+
+      return "Lee el guion generado y graba tu narración.";
+    }
+
+    function crearGrabadoraVoz(jobId, data, onSubmitted) {
+      const box = document.createElement("div");
+      box.className = "voice-recorder";
+
+      const title = document.createElement("div");
+      title.className = "msg-title";
+      title.textContent = "Guion para grabar tu voz";
+
+      const script = document.createElement("div");
+      script.className = "voice-script";
+      script.textContent = formatearGuionParaLeer(data);
+
+      const controls = document.createElement("div");
+      controls.className = "voice-controls";
+
+      const micSelect = document.createElement("select");
+      const optDefault = document.createElement("option");
+      optDefault.value = "";
+      optDefault.textContent = "Micrófono predeterminado (permiso al grabar)";
+      micSelect.appendChild(optDefault);
+
+      const btnMic = document.createElement("button");
+      btnMic.type = "button";
+      btnMic.className = "btn-mic";
+      btnMic.textContent = "🎙 Grabar voz";
+
+      const btnSubir = document.createElement("button");
+      btnSubir.type = "button";
+      btnSubir.className = "btn-upload";
+      btnSubir.textContent = "Usar grabación y continuar";
+      btnSubir.disabled = true;
+
+      controls.append(micSelect, btnMic, btnSubir);
+
+      const meta = document.createElement("div");
+      meta.className = "voice-meta";
+      meta.textContent = "Lee a tu ritmo. Al terminar, escucha la toma o regraba antes de enviar.";
+
+      const preview = document.createElement("audio");
+      preview.className = "voice-audio";
+      preview.controls = true;
+      preview.hidden = true;
+
+      let stream = null;
+      let recorder = null;
+      let chunks = [];
+      let audioBlob = null;
+      let timerId = null;
+      let segundos = 0;
+
+      async function refrescarMicrofonos() {
+        if (!navigator.mediaDevices?.enumerateDevices) return;
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === "audioinput");
+        const prev = micSelect.value;
+        micSelect.innerHTML = "";
+        inputs.forEach((dev, idx) => {
+          const op = document.createElement("option");
+          op.value = dev.deviceId;
+          op.textContent = dev.label || `Micrófono ${idx + 1}`;
+          micSelect.appendChild(op);
+        });
+        if (prev && inputs.some((d) => d.deviceId === prev)) micSelect.value = prev;
+      }
+
+      function detenerStream() {
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+        }
+      }
+
+      btnMic.addEventListener("click", async () => {
+        if (recorder && recorder.state === "recording") {
+          recorder.stop();
+          return;
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+          meta.textContent = "Tu navegador no soporta grabación de micrófono.";
+          return;
+        }
+
+        try {
+          const constraints = {
+            audio: micSelect.value ? { deviceId: { exact: micSelect.value } } : true,
+          };
+          stream = await navigator.mediaDevices.getUserMedia(constraints);
+          await refrescarMicrofonos();
+
+          chunks = [];
+          audioBlob = null;
+          btnSubir.disabled = true;
+          preview.hidden = true;
+
+          const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+            ? "audio/webm;codecs=opus"
+            : "";
+          recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+
+          recorder.onstop = () => {
+            clearInterval(timerId);
+            btnMic.classList.remove("recording");
+            btnMic.textContent = "🎙 Regrabar";
+            detenerStream();
+
+            audioBlob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+            if (audioBlob.size > 0) {
+              preview.src = URL.createObjectURL(audioBlob);
+              preview.hidden = false;
+              btnSubir.disabled = false;
+              meta.textContent = `Grabación lista (${segundos}s). Revisa el audio o envíalo.`;
+            } else {
+              meta.textContent = "No se capturó audio. Intenta grabar de nuevo.";
+            }
+          };
+
+          segundos = 0;
+          recorder.start();
+          btnMic.classList.add("recording");
+          btnMic.textContent = "⏹ Detener grabación";
+          meta.textContent = "Grabando... 0s";
+          timerId = setInterval(() => {
+            segundos += 1;
+            meta.textContent = `Grabando... ${segundos}s`;
+          }, 1000);
+        } catch (err) {
+          detenerStream();
+          meta.textContent = `No se pudo acceder al micrófono: ${err.message}`;
+        }
+      });
+
+      btnSubir.addEventListener("click", async () => {
+        if (!audioBlob) return;
+        btnMic.disabled = true;
+        btnSubir.disabled = true;
+        micSelect.disabled = true;
+        meta.textContent = "Subiendo audio y reanudando el pipeline...";
+
+        const fd = new FormData();
+        const ext = audioBlob.type.includes("ogg") ? "ogg" : "webm";
+        fd.append("audio", audioBlob, `voz_propia_${jobId.slice(0, 8)}.${ext}`);
+
+        try {
+          const res = await fetch(`/api/jobs/${jobId}/voz`, {
+            method: "POST",
+            body: fd,
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          box.remove();
+          onSubmitted?.();
+        } catch (err) {
+          btnMic.disabled = false;
+          btnSubir.disabled = false;
+          micSelect.disabled = false;
+          meta.textContent = `Error al subir la voz: ${err.message}`;
+        }
+      });
+
+      box.append(title, script, controls, meta, preview);
+      return box;
+    }
+
+    function crearTarjetaViva(jobId, incluirRender, onResume) {
+      const card = document.createElement("div");
+      card.className = "live-card";
+
+      const top = document.createElement("div");
+      top.className = "live-top";
+
+      const left = document.createElement("div");
+      left.className = "live-left";
+      const spinner = document.createElement("div");
+      spinner.className = "spinner";
+
+      const textBox = document.createElement("div");
+      const stageEl = document.createElement("div");
+      stageEl.className = "live-stage";
+      stageEl.textContent = "Preparando pipeline...";
+      const subEl = document.createElement("div");
+      subEl.className = "live-sub";
+      subEl.textContent = "En cola para iniciar";
+      textBox.append(stageEl, subEl);
+      left.append(spinner, textBox);
+
+      const pctEl = document.createElement("div");
+      pctEl.className = "live-pct";
+      pctEl.textContent = "0%";
+      top.append(left, pctEl);
+
+      const barWrap = document.createElement("div");
+      barWrap.className = "live-bar-wrap";
+      const barEl = document.createElement("div");
+      barEl.className = "live-bar";
+      barWrap.appendChild(barEl);
+
+      const stepsGrid = document.createElement("div");
+      stepsGrid.className = "steps-grid";
+      const stepNodes = {};
+      ETAPAS.filter((s) => incluirRender || s.key !== "render").forEach((s) => {
+        const chip = document.createElement("div");
+        chip.className = "step-chip";
+        chip.textContent = `• ${s.label}`;
+        stepsGrid.appendChild(chip);
+        stepNodes[s.key] = chip;
+      });
+
+      const voiceSlot = document.createElement("div");
+
+      const logDetails = document.createElement("details");
+      logDetails.hidden = true;
+      const logSummary = document.createElement("summary");
+      logSummary.textContent = "Ver salida del guion";
+      const logPre = document.createElement("pre");
+      logDetails.append(logSummary, logPre);
+
+      const mediaSlot = document.createElement("div");
+
+      card.append(top, barWrap, stepsGrid, voiceSlot, logDetails, mediaSlot);
+      chat.appendChild(card);
+      card.scrollIntoView({ behavior: "smooth", block: "end" });
+
+      return {
+        update(data) {
+          const pct = Math.max(0, Math.min(100, Number(data.progreso ?? 0)));
+          pctEl.textContent = `${pct}%`;
+          barEl.style.width = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+
+          const etapa = data.etapa || "";
+          const metaParts = [];
+          if (data.guion) {
+            metaParts.push(`${data.guion.numEscenas ?? 0} escenas`);
+            if (data.guion.duracionSeg) metaParts.push(`${data.guion.duracionSeg}s`);
+          }
+          const extraMeta = metaParts.length ? ` · ${metaParts.join(" · ")}` : "";
+          headerStatus.textContent = `${etapa || "Proceso"} · ${pct}%${extraMeta}`;
+
+          if (data.mensaje) subEl.textContent = data.mensaje;
+
+          const activeIdx = ETAPAS.findIndex((s) => s.key === etapa);
+          ETAPAS.forEach((s, i) => {
+            const node = stepNodes[s.key];
+            if (!node) return;
+            node.className = "step-chip";
+            if (data.tipo === "completado") {
+              node.classList.add("done");
+              node.textContent = `✓ ${s.label}`;
+            } else if (data.tipo === "error" && s.key === etapa) {
+              node.classList.add("err");
+              node.textContent = `! ${s.label}`;
+            } else if (activeIdx > -1 && i < activeIdx) {
+              node.classList.add("done");
+              node.textContent = `✓ ${s.label}`;
+            } else if (s.key === etapa) {
+              node.classList.add("active");
+              node.textContent = `↻ ${s.label}`;
+            } else {
+              node.textContent = `• ${s.label}`;
+            }
+          });
+
+          if (data.tipo === "esperando_voz") {
+            card.classList.remove("done", "error");
+            card.classList.add("waiting");
+            stageEl.textContent = `Esperando tu voz${extraMeta}`;
+            headerStatus.textContent = `Esperando voz · ${pct}%`;
+            if (!voiceSlot.firstChild) {
+              voiceSlot.appendChild(crearGrabadoraVoz(jobId, data, onResume));
+            }
+          } else if (data.tipo === "guion_listo") {
+            stageEl.textContent = `Guion listo${extraMeta}`;
+            if (data.log) {
+              logPre.textContent = data.log;
+              logDetails.hidden = false;
+            }
+          } else if (data.tipo === "completado") {
+            card.classList.remove("waiting", "error");
+            card.classList.add("done");
+            voiceSlot.innerHTML = "";
+            stageEl.textContent = "Video listo";
+            if (data.video_url) {
+              mediaSlot.innerHTML = "";
+              const vid = document.createElement("video");
+              vid.controls = true;
+              vid.src = `${data.video_url}?t=${Date.now()}`;
+              mediaSlot.appendChild(vid);
+            }
+          } else if (data.tipo === "error") {
+            card.classList.remove("waiting", "done");
+            card.classList.add("error");
+            stageEl.textContent = "Error en el proceso";
+          } else if (etapa) {
+            card.classList.remove("waiting");
+            stageEl.textContent = `Procesando ${etapa}...`;
+          }
+        },
+      };
+    }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        temaInput.value = chip.dataset.tema;
+        temaInput.focus();
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tema = temaInput.value.trim();
+      if (!tema) return;
+
+      const incluirRender = chkRender.checked;
+      const modoVoz = getModoVoz();
+      btnEnviar.disabled = true;
+      temaInput.value = "";
+      addUserMsg(tema, modoVoz);
+
+      progressBar.style.width = "5%";
+      setHeaderBusy(true, "Iniciando · 5%");
+
+      let card = null;
+
+      try {
+        const res = await fetch("/api/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tema,
+            incluir_render: incluirRender,
+            modo_voz: modoVoz,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { job_id } = await res.json();
+
+        card = crearTarjetaViva(job_id, incluirRender, () => {
+          setHeaderBusy(true, "Reanudando · voz");
+        });
+
+        const es = new EventSource(`/api/jobs/${job_id}/events`);
+        es.onmessage = (ev) => {
+          const data = JSON.parse(ev.data);
+          card.update(data);
+
+          if (data.tipo === "completado") {
+            es.close();
+            btnEnviar.disabled = false;
+            setHeaderBusy(false, "Listo");
+          } else if (data.tipo === "error") {
+            es.close();
+            btnEnviar.disabled = false;
+            setHeaderBusy(false, "Revisar error");
+          }
+        };
+        es.onerror = () => {
+          es.close();
+          btnEnviar.disabled = false;
+          setHeaderBusy(false, "Conexión cerrada");
+        };
+      } catch (err) {
+        if (card) {
+          card.update({ tipo: "error", etapa: "inicio", progreso: 0, mensaje: err.message });
+        }
+        btnEnviar.disabled = false;
+        setHeaderBusy(false, "Revisar error");
+      }
+    });
+  </script>
+</body>
+</html>

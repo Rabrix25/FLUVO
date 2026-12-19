@@ -29,7 +29,7 @@ function limpiarPalabra(palabra: string): string {
 
 export const SubtitulosDinamicos: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, height } = useVideoConfig();
   const tiempoActual = frame / fps;
 
   const todasFrases = guion.escenas.flatMap((e) => e.subtitulosFrases || []);
@@ -56,11 +56,14 @@ export const SubtitulosDinamicos: React.FC = () => {
   const visibilidad = Math.min(entrada, salida);
   const palabras = activa.texto.trim().split(/\s+/).filter(Boolean);
 
+  // Zona segura media-baja (~66% de altura): evita cabecera arriba y UI/descripción abajo
+  const topSeguro = Math.round(height * 0.66);
+
   return (
     <div
       style={{
         position: "absolute",
-        top: 84,
+        top: topSeguro,
         left: 0,
         right: 0,
         display: "flex",
@@ -74,7 +77,7 @@ export const SubtitulosDinamicos: React.FC = () => {
       <div
         style={{
           opacity: visibilidad,
-          transform: `translateY(${interpolate(visibilidad, [0, 1], [-8, 0])}px)`,
+          transform: `translateY(${interpolate(visibilidad, [0, 1], [10, 0])}px)`,
           maxWidth: 960,
           textAlign: "center",
           fontSize: 40,

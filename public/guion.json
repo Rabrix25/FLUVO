@@ -1,239 +1,240 @@
 {
-  "titulo": "Actualización de Fortnite: Conoce la nueva temporada",
+  "titulo": "Historia de los viajes espaciales",
   "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": 47.96,
+  "duracionSeg": 51.52,
+  "estimacionPrevia": true,
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "INTRO",
-      "rol": "introduccion",
-      "tipoVisual": "flujo_pasos",
-      "titulo": "¿Qué es Fortnite y por qué es importante en la actualidad?",
-      "subtitulo": "Fortnite es un juego de disparos en primera persona que se ha vuelto muy popular entre los jóvenes",
-      "consultaPixabay": "Qué Fortnite por",
+      "etiqueta": "ORIGEN DEL SUEÑO ESPACIAL",
+      "rol": "introducción",
+      "ritmo": "intención corta",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Origen",
+      "titulo": "Origen Del Sueño Espacial",
+      "subtitulo": "En el año 1962, la Tierra parecía un mundo inalcanzable para viajar más allá de su atmósfera.",
+      "consultaPixabay": "space launch",
       "inicioSeg": 0.0,
       "finSeg": 8.68,
       "imagenArchivo": "assets/media/escena_1.jpg",
       "nodos": [
-        "Necesitamos actualizaciones ",
-        "Fortnite es un juego de tend",
-        "La comunidad de Fortnite es "
+        "a",
+        "Origen",
+        "Sueño"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "Interés en la actu"
+          "etiqueta": "Eje",
+          "valor": "Tiempo"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Matiz",
+          "valor": "Inaccesibilidad"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "En Fortnite, los jugadores deben luchar por supervivencia en un entorno hostil",
+          "texto": "En el año 1962, la Tierra parecía un mundo inalcanzable para viajar más allá de su atmósfera.",
           "inicioSeg": 0.0,
-          "finSeg": 4.47
-        },
-        {
-          "texto": "La actualidad del juego es clave para mantener a sus jugadores interesados",
-          "inicioSeg": 4.53,
-          "finSeg": 8.52
+          "finSeg": 8.68
         }
       ]
     },
     {
       "id": 2,
-      "etiqueta": "SITUACION",
-      "rol": "situacion",
-      "tipoVisual": "comparativa_ui",
-      "titulo": "¿Qué pasa si no actualizamos Fortnite?",
-      "subtitulo": "La falta de actualizaciones puede hacer que los jugadores pierdan interés",
-      "consultaPixabay": "Qué pasa actualizamos",
+      "etiqueta": "LÍNEA EN BLANCO",
+      "rol": "desarrollo",
+      "ritmo": "directo",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "comparativa",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Línea",
+      "titulo": "Línea En Blanco",
+      "subtitulo": "[LÍNIA EN BLANCO].",
+      "consultaPixabay": "space launch",
       "inicioSeg": 8.68,
-      "finSeg": 16.5,
+      "finSeg": 14.68,
       "imagenArchivo": "assets/media/escena_2.jpg",
       "nodos": [
-        "La falta de contenido nuevo ",
-        "Fortnite es un juego de tend",
-        "La actualidad del juego es c"
+        "b",
+        "Línea",
+        "Blanco"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "Falta de contenido"
+          "etiqueta": "Ritmo",
+          "valor": "directo"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Pausa",
+          "valor": "0.4s"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Sin actualizaciones, Fortnite se vuelve más monótono y predecible",
+          "texto": "[LÍNIA EN BLANCO].",
           "inicioSeg": 8.68,
-          "finSeg": 12.63
-        },
-        {
-          "texto": "Los jugadores que no se sienten satisfechos pueden abandonar el juego",
-          "inicioSeg": 12.69,
-          "finSeg": 16.34
+          "finSeg": 14.68
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "PASO",
-      "rol": "paso",
-      "tipoVisual": "checklist_accion",
-      "titulo": "¿Cómo podemos hacer que Fortnite sea más atractivo?",
-      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
-      "consultaPixabay": "Cómo podemos hacer",
-      "inicioSeg": 16.5,
-      "finSeg": 23.72,
+      "etiqueta": "COOPERACIÓN CIENTÍFICA",
+      "rol": "desarrollo",
+      "ritmo": "intención corta",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Coop",
+      "titulo": "Cooperación Científica",
+      "subtitulo": "Pero ¿cómo las mentes brillantes de los científicos comenzaron a ver la humanidad como un solo organismo, un experimento en cooperación planetaria?",
+      "consultaPixabay": "scientists working together",
+      "inicioSeg": 14.68,
+      "finSeg": 25.56,
       "imagenArchivo": "assets/media/escena_3.jpg",
       "nodos": [
-        "La actualidad del juego es c",
-        "Necesitamos agregar nuevos p",
-        "Los jugadores deben tener má"
+        "c",
+        "Cooperación",
+        "Científica"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "Nuevos personajes "
+          "etiqueta": "Eje",
+          "valor": "Ideas"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Matiz",
+          "valor": "Humanidad unida"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Necesitamos agregar nuevos personajes y entornos",
-          "inicioSeg": 16.5,
-          "finSeg": 19.43
-        },
-        {
-          "texto": "Los jugadores deben tener más opciones para personalizar sus personajes",
-          "inicioSeg": 19.49,
-          "finSeg": 23.56
+          "texto": "Pero ¿cómo las mentes brillantes de los científicos comenzaron a ver la humanidad como un solo organismo, un experimento en cooperación planetaria?",
+          "inicioSeg": 14.68,
+          "finSeg": 25.56
         }
       ]
     },
     {
       "id": 4,
-      "etiqueta": "PASO",
-      "rol": "paso",
-      "tipoVisual": "flujo_pasos",
-      "titulo": "¿Cómo podemos hacer que Fortnite sea más desafiante?",
-      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
-      "consultaPixabay": "Cómo podemos hacer",
-      "inicioSeg": 23.72,
-      "finSeg": 30.41,
+      "etiqueta": "LÍNEA EN BLANCO",
+      "rol": "desarrollo",
+      "ritmo": "directo",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Línea",
+      "titulo": "Línea En Blanco",
+      "subtitulo": "[LÍNIA EN BLANCO].",
+      "consultaPixabay": "space launch",
+      "inicioSeg": 25.56,
+      "finSeg": 31.56,
       "imagenArchivo": "assets/media/escena_4.jpg",
       "nodos": [
-        "La actualidad del juego es c",
-        "Necesitamos agregar más muro",
-        "Los jugadores deben tener má"
+        "b",
+        "Línea",
+        "Blanco"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "Muros y obstáculos"
+          "etiqueta": "Ritmo",
+          "valor": "directo"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Pausa",
+          "valor": "0.4s"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Necesitamos agregar más muros y obstáculos",
-          "inicioSeg": 23.72,
-          "finSeg": 26.48
-        },
-        {
-          "texto": "Los jugadores deben tener más opciones para mejorar sus habilidades",
-          "inicioSeg": 26.54,
-          "finSeg": 30.25
+          "texto": "[LÍNIA EN BLANCO].",
+          "inicioSeg": 25.56,
+          "finSeg": 31.56
         }
       ]
     },
     {
       "id": 5,
-      "etiqueta": "PASO",
-      "rol": "paso",
+      "etiqueta": "INNOVACIÓN EN EL CALOR",
+      "rol": "avancetecnológico",
+      "ritmo": "intención corta",
+      "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "titulo": "¿Cómo podemos hacer que Fortnite sea más accesible?",
-      "subtitulo": "Una serie de pasos prácticos para mantener a los jugadores interesados",
-      "consultaPixabay": "Cómo podemos hacer",
-      "inicioSeg": 30.41,
-      "finSeg": 38.21,
-      "imagenArchivo": "assets/media/escena_5.jpg",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Innovación",
+      "titulo": "Innovación En El Calor",
+      "subtitulo": "Llegó el momento crítico cuando el calor del cohete se acercaba peligrosamente al límite de resistencia metálica, pero una innovación en la forma de enfriamiento salvó a Apollo 8.",
+      "consultaPixabay": "rocket engine closeup",
+      "inicioSeg": 31.56,
+      "finSeg": 45.52,
+      "imagenArchivo": "assets/media/escena_5.png",
       "nodos": [
-        "La actualidad del juego es c",
-        "Necesitamos agregar más opci",
-        "Los jugadores deben tener má"
+        "c",
+        "Innovación",
+        "Calor"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "Opciones de person"
+          "etiqueta": "Eje",
+          "valor": "Tecnología"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Matiz",
+          "valor": "Resistencia"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "Necesitamos agregar más opciones para personalizar los personajes",
-          "inicioSeg": 30.41,
-          "finSeg": 34.27
-        },
-        {
-          "texto": "Los jugadores deben tener más opciones para mejorar sus habilidades",
-          "inicioSeg": 34.33,
-          "finSeg": 38.05
+          "texto": "Llegó el momento crítico cuando el calor del cohete se acercaba peligrosamente al límite de resistencia metálica, pero una innovación en la forma de enfriamiento salvó a Apollo 8.",
+          "inicioSeg": 31.56,
+          "finSeg": 45.52
         }
       ]
     },
     {
       "id": 6,
-      "etiqueta": "CIERRE",
-      "rol": "cierre",
-      "tipoVisual": "flujo_pasos",
-      "titulo": "¿Cómo podemos mantener la actualidad de Fortnite?",
-      "subtitulo": "Un resumen de los pasos prácticos para mantener a los jugadores interesados",
-      "consultaPixabay": "Cómo podemos mantener",
-      "inicioSeg": 38.21,
-      "finSeg": 47.96,
-      "imagenArchivo": "assets/media/escena_6.jpg",
+      "etiqueta": "LÍNEA EN BLANCO",
+      "rol": "desarrollo",
+      "ritmo": "directo",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "comparativa",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Línea",
+      "titulo": "Línea En Blanco",
+      "subtitulo": "[LÍNIA EN BLANCO].",
+      "consultaPixabay": "space launch",
+      "inicioSeg": 45.52,
+      "finSeg": 51.52,
+      "imagenArchivo": "",
       "nodos": [
-        "La actualidad del juego es c",
-        "Necesitamos agregar nuevos p",
-        "Los jugadores deben tener má"
+        "b",
+        "Línea",
+        "Blanco"
       ],
       "metricas": [
         {
-          "etiqueta": "Aspecto",
-          "valor": "La actualidad del "
+          "etiqueta": "Ritmo",
+          "valor": "directo"
         },
         {
-          "etiqueta": "Meta",
-          "valor": "Mantener a los jug"
+          "etiqueta": "Pausa",
+          "valor": "0.4s"
         }
       ],
       "subtitulosFrases": [
         {
-          "texto": "La actualidad del juego es clave para mantener a sus jugadores",
-          "inicioSeg": 38.21,
-          "finSeg": 41.51
-        },
-        {
-          "texto": "Necesitamos agregar nuevos personajes y entornos, y más opciones para personalizar y mejorar las habilidades",
-          "inicioSeg": 41.57,
-          "finSeg": 47.8
+          "texto": "[LÍNIA EN BLANCO].",
+          "inicioSeg": 45.52,
+          "finSeg": 51.52
         }
       ]
     }
