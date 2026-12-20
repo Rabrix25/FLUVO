@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "titulo": "¿Por qué el cielo es azul?",
+  "mundo": "cielo",
+  "duracionSeg": 43.82,
+  "escenas": [
+    {
+      "texto": "¿Por qué el cielo es azul, y no verde ni rojo?",
+      "emocion": "intriga",
+      "etiqueta": "EL MISTERIO",
+      "camara": "empujar",
+      "fx": "rayos",
+      "visual": {
+        "tipo": "pregunta",
+        "texto": "¿Por qué el cielo es azul?",
+        "sujeto": "🌤️"
+      },
+      "desde": 0.0,
+      "hasta": 4.83
+    },
+    {
+      "texto": "La luz del Sol parece blanca, pero guarda todos los colores del arcoíris.",
+      "emocion": "asombro",
+      "etiqueta": "LUZ BLANCA",
+      "camara": "alejar",
+      "fx": "destello",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "sol",
+        "titulo": "TODOS LOS COLORES",
+        "movimiento": "latir"
+      },
+      "desde": 4.83,
+      "hasta": 10.43
+    },
+    {
+      "texto": "Al entrar a la atmósfera, la luz choca con moléculas de aire y cada color rebota distinto.",
+      "emocion": "calma",
+      "etiqueta": "EL VIAJE",
+      "camara": "subir",
+      "visual": {
+        "tipo": "proceso",
+        "pasos": [
+          {
+            "sujeto": "sol",
+            "texto": "Luz del Sol"
+          },
+          {
+            "sujeto": "🌍",
+            "texto": "Atmósfera"
+          },
+          {
+            "sujeto": "💥",
+            "texto": "Choca con el aire"
+          },
+          {
+            "sujeto": "🌈",
+            "texto": "Se dispersa"
+          }
+        ]
+      },
+      "desde": 10.43,
+      "hasta": 17.57
+    },
+    {
+      "texto": "El azul tiene una onda corta, y se dispersa casi seis veces más que el rojo.",
+      "emocion": "energia",
+      "etiqueta": "EL DATO",
+      "camara": "empujar",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "dato",
+        "numero": 6,
+        "prefijo": "×",
+        "etiqueta": "más dispersión que el rojo",
+        "sujeto": "🔵"
+      },
+      "desde": 17.57,
+      "hasta": 24.32
+    },
+    {
+      "texto": "¿Y el violeta? Se dispersa aún más, pero el Sol emite menos y nuestros ojos lo ven peor.",
+      "emocion": "intriga",
+      "etiqueta": "¿Y EL VIOLETA?",
+      "camara": "derecha",
+      "visual": {
+        "tipo": "versus",
+        "izq": {
+          "sujeto": "🔵",
+          "texto": "Azul: lo vemos de sobra"
+        },
+        "der": {
+          "sujeto": "🟣",
+          "texto": "Violeta: casi no lo notamos"
+        }
+      },
+      "desde": 24.32,
+      "hasta": 31.85
+    },
+    {
+      "texto": "Y al atardecer la luz recorre más aire, el azul se pierde y quedan los naranjas.",
+      "emocion": "asombro",
+      "etiqueta": "ATARDECER",
+      "camara": "alejar",
+      "fx": "destello",
+      "ambiente": 1,
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🌇",
+        "titulo": "ADIÓS AZUL",
+        "movimiento": "flotar"
+      },
+      "desde": 31.85,
+      "hasta": 38.6
+    },
+    {
+      "texto": "Ahora ya lo sabes. Mira el cielo distinto, y sígueme para más.",
+      "emocion": "emocion",
+      "etiqueta": "AHORA SÍ",
+      "camara": "empujar",
+      "fx": "ondas",
+      "ambiente": 1,
+      "visual": {
+        "tipo": "cta",
+        "texto": "¡Mira arriba!",
+        "boton": "Seguir",
+        "sujeto": "🌈"
+      },
+      "desde": 38.6,
+      "hasta": 43.82
+    }
+  ]
+}

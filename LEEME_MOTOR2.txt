@@ -1,0 +1,19 @@
+FLUVO · MOTOR 2  (archivos NUEVOS: no reemplaza ni modifica nada de lo que ya tienes)
+
+QUÉ HAY
+  src/motor2/            -> el motor visual nuevo (mundos, cámara, plantillas, efectos)
+  src/entry-motor2.ts    -> para abrir solo el motor nuevo en Remotion Studio
+  voz_local/v2/          -> director.py (guion con dirección de arte), locutor.py (voz con emoción), crear_video.py (todo en uno)
+  public/motor2.json     -> ejemplo del cielo ya listo (sin voz)
+  public/motor2_demos/   -> ejemplos de fútbol y baloncesto (sin voz)
+
+PARA VER LOS EJEMPLOS (sin instalar nada)
+  1. Abre la terminal en C:\MiEditorAutomatico\proyecto
+  2. Escribe:  npx remotion studio src/entry-motor2.ts
+  3. En la lista de la izquierda abre: DemoFutbol, DemoBaloncesto y Generado (cielo)
+
+PARA CREAR UN VIDEO NUEVO
+  1. Abre Ollama (como siempre) y activa el entorno:  .\.venv-voz\Scripts\Activate.ps1
+  2. Escribe:  python voz_local/v2/crear_video.py "tu tema"
+  3. Ver:      npx remotion studio src/entry-motor2.ts   (composición "Generado")
+  4. Exportar: npx remotion render src/entry-motor2.ts Generado renders/video_motor2.mp4

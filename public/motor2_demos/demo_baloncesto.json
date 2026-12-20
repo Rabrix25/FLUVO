@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "titulo": "El baloncesto en datos",
+  "mundo": "baloncesto",
+  "duracionSeg": 29.69,
+  "escenas": [
+    {
+      "texto": "El aro está a tres metros con cinco centímetros del suelo.",
+      "emocion": "asombro",
+      "etiqueta": "ALTÍSIMO",
+      "camara": "subir",
+      "fx": "destello",
+      "visual": {
+        "tipo": "dato",
+        "numero": 3.05,
+        "sufijo": " m",
+        "etiqueta": "altura del aro",
+        "sujeto": "aro"
+      },
+      "desde": 0.0,
+      "hasta": 4.83
+    },
+    {
+      "texto": "Un balón oficial pesa unos seiscientos gramos.",
+      "emocion": "energia",
+      "etiqueta": "EL BALÓN",
+      "camara": "empujar",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "balon_basket",
+        "titulo": "600 GRAMOS",
+        "movimiento": "rebotar"
+      },
+      "desde": 4.83,
+      "hasta": 8.23
+    },
+    {
+      "texto": "Cada jugada es una cadena: pase, corte, tiro y rebote.",
+      "emocion": "serio",
+      "etiqueta": "LA JUGADA",
+      "camara": "izquierda",
+      "visual": {
+        "tipo": "proceso",
+        "pasos": [
+          {
+            "sujeto": "🤝",
+            "texto": "Pase"
+          },
+          {
+            "sujeto": "🏃",
+            "texto": "Corte"
+          },
+          {
+            "sujeto": "🎯",
+            "texto": "Tiro"
+          },
+          {
+            "sujeto": "🔁",
+            "texto": "Rebote"
+          }
+        ]
+      },
+      "desde": 8.23,
+      "hasta": 12.68
+    },
+    {
+      "texto": "Cinco jugadores por equipo, cada uno con su propio rol.",
+      "emocion": "asombro",
+      "etiqueta": "CINCO VS CINCO",
+      "camara": "giro",
+      "visual": {
+        "tipo": "orbita",
+        "centro": "balon_basket",
+        "satelites": [
+          "🎯",
+          "🛡️",
+          "🏃",
+          "💪",
+          "🧠"
+        ],
+        "titulo": "5 vs 5"
+      },
+      "desde": 12.68,
+      "hasta": 17.12
+    },
+    {
+      "texto": "El reloj de posesión da veinticuatro segundos para atacar.",
+      "emocion": "intriga",
+      "etiqueta": "TIC TAC",
+      "camara": "empujar",
+      "fx": "ondas",
+      "visual": {
+        "tipo": "dato",
+        "numero": 24,
+        "sufijo": " s",
+        "etiqueta": "para atacar",
+        "sujeto": "⏱️"
+      },
+      "desde": 17.12,
+      "hasta": 21.18
+    },
+    {
+      "texto": "Y cuando el balón entra, el pabellón se viene abajo.",
+      "emocion": "emocion",
+      "etiqueta": "¡CANASTA!",
+      "camara": "sacudir",
+      "fx": "confeti",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "balon_basket",
+        "titulo": "¡ADENTRO!",
+        "movimiento": "caer"
+      },
+      "desde": 21.18,
+      "hasta": 25.63
+    },
+    {
+      "texto": "Sígueme para más datos del mejor juego del mundo.",
+      "emocion": "energia",
+      "etiqueta": "SÍGUEME",
+      "camara": "empujar",
+      "fx": "ondas",
+      "visual": {
+        "tipo": "cta",
+        "texto": "¡A jugar!",
+        "boton": "Seguir",
+        "sujeto": "🏀"
+      },
+      "desde": 25.63,
+      "hasta": 29.69
+    }
+  ]
+}
