@@ -14,6 +14,7 @@ import guionRaw from "../public/guion.json";
 import { GuionConfig } from "./guionData";
 import { MotorVisualGuion } from "./components/MotorVisualGuion";
 import { SubtitulosDinamicos } from "./components/SubtitulosDinamicos";
+import { EventosVisuales } from "./components/EventosVisuales";
 import { obtenerPaletaPorGuion } from "./temasVisuales";
 
 const guion = guionRaw as GuionConfig;
@@ -92,48 +93,57 @@ export const VideoVerticalAutomatizado: React.FC = () => {
         const esStockPrincipal =
           escena.tipoVisual === "stock_pix" && Boolean(escena.imagenArchivo);
 
-        // Micro-pulso de edición cada ~2.2 segundos para mantener estímulo visual
-        const framesPorPulso = Math.max(1, Math.round(fps * 2.2));
-        const frameEnPulso = localFrame % framesPorPulso;
-        const indicePulso = Math.floor(localFrame / framesPorPulso);
-        const punchZoom = spring({
-          frame: frameEnPulso,
-          fps,
-          config: { damping: 14, stiffness: 200, mass: 0.6 },
+        // Cámara guiada por la voz: cada oración = nuevo encuadre; cada evento = punch-in
+        const tSeg = frame / fps;
+        const oraciones = ((escena as any).oraciones ?? []) as { inicioSeg: number; finSeg: number }[];
+        let io = 0;
+        oraciones.forEach((o, k) => {
+          if (tSeg >= o.inicioSeg) io = k;
         });
-        const extraScale = interpolate(punchZoom, [0, 1], [0.06, 0]);
-        const flashPulso =
-          localFrame > 8
-            ? interpolate(frameEnPulso, [0, 6], [0.14, 0], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              })
-            : 0;
+        const oAct = oraciones[io];
+        const tOr = oAct
+          ? Math.min(1, Math.max(0, (tSeg - oAct.inicioSeg) / Math.max(0.1, oAct.finSeg - oAct.inicioSeg)))
+          : t;
 
-        // Alternancia agresiva de cámara entre escenas y micro-pulsos
-        const modo = (idx + indicePulso) % 3;
+        const eventosEscena = (((guionRaw as any).eventos ?? []) as { tSeg: number; escena: number | string }[])
+          .filter((ev) => ev.escena === (escena as any).id);
+        const extraScale = eventosEscena.reduce((acc, ev) => {
+          const f = frame - Math.round(ev.tSeg * fps);
+          if (f < 0 || f > 24) return acc;
+          return (
+            acc +
+            interpolate(
+              spring({ frame: f, fps, config: { damping: 14, stiffness: 200, mass: 0.6 } }),
+              [0, 1],
+              [0.045, 0]
+            )
+          );
+        }, 0);
+        const flashPulso = 0;
+        const modo = (idx + io) % 3;
+
         const zoomBase =
           modo === 0
-            ? interpolate(t, [0, 1], [1.05, 1.18])
+            ? interpolate(tOr, [0, 1], [1.05, 1.18])
             : modo === 1
-            ? interpolate(t, [0, 1], [1.18, 1.05])
-            : interpolate(t, [0, 1], [1.08, 1.2]);
+            ? interpolate(tOr, [0, 1], [1.18, 1.05])
+            : interpolate(tOr, [0, 1], [1.08, 1.2]);
         const zoom = zoomBase + extraScale;
 
         const moverX =
           modo === 1
-            ? interpolate(t, [0, 1], [-26, 26])
-            : interpolate(t, [0, 1], [-12, 12]);
+            ? interpolate(tOr, [0, 1], [-26, 26])
+            : interpolate(tOr, [0, 1], [-12, 12]);
         const moverY =
           modo === 2
-            ? interpolate(t, [0, 1], [24, -24])
-            : interpolate(t, [0, 1], [-10, 10]);
+            ? interpolate(tOr, [0, 1], [24, -24])
+            : interpolate(tOr, [0, 1], [-10, 10]);
 
         // Rotación sutil de encuadre para evitar sensación estática
         const rotacion =
           idx % 2 === 0
-            ? interpolate(t, [0, 1], [-0.8, 0.8])
-            : interpolate(t, [0, 1], [0.8, -0.8]);
+            ? interpolate(tOr, [0, 1], [-0.8, 0.8])
+            : interpolate(tOr, [0, 1], [0.8, -0.8]);
 
         const opacidadEntrada = interpolate(localFrame, [0, 7], [0, 1], {
           extrapolateLeft: "clamp",
@@ -148,16 +158,16 @@ export const VideoVerticalAutomatizado: React.FC = () => {
         const escalaContenido = interpolate(entradaContenido, [0, 1], [0.9, 1]);
         const offsetContenidoY = interpolate(entradaContenido, [0, 1], [24, 0]);
 
-        const flashCorte = interpolate(localFrame, [0, 7], [0.28, 0], {
+        const flashCorte = interpolate(localFrame, [0, 7], [0.18, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
 
-        // Variación sutil de color/contraste por escena
+        // Variación sutil de color/contraste por escena (más luminoso que antes)
         const filtroEscena = esStockPrincipal
           ? idx % 2 === 0
-            ? "brightness(0.66) contrast(1.12) saturate(1.2)"
-            : "brightness(0.6) contrast(1.16) saturate(1.1)"
+            ? "brightness(0.85) contrast(1.12) saturate(1.2)"
+            : "brightness(0.8) contrast(1.16) saturate(1.1)"
           : "blur(9px) brightness(0.4) saturate(1.2)";
 
         return (
@@ -171,17 +181,17 @@ export const VideoVerticalAutomatizado: React.FC = () => {
                     height: "100%",
                     objectFit: "cover",
                     filter: filtroEscena,
-                    opacity: esStockPrincipal ? 0.7 : 0.25,
+                    opacity: esStockPrincipal ? 0.92 : 0.25,
                     transform: `scale(${zoom}) translate3d(${moverX}px, ${moverY}px, 0) rotate(${rotacion}deg)`,
                   }}
                 />
               )}
 
-              {/* Overlay con la paleta del tema */}
+              {/* Overlay con la paleta del tema (más ligero para que se vea la imagen) */}
               <AbsoluteFill
                 style={{
                   background: esStockPrincipal
-                    ? `linear-gradient(180deg, ${paleta.fondoBase}C0 0%, ${paleta.fondoBase}58 46%, ${paleta.fondoBase}E8 100%)`
+                    ? `linear-gradient(180deg, ${paleta.fondoBase}80 0%, ${paleta.fondoBase}58 46%, ${paleta.fondoBase}C8 100%)`
                     : paleta.gradienteOverlay,
                 }}
               />
@@ -212,7 +222,7 @@ export const VideoVerticalAutomatizado: React.FC = () => {
                 })}
               </AbsoluteFill>
 
-              {/* Flash sutil en el corte y en cada micro-pulso */}
+              {/* Flash sutil solo en el corte de escena */}
               <AbsoluteFill
                 style={{
                   background: `radial-gradient(circle at 50% 45%, ${paleta.primario}, transparent 72%)`,
@@ -259,6 +269,9 @@ export const VideoVerticalAutomatizado: React.FC = () => {
           }}
         />
       </div>
+
+      {/* Elementos animados disparados por lo que dice la voz */}
+      <EventosVisuales paleta={paleta} />
 
       <SubtitulosDinamicos paleta={paleta} />
     </AbsoluteFill>

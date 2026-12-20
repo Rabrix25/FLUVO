@@ -29,18 +29,26 @@ if not api_key:
 guion = json.loads(guion_path.read_text(encoding="utf-8-sig"))
 escenas = guion.get("escenas", [])
 tema_general = str(guion.get("titulo", "workspace"))
+tema_ingles = str(guion.get("temaIngles", "")).strip()
 
 STOPWORDS_URL = {
     "http", "https", "www", "com", "org", "net", "pixabay", "pexels",
     "photo", "photos", "image", "images", "url", "href", "src"
 }
 
+
 def limpiar_consulta_fallback() -> str:
+    if tema_ingles:
+        return tema_ingles
     palabras = [
         p for p in re.sub(r"[^\w\sáéíóúñÁÉÍÓÚÑ]", " ", tema_general, flags=re.UNICODE).split()
         if len(p) > 2 and p.lower() not in STOPWORDS_URL
     ]
     return " ".join(palabras[:3]) or "space galaxy"
+
+
+consulta_fb = limpiar_consulta_fallback()
+
 
 def limpiar_consulta(texto: str) -> str:
     sin_urls = re.sub(r"https?://\S+", " ", str(texto or ""))
@@ -48,16 +56,23 @@ def limpiar_consulta(texto: str) -> str:
     palabras = [
         p for p in limpio.split()
         if len(p) > 2 and p.lower() not in STOPWORDS_URL
-    ]
-    return " ".join(palabras[:4]) or limpiar_consulta_fallback()
+    ][:4]
+    # Una sola palabra es ambigua ("safe" -> beisbol): se completa con el tema general
+    if len(palabras) < 2:
+        palabras += [p for p in consulta_fb.split() if p.lower() not in [x.lower() for x in palabras]][:2]
+    return " ".join(palabras[:4]) or consulta_fb
 
-def buscar_hits_pixabay(query: str, lang: str = "es", per_page: int = 15) -> list[dict]:
+
+def buscar_hits_pixabay(query: str, lang: str = "en", per_page: int = 40, orientacion: str = "vertical") -> list[dict]:
     params_dict = {
         "key": api_key,
         "q": query,
         "image_type": "photo",
+        "orientation": orientacion,
+        "min_width": 720 if orientacion == "vertical" else 1000,
         "per_page": per_page,
         "safesearch": "true",
+        "order": "popular",
     }
     if lang:
         params_dict["lang"] = lang
@@ -67,48 +82,57 @@ def buscar_hits_pixabay(query: str, lang: str = "es", per_page: int = 15) -> lis
         data = json.loads(resp.read().decode("utf-8"))
     return data.get("hits") or []
 
-def elegir_hit_nuevo(hits: list[dict], ids_usados: set, urls_usadas: set) -> dict | None:
-    for hit in hits:
+
+def puntaje_hit(hit: dict, consulta: str) -> int:
+    q = {w.lower() for w in consulta.split()}
+    tags = {w for t in str(hit.get("tags", "")).lower().split(",") for w in t.strip().split()}
+    return len(q & tags)
+
+
+def elegir_hit_nuevo(hits: list[dict], ids_usados: set, urls_usadas: set, consulta: str = "", minimo: int = 1) -> dict | None:
+    for hit in sorted(hits, key=lambda h: puntaje_hit(h, consulta), reverse=True):
         hit_id = hit.get("id")
         img_url = str(hit.get("largeImageURL") or hit.get("webformatURL") or "").strip()
         if not img_url.startswith(("http://", "https://")):
             continue
         if (hit_id is not None and hit_id in ids_usados) or img_url in urls_usadas:
             continue
+        if consulta and puntaje_hit(hit, consulta) < minimo:
+            continue
         return hit
     return None
+
 
 archivos_activos = set()
 ids_usados = set()
 urls_usadas = set()
-consulta_fb = limpiar_consulta_fallback()
 
 for idx, escena in enumerate(escenas, start=1):
     base_consulta = escena.get("consultaPixabay") or f"{escena.get('titulo', '')} {tema_general}"
     consulta = limpiar_consulta(base_consulta)
 
-    imagen_relativa = escena.get("imagenArchivo", "")
+    imagen_relativa = escena.get("imagenArchivo") or ""
     hit_elegido = None
 
     try:
-        # 1) Intento principal en español
-        hits = buscar_hits_pixabay(consulta, lang="es", per_page=15)
-        hit_elegido = elegir_hit_nuevo(hits, ids_usados, urls_usadas)
-
-        # 2) Si no hay hits nuevos, intenta misma consulta sin restringir idioma
-        if not hit_elegido:
-            hits_intl = buscar_hits_pixabay(consulta, lang="", per_page=15)
-            hit_elegido = elegir_hit_nuevo(hits_intl, ids_usados, urls_usadas)
-
-        # 3) Fallback al tema general en español
-        if not hit_elegido and consulta != consulta_fb:
-            hits_fb = buscar_hits_pixabay(consulta_fb, lang="es", per_page=15)
-            hit_elegido = elegir_hit_nuevo(hits_fb, ids_usados, urls_usadas)
-
-        # 4) Último fallback: tema general sin filtro de idioma
-        if not hit_elegido and consulta != consulta_fb:
-            hits_fb_intl = buscar_hits_pixabay(consulta_fb, lang="", per_page=15)
-            hit_elegido = elegir_hit_nuevo(hits_fb_intl, ids_usados, urls_usadas)
+        intentos = [
+            (consulta, "en", "vertical", 1),       # 1) consulta de la escena, fotos verticales, tags coinciden
+            (consulta, "en", "all", 1),            # 2) misma consulta, cualquier orientación
+            (consulta_fb, "en", "vertical", 1),    # 3) tema general vertical
+            (consulta_fb, "en", "all", 1),         # 4) tema general, cualquier orientación
+            (consulta_fb, "en", "all", 0),         # 5) último recurso: sin exigir tags
+        ]
+        vistos = set()
+        for q, lang, orient, minimo in intentos:
+            clave = (q, lang, orient, minimo)
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            hits = buscar_hits_pixabay(q, lang=lang, orientacion=orient)
+            hit_elegido = elegir_hit_nuevo(hits, ids_usados, urls_usadas, q, minimo)
+            if hit_elegido:
+                consulta_usada = q
+                break
 
         if hit_elegido:
             img_url = str(hit_elegido.get("largeImageURL") or hit_elegido.get("webformatURL") or "").strip()
@@ -126,7 +150,7 @@ for idx, escena in enumerate(escenas, start=1):
             with urllib.request.urlopen(img_req, timeout=30) as img_resp:
                 destino.write_bytes(img_resp.read())
             imagen_relativa = f"assets/media/{nombre_archivo}"
-            print(f"Escena {idx}: descargada '{imagen_relativa}' (id={hit_id}) para '{consulta}'")
+            print(f"Escena {idx}: descargada '{imagen_relativa}' (id={hit_id}) para '{consulta_usada}'")
         else:
             print(f"Escena {idx}: sin foto nueva disponible para '{consulta}'")
     except Exception as exc:

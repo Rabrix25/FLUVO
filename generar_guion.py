@@ -1,253 +1,441 @@
-﻿import json
+﻿#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""FLUVO · Fase A: guion escena por escena (fiable con modelos de 7B).
+NO asigna tiempos: eso lo hace voz_local/alinear_voz.py con la duración real de la voz.
+Uso: python generar_guion.py "tema" [--modo ia|propia] [--escenas 5]
+"""
+import argparse
+import json
 import re
 import sys
+import unicodedata
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
-tema = " ".join(sys.argv[1:]).strip() or "Cómo organizar tu espacio de trabajo en 3 pasos"
-modelo = "qwen2.5:7b"
-base_dir = Path(__file__).resolve().parent
-guion_path = base_dir / "public" / "guion.json"
 OLLAMA_URL = "http://localhost:11434/api/chat"
+MODELO = "qwen2.5:7b"          # si tu equipo lo aguanta, prueba "qwen2.5:14b"
+BASE = Path(__file__).resolve().parent
+SALIDA = BASE / "public" / "guion.json"
+DEBUG_LOG = BASE / "debug_guion.log"
+UA = {"User-Agent": "FLUVO-Studio/1.0"}
 
-guion_actual = {}
-if guion_path.exists():
+PAL_OBJ = (28, 40)             # palabras objetivo por escena (se pide esto al modelo)
+PAL_MIN, PAL_MAX = 20, 52      # rango que se acepta
+
+ICONOS = ["orbita", "lab", "nano", "lightning", "safety"]  # los que ya usa tu MotorVisualGuion
+LAYOUTS = ["hero_imagen", "comparativa", "lista_hitos", "curva_progreso", "resumen_metricas"]
+ROLES = ["gancho", "contexto", "giro", "desarrollo", "climax", "cierre"]
+
+MOJIBAKE = re.compile(r"Ã.|Â.|â€|�")
+PLACEHOLDER = re.compile(r"\[[^\]]*\]|\{[^}]*\}|LÍNEA EN BLANCO|lorem ipsum|TODO", re.I)
+MULETILLAS = re.compile(
+    r"pero\s*¿?\s*cómo|es importante (destacar|mencionar)|cabe (destacar|mencionar)|"
+    r"en resumen|sin duda alguna|en el mundo (de hoy|actual)|a lo largo de la historia", re.I)
+PUNTO_ROTO = re.compile(r"[a-záéíóúñ]{3,}\.\s+[a-záéíóúñ]")
+PALABRA_REPETIDA = re.compile(r"\b([a-záéíóúñ]{3,})\s+\1\b", re.I)
+FUNCIONALES = {"de", "del", "la", "las", "el", "los", "un", "una", "unos", "unas", "que", "con",
+               "por", "para", "y", "o", "a", "al", "en", "su", "sus", "se", "como", "sin", "e", "u", "ni", "lo"}
+
+SISTEMA = ("Eres guionista de Reels y Shorts en español neutro. Escribes narración para ser DICHA en voz alta "
+           "por una persona, con ritmo y personalidad: frases directas, algún giro inesperado y cero tono de "
+           "enciclopedia. Usas solo los hechos que se te dan. Respondes únicamente con lo que se pide, "
+           "sin títulos, sin viñetas, sin comillas y sin comentarios.")
+
+EJEMPLO_TONO = ('Ejemplo de TONO (de otro tema; no copies su contenido): "Imagina una ciudad entera apagándose '
+                'en segundos. Nadie sabía por qué. Pero en una sala pequeña, un técnico acababa de notar algo '
+                'que lo cambiaba todo."')
+
+PATRON_PLAN = r"^\s*\d+\s*[|:.\-)]\s*([A-Za-záéíóúñ]+)\s*\|\s*([^|\n]+?)\s*\|\s*(.+)$"
+
+SCHEMA_META = {
+    "type": "object",
+    "properties": {
+        "varianteLayout": {"type": "string", "enum": LAYOUTS},
+        "iconoClave": {"type": "string", "enum": ICONOS},
+        "etiquetaCorta": {"type": "string"},
+        "titulo": {"type": "string"},
+        "subtitulo": {"type": "string"},
+        "consultaPixabay": {"type": "string"},
+        "palabrasClave": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+        "nodos": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+        "metricas": {"type": "array", "maxItems": 2, "items": {
+            "type": "object",
+            "properties": {"etiqueta": {"type": "string"}, "valor": {"type": "string"}},
+            "required": ["etiqueta", "valor"]}}},
+    "required": ["varianteLayout", "iconoClave", "etiquetaCorta", "titulo", "subtitulo",
+                 "consultaPixabay", "palabrasClave", "nodos", "metricas"]}
+
+DEBUG: list[str] = []
+
+
+# ---------------- utilidades ----------------
+def registrar_debug(titulo: str, texto: str) -> None:
+    DEBUG.append(f"===== {titulo} =====\n{texto}")
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFD", str(s).lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+FUNC_N = {norm(x) for x in FUNCIONALES}
+
+
+def solo_latino(s: str) -> str:
+    """Quita caracteres fuera del alfabeto latino (chino, cirílico, símbolos rotos...)."""
+    return "".join(c for c in s if ord(c) < 0x250 or 0x2010 <= ord(c) <= 0x2044 or c in "€×÷°")
+
+
+def reparar_mojibake(s: str) -> str:
+    s = str(s)
+    if MOJIBAKE.search(s):
+        try:
+            s = s.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return unicodedata.normalize("NFC", re.sub(r"[ \t]+", " ", s)).strip()
+
+
+def limpiar_narracion(s: str) -> str:
+    s = solo_latino(reparar_mojibake(s))
+    s = re.sub(r"[*_`#>]+", "", s)
+    s = re.sub(r"^\s*(escena\s*\d+\s*[:.\-–]?|narraci[oó]n\s*[:.\-–]?)\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*[-•]\s*", "", s)
+    s = " ".join(s.split()).strip(" \"“”«»")
+    if s and s[-1] not in ".!?…":
+        s += "."
+    return s
+
+
+def oraciones(texto: str) -> list[str]:
+    partes = re.split(r"(?<=[.!?…])\s+(?=[¿¡\"“A-ZÁÉÍÓÚÑ0-9])", texto.strip())
+    return [p.strip() for p in partes if p.strip()]
+
+
+def cortar(s: str, n: int) -> str:
+    s = s.strip()
+    if len(s) <= n:
+        return s
+    corte = s[:n].rsplit(" ", 1)[0]
+    return corte if len(corte) >= 4 else s[:n]
+
+
+def limpiar_consulta(q: str, fallback: str) -> str:
+    q = unicodedata.normalize("NFD", str(q).lower()).encode("ascii", "ignore").decode()
+    q = re.sub(r"[^a-z ]", " ", q)
+    w = [x for x in q.split() if len(x) > 2][:3]
+    return " ".join(w) if len(w) >= 2 else fallback
+
+
+def post_json(url: str, payload: dict, timeout: int = 300) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                 headers={"Content-Type": "application/json", **UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def get_json(url: str, params: dict, timeout: int = 15) -> dict:
+    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def hechos_wikipedia(tema: str) -> str:
+    api = "https://es.wikipedia.org/w/api.php"
     try:
-        guion_actual = json.loads(guion_path.read_text(encoding="utf-8-sig"))
-    except Exception:
-        guion_actual = {}
-
-STOPWORDS = {
-    "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al",
-    "en", "por", "para", "con", "sin", "sobre", "entre", "que", "y", "o", "u",
-    "a", "tu", "tus", "su", "sus", "mi", "mis", "te", "se", "es", "son", "ser",
-    "estar", "tener", "hacer", "muy", "mas", "más", "como", "cómo", "este",
-    "esta", "estos", "estas", "ese", "esa", "esos", "esas", "uno", "paso",
-    "pasos", "clave", "importante", "aprende", "asegúrate", "asegurate",
-}
-
-PUNTO_ROTO_RE = re.compile(r"([A-Za-zÁÉÍÓÚÑáéíóúñ]{3,})\.\s+([a-záéíóúñ])")
-ABREVIATURAS_VALIDAS = {"dr.", "dra.", "sr.", "sra.", "ee.", "uu.", "ej.", "vs.", "aprox."}
+        r = get_json(api, {"action": "query", "list": "search", "srsearch": tema,
+                           "format": "json", "srlimit": 1})
+        res = r["query"]["search"]
+        if not res:
+            return ""
+        e = get_json(api, {"action": "query", "prop": "extracts", "explaintext": 1, "exintro": 1,
+                           "titles": res[0]["title"], "format": "json"})
+        txt = next(iter(e["query"]["pages"].values())).get("extract", "")
+        return re.sub(r"\s+", " ", txt).strip()[:1500]
+    except Exception as ex:
+        print(f"[hechos] sin Wikipedia ({ex}); sigo sin hechos de apoyo.", file=sys.stderr)
+        return ""
 
 
-def llamar_ollama(messages, *, json_mode=False, temperature=0.88, repeat_penalty=1.22):
-    payload = {
-        "model": modelo,
-        "messages": messages,
-        "stream": False,
-        "options": {
-            "temperature": temperature,
-            "repeat_penalty": repeat_penalty,
-            "num_predict": 1400,
-        },
-    }
-    if json_mode:
-        payload["format"] = "json"
-    req = urllib.request.Request(
-        OLLAMA_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=300) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return (data.get("message") or {}).get("content", "")
-
-
-def reparar_puntos_rotos(texto: str) -> str:
-    def _repl(m):
-        p, s = m.group(1), m.group(2)
-        return m.group(0) if f"{p.lower()}." in ABREVIATURAS_VALIDAS else f"{p} {s}"
-    return PUNTO_ROTO_RE.sub(_repl, texto)
-
-
-def limpiar_texto(valor, fallback=""):
-    if not isinstance(valor, str):
-        valor = "" if valor is None else str(valor)
-    texto = reparar_puntos_rotos(re.sub(r"\s+", " ", valor).strip().strip('"').strip("'"))
-    if any(tok in texto for tok in ["escenas [(", "subtitulosFrases", '{"', "```"]):
-        return fallback
-    return texto or fallback
-
-
-def extraer_json_robusto(texto: str) -> dict:
-    limpio = re.sub(r"^```(?:json)?\s*|\s*```$", "", texto.strip())
+def llamar(messages, schema=None, temperature=0.7):
+    payload = {"model": MODELO, "messages": messages, "stream": False,
+               "options": {"temperature": temperature, "num_ctx": 8192, "repeat_penalty": 1.1}}
+    if schema is not None:
+        payload["format"] = schema
     try:
-        d = json.loads(limpio)
-        return d if isinstance(d, dict) else {}
-    except Exception:
-        m = re.search(r"\{.*\}", limpio, flags=re.DOTALL)
-        if m:
-            try:
-                d = json.loads(m.group(0))
-                return d if isinstance(d, dict) else {}
-            except Exception:
-                pass
-        return {}
+        r = post_json(OLLAMA_URL, payload)
+    except Exception as ex:
+        raise RuntimeError(f"No pude hablar con Ollama ({ex}). ¿Está abierto? Prueba: ollama list") from ex
+    contenido = r["message"]["content"]
+    return json.loads(contenido) if schema is not None else contenido
 
 
-def generar_bloques_guion(tema_str: str, cantidad: int = 5) -> list[dict]:
-    system_msg = (
-        "Eres director y guionista de documentales cortos para redes verticales. "
-        "Escribes guiones con escena, tensión, detalles concretos y respiración para locución humana. "
-        "PROHIBIDO entregar resúmenes telegráficos o frases sueltas sin desarrollo."
-    )
-    user_msg = (
-        f"Escribe un guion completo de locución sobre: '{tema_str}'.\n"
-        f"Devuelve EXACTAMENTE {cantidad} bloques separados por una línea en blanco.\n"
-        "Cada bloque debe tener este formato exacto de 2 líneas:\n"
-        "[RITMO: intención corta | PAUSA: 0.4s]\n"
-        "Texto hablado de 55 a 85 palabras (2 a 4 oraciones conectadas, con ejemplos, contrastes y causa-efecto).\n\n"
-        "Arco dramático obligatorio:\n"
-        "1. Apertura: una imagen o pregunta incómoda que te meta de golpe en el problema.\n"
-        "2. Escalada: por qué lo que parecía imposible empezó a cobrar sentido y qué costó.\n"
-        "3. Quiebre: el muro técnico o humano donde casi todo falla (energía, calor, tiempo, margen de error).\n"
-        "4. Giro: cómo se resolvió con una idea distinta y qué cambió en la práctica.\n"
-        "5. Remate: cierre con peso, sin moraleja cursi ni cliché vacío.\n"
-        "No uses listas con viñetas ni repitas 'Pero ¿cómo...?'."
-    )
-    raw = llamar_ollama(
-        [{"role": "system", "content": system_msg}, {"role": "user", "content": user_msg}],
-        json_mode=False,
-        temperature=0.9,
-        repeat_penalty=1.22,
-    )
-
-    bloques = []
-    for chunk in re.split(r"\n\s*\n+", raw.strip()):
-        lineas = [l.strip() for l in chunk.splitlines() if l.strip()]
-        if not lineas:
-            continue
-        ritmo = "directo"
-        pausa = 0.4
-        texto_lineas = lineas
-        m_meta = re.match(r"^\[?RITMO:\s*([^|\]]+?)(?:\|\s*PAUSA:\s*([0-9.]+)s?)?\]?$", lineas[0], re.IGNORECASE)
-        if m_meta:
-            ritmo = limpiar_texto(m_meta.group(1), "directo")
-            if m_meta.group(2):
-                try:
-                    pausa = float(m_meta.group(2))
-                except ValueError:
-                    pausa = 0.4
-            texto_lineas = lineas[1:]
-
-        guion_texto = limpiar_texto(" ".join(texto_lineas), "")
-        guion_texto = re.sub(r"^(?:bloque|escena|acto)\s*\d+[:.-]?\s*", "", guion_texto, flags=re.IGNORECASE)
-        if guion_texto:
-            if guion_texto[-1] not in ".!?":
-                guion_texto += "."
-            bloques.append({"ritmo": ritmo, "pausaSeg": pausa, "texto": guion_texto})
-
-    if len(bloques) < 2:
-        raise ValueError("Ollama no devolvió un guion con bloques desarrollados.")
-    return bloques[:6]
+# ---------------- plan ----------------
+def plan_defecto(n: int) -> list[dict]:
+    ideas = {"gancho": "Presenta el dato o contraste más sorprendente del tema.",
+             "contexto": "Explica de dónde viene todo, en pocas palabras.",
+             "giro": "Cuenta el momento en que algo cambió o salió mal.",
+             "desarrollo": "Muestra qué provocó ese cambio.",
+             "climax": "Llega al punto más tenso o más impresionante.",
+             "cierre": "Cierra con una idea que cambie cómo se entendió el inicio."}
+    nombres = {"gancho": "EL GANCHO", "contexto": "EL CONTEXTO", "giro": "EL GIRO",
+               "desarrollo": "LA CONSECUENCIA", "climax": "EL PUNTO CLAVE", "cierre": "EL CIERRE"}
+    medios = ["contexto", "giro", "desarrollo", "climax"]
+    roles = ["gancho"] + [medios[k % len(medios)] for k in range(max(0, n - 2))] + ["cierre"]
+    return [{"rol": r, "etiqueta": nombres[r], "idea": ideas[r]} for r in roles[:n]]
 
 
-def extraer_conceptos(titulo: str, texto: str, cantidad: int = 3) -> list[str]:
-    palabras = [
-        w.capitalize() for w in re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{4,}", f"{titulo} {texto}")
-        if w.lower() not in STOPWORDS
-    ]
-    out = []
-    for p in palabras:
-        if p not in out:
-            out.append(p)
-        if len(out) >= cantidad:
+def prompt_plan(tema: str, n: int, hechos: str) -> str:
+    p = f"Tema: {tema}\n"
+    if hechos:
+        p += f"\nHECHOS (usa solo esto):\n{hechos}\n"
+    p += (f"\nDiseña un video de {n} escenas. Responde EXACTAMENTE en este formato y nada más:\n"
+          "TITULO: <título corto y atractivo>\n"
+          "TEMA_INGLES: <2 o 3 palabras en inglés, concretas y fotografiables>\n"
+          "1 | gancho | ETIQUETA CORTA | <idea de la escena en una frase>\n"
+          "2 | contexto | ETIQUETA CORTA | <idea de la escena en una frase>\n"
+          "(sigue hasta la escena " + str(n) + ")\n"
+          "Roles permitidos: gancho, contexto, giro, desarrollo, climax, cierre. "
+          "La primera es gancho y la última es cierre.")
+    return p
+
+
+def parsear_plan(txt: str, tema: str, n: int):
+    txt = re.sub(r"[*_`#]+", "", txt)
+    t = re.search(r"TITULO:\s*(.+)", txt, re.I)
+    e = re.search(r"TEMA_INGLES:\s*(.+)", txt, re.I)
+    filas = []
+    for m in re.finditer(PATRON_PLAN, txt, re.M):
+        rol = m.group(1).lower()
+        filas.append({"rol": rol if rol in ROLES else "desarrollo",
+                      "etiqueta": limpiar_narracion(m.group(2)).rstrip(".").upper()[:40] or "ESCENA",
+                      "idea": limpiar_narracion(m.group(3))})
+    plan = (filas + plan_defecto(n)[len(filas):])[:n]
+    plan[0]["rol"] = "gancho"
+    plan[-1]["rol"] = "cierre"
+    titulo = limpiar_narracion(t.group(1)).rstrip(".") if t else tema
+    ingles = limpiar_consulta(e.group(1), "") if e else ""
+    return titulo, ingles, plan
+
+
+# ---------------- escenas ----------------
+def prompt_escena(tema, hechos, plan, i, previas):
+    p = f"Tema del video: {tema}\n"
+    if hechos:
+        p += f"\nHECHOS (usa solo esto; no inventes cifras, nombres ni procesos):\n{hechos}\n"
+    p += "\nPLAN COMPLETO DEL VIDEO:\n" + "\n".join(
+        f"{k + 1}. [{x['rol']}] {x['idea']}" for k, x in enumerate(plan)) + "\n"
+    if previas:
+        p += "\nLO YA NARRADO (continúa desde aquí sin repetirlo):\n" + " ".join(previas) + "\n"
+    p += (f"\nAhora escribe SOLO la narración de la escena {i + 1} ({plan[i]['rol']}): {plan[i]['idea']}\n"
+          f"Entre 3 y 4 oraciones completas y entre {PAL_OBJ[0]} y {PAL_OBJ[1]} palabras. "
+          "Mezcla oraciones cortas (3 a 7 palabras) con otras largas (12 a 22). ")
+    p += ("Empieza con un dato o contraste concreto, nunca con una pregunta. " if i == 0
+          else "Conecta con la escena anterior con una causa o una consecuencia. ")
+    if i == len(plan) - 1:
+        p += "Termina con una idea que cambie cómo se entendió el inicio. "
+    p += "Evita las preguntas. No uses 'Pero ¿cómo...?' ni 'en resumen'.\n" + EJEMPLO_TONO
+    return p
+
+
+def validar_escena(texto: str, i: int) -> list[str]:
+    err, n = [], len(texto.split())
+    if n < PAL_MIN:
+        err.append(f"tiene {n} palabras y necesito entre {PAL_OBJ[0]} y {PAL_OBJ[1]}; desarróllala con "
+                   "un hecho concreto o una consecuencia")
+    if n > PAL_MAX:
+        err.append(f"tiene {n} palabras; acórtala a un máximo de {PAL_OBJ[1]}")
+    if MOJIBAKE.search(texto):
+        err.append("tiene caracteres corruptos")
+    if PLACEHOLDER.search(texto):
+        err.append("tiene marcadores o notas entre corchetes")
+    if MULETILLAS.search(texto):
+        err.append("usa una muletilla prohibida")
+    if PALABRA_REPETIDA.search(texto):
+        err.append("repite una palabra seguida")
+    for m in PUNTO_ROTO.finditer(texto):
+        if not m.group(0).lower().startswith("etc"):
+            err.append(f"tiene un punto roto dentro de una oración ('{m.group(0)}')")
             break
-    while len(out) < cantidad:
-        out.append(f"Clave {len(out) + 1}")
-    return out[:cantidad]
+    for o in oraciones(texto):
+        if len(o.split()) > 30:
+            err.append("tiene una oración de más de 30 palabras; divídela")
+            break
+    if texto.count("?") > 1:
+        err.append("tiene más de una pregunta")
+    if i == 0 and texto.lstrip().startswith("¿"):
+        err.append("el gancho no puede empezar con una pregunta")
+    return err
 
 
-def estimar_segundos(texto: str, pausa: float = 0.4) -> float:
-    return round(max(6.0, len(texto.split()) * 0.44 + pausa + 0.8), 2)
+def generar_escena(tema, hechos, plan, i, previas, intentos=4) -> str:
+    base = [{"role": "system", "content": SISTEMA},
+            {"role": "user", "content": prompt_escena(tema, hechos, plan, i, previas)}]
+    msgs = list(base)
+    mejor = None
+    for k in range(1, intentos + 1):
+        raw = llamar(msgs, None, temperature=0.75 if k == 1 else 0.65)
+        txt = limpiar_narracion(raw)
+        err = validar_escena(txt, i)
+        print(f"  escena {i + 1} intento {k}/{intentos}: {len(txt.split())} palabras · "
+              f"{'OK' if not err else str(len(err)) + ' problema(s)'}", file=sys.stderr)
+        registrar_debug(f"escena {i + 1} intento {k}", f"RAW: {raw}\nLIMPIO: {txt}\nERRORES: {err}")
+        if mejor is None or len(err) < len(mejor[1]) or (
+                len(err) == len(mejor[1]) and len(txt.split()) > len(mejor[0].split())):
+            mejor = (txt, err)
+        if not err:
+            return txt
+        msgs = base + [{"role": "assistant", "content": raw},
+                       {"role": "user", "content": "Reescribe la narración de esta escena corrigiendo: "
+                        + "; ".join(err) + ". Responde solo con la narración."}]
+    txt, err = mejor
+    if len(txt.split()) >= 12:
+        print(f"  AVISO escena {i + 1}: la acepto con observaciones: {err}", file=sys.stderr)
+        return txt
+    raise RuntimeError(f"La escena {i + 1} salió vacía o demasiado corta tras {intentos} intentos "
+                       f"(mira {DEBUG_LOG.name}).")
 
 
-bloques = generar_bloques_guion(tema, cantidad=5)
+def generar_narracion(tema: str, n: int, hechos: str) -> dict:
+    plan_txt = llamar([{"role": "system", "content": SISTEMA},
+                       {"role": "user", "content": prompt_plan(tema, n, hechos)}], None, 0.6)
+    registrar_debug("PLAN", plan_txt)
+    titulo, ingles, plan = parsear_plan(plan_txt, tema, n)
+    print(f"Plan: {titulo} · " + " / ".join(p["etiqueta"] for p in plan), file=sys.stderr)
 
-meta_prompt = (
-    f"Tema: '{tema}'. Asigna metadatos visuales a cada bloque SIN alterar su texto:\n"
-    '{"titulo":"...","escenas":[{"etiqueta":"...","rol":"...","tipoVisual":"stock_pix",'
-    '"varianteLayout":"hero_imagen","iconoClave":"orbita","etiquetaCorta":"...",'
-    '"titulo":"...","consultaPixabay":"space launch","nodos":["a","b","c"],'
-    '"metricas":[{"etiqueta":"Eje","valor":"Dato"},{"etiqueta":"Matiz","valor":"Idea"}]}]}\n'
-    f"Exactamente {len(bloques)} escenas.\n"
-    + "\n".join(f"{i}. {b['texto'][:140]}" for i, b in enumerate(bloques, start=1))
-)
+    escenas, previas = [], []
+    for i in range(n):
+        txt = generar_escena(tema, hechos, plan, i, previas)
+        escenas.append({"rol": plan[i]["rol"], "etiqueta": plan[i]["etiqueta"], "texto": txt})
+        previas.append(txt)
 
-meta_data = {}
-try:
-    meta_data = extraer_json_robusto(
-        llamar_ollama([{"role": "user", "content": meta_prompt}], json_mode=True, temperature=0.4, repeat_penalty=1.08)
-    )
-except Exception:
-    meta_data = {}
+    total = sum(len(e["texto"].split()) for e in escenas)
+    preguntas = sum(e["texto"].count("?") for e in escenas)
+    print(f"Guion completo: {total} palabras · {preguntas} pregunta(s)", file=sys.stderr)
+    return {"titulo": titulo, "temaIngles": ingles, "escenas": escenas}
 
-raw_meta = meta_data.get("escenas") if isinstance(meta_data.get("escenas"), list) else []
-tipos_validos = {"flujo_pasos", "checklist_accion", "comparativa_ui", "stock_pix"}
-layouts_orden = ["hero_imagen", "comparativa", "lista_hitos", "curva_progreso", "resumen_metricas"]
 
-escenas_limpias = []
-cursor = 0.0
-prev_escenas = guion_actual.get("escenas", []) if isinstance(guion_actual.get("escenas"), list) else []
+# ---------------- metadatos visuales ----------------
+def metadatos(esc: dict, i: int, tema_en: str) -> dict:
+    texto = esc["texto"]
+    toks_n = {norm(w) for w in texto.split()}
+    m: dict = {}
+    try:
+        m = llamar([
+            {"role": "system", "content": "Eres director de arte de videos verticales. Responde solo JSON."},
+            {"role": "user", "content":
+             f"Tema del video (inglés): {tema_en}\nTexto de la escena: {texto}\n"
+             "consultaPixabay: 2 a 3 palabras en inglés, concretas y fotografiables (objeto o lugar real, "
+             "no conceptos abstractos). "
+             "palabrasClave: 1 a 3 palabras SUELTAS copiadas tal cual del texto (sustantivos o términos técnicos). "
+             "titulo: máx 6 palabras. subtitulo: máx 10 palabras. nodos: 3 palabras clave. "
+             "metricas: solo si el texto trae una cifra; si no, lista vacía."}],
+            SCHEMA_META, 0.4)
+    except Exception as ex:
+        print(f"[meta escena {i + 1}] usando valores por defecto: {ex}", file=sys.stderr)
 
-for idx, bloque in enumerate(bloques, start=1):
-    parrafo = bloque["texto"]
-    item = raw_meta[idx - 1] if idx - 1 < len(raw_meta) and isinstance(raw_meta[idx - 1], dict) else {}
-    dur = estimar_segundos(parrafo, bloque["pausaSeg"])
-    ini = round(cursor, 2)
-    fin = round(cursor + dur, 2)
-    cursor = fin
+    layout = m.get("varianteLayout") if m.get("varianteLayout") in LAYOUTS else LAYOUTS[i % len(LAYOUTS)]
+    icono = m.get("iconoClave") if m.get("iconoClave") in ICONOS else ICONOS[i % len(ICONOS)]
+    etiqueta = esc["etiqueta"].strip()
 
-    etiqueta = limpiar_texto(item.get("etiqueta"), "APERTURA" if idx == 1 else ("REMATE" if idx == len(bloques) else f"ACTO {idx}")).upper()
-    rol = re.sub(r"[^a-záéíóúñ0-9_-]+", "", str(item.get("rol") or "desarrollo").lower()) or "desarrollo"
-    titulo_esc = limpiar_texto(item.get("titulo"), etiqueta.title())
-    tipo_visual = item.get("tipoVisual") if item.get("tipoVisual") in tipos_validos else "stock_pix"
-    layout = item.get("varianteLayout") if item.get("varianteLayout") in layouts_orden else layouts_orden[(idx - 1) % len(layouts_orden)]
-    if escenas_limpias and escenas_limpias[-1]["varianteLayout"] == layout:
-        layout = layouts_orden[(layouts_orden.index(layout) + 1) % len(layouts_orden)]
+    claves = []
+    for x in (m.get("palabrasClave") or []):
+        for w in str(x).split():
+            w = w.strip(".,;:!?¿¡\"“”()")
+            if (norm(w) in toks_n and norm(w) not in FUNC_N and len(norm(w)) >= 4
+                    and w.lower() not in [c.lower() for c in claves]):
+                claves.append(w)
+    claves = claves[:3]
 
-    nodos = [limpiar_texto(n, "")[:28] for n in (item.get("nodos") or [])[:3] if limpiar_texto(n, "")]
-    if len(nodos) < 3:
-        for c in extraer_conceptos(titulo_esc, parrafo, 3):
-            if c not in nodos:
-                nodos.append(c)
-            if len(nodos) == 3:
-                break
+    nodos = [reparar_mojibake(x) for x in (m.get("nodos") or []) if str(x).strip()][:3]
+    for c in claves + [w.strip(".,;:") for w in etiqueta.split() if len(w) > 3]:
+        if len(nodos) >= 3:
+            break
+        if c.lower() not in [x.lower() for x in nodos]:
+            nodos.append(c.capitalize())
 
-    metricas = item.get("metricas") if isinstance(item.get("metricas"), list) and len(item.get("metricas")) >= 2 else [
-        {"etiqueta": "Ritmo", "valor": bloque["ritmo"][:16]},
-        {"etiqueta": "Pausa", "valor": f"{bloque['pausaSeg']}s"},
-    ]
-    prev = prev_escenas[idx - 1] if idx - 1 < len(prev_escenas) and isinstance(prev_escenas[idx - 1], dict) else {}
+    metricas = [{"etiqueta": reparar_mojibake(x.get("etiqueta", "")), "valor": reparar_mojibake(x.get("valor", ""))}
+                for x in (m.get("metricas") or []) if isinstance(x, dict) and str(x.get("valor", "")).strip()][:2]
+    if layout == "resumen_metricas" and not metricas:
+        layout = "hero_imagen"
+    if layout in ("comparativa", "lista_hitos") and len(nodos) < 2:
+        layout = "hero_imagen"
 
-    escenas_limpias.append({
-        "id": idx,
-        "etiqueta": etiqueta,
-        "rol": rol,
-        "ritmo": bloque["ritmo"],
-        "pausaSeg": bloque["pausaSeg"],
-        "tipoVisual": tipo_visual,
+    corta = reparar_mojibake(m.get("etiquetaCorta") or (nodos[0] if nodos else etiqueta))
+    return {
         "varianteLayout": layout,
-        "iconoClave": re.sub(r"[^a-záéíóúñ0-9_]+", "", str(item.get("iconoClave") or "orbita").lower()) or "orbita",
-        "etiquetaCorta": limpiar_texto(item.get("etiquetaCorta"), nodos[0])[:24],
-        "titulo": titulo_esc,
-        "subtitulo": parrafo,
-        "consultaPixabay": limpiar_texto(item.get("consultaPixabay"), "space launch"),
-        "inicioSeg": ini,
-        "finSeg": fin,
-        "imagenArchivo": prev.get("imagenArchivo", ""),
+        "iconoClave": icono,
+        "etiquetaCorta": cortar(corta, 24),
+        "titulo": reparar_mojibake(m.get("titulo") or etiqueta.title()),
+        "subtitulo": reparar_mojibake(m.get("subtitulo") or ""),
+        "consultaPixabay": limpiar_consulta(m.get("consultaPixabay", ""), tema_en),
+        "palabrasClave": claves,
         "nodos": nodos,
-        "metricas": metricas[:2],
-        "subtitulosFrases": [{"texto": parrafo, "inicioSeg": ini, "finSeg": fin}],
-    })
+        "metricas": metricas,
+    }
 
-nuevo_guion = {
-    "titulo": limpiar_texto(meta_data.get("titulo"), tema),
-    "audioArchivo": guion_actual.get("audioArchivo", "assets/narracion_guion.wav"),
-    "duracionSeg": escenas_limpias[-1]["finSeg"],
-    "estimacionPrevia": True,
-    "escenas": escenas_limpias,
-}
-guion_path.write_text(json.dumps(nuevo_guion, ensure_ascii=False, indent=2), encoding="utf-8")
-print(f"Guion OK ({modelo}): {len(escenas_limpias)} actos | {nuevo_guion['duracionSeg']}s (estimacion previa)")
+
+def rol_ui(rol: str) -> str:
+    return {"gancho": "introducción", "cierre": "conclusión"}.get(rol, "proceso")
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("tema")
+    ap.add_argument("--modo", choices=["ia", "propia"], default="propia")
+    ap.add_argument("--escenas", type=int, default=5)
+    a = ap.parse_args()
+
+    hechos = hechos_wikipedia(a.tema)
+    print(f"Hechos de apoyo: {len(hechos)} caracteres")
+    nar = generar_narracion(a.tema, a.escenas, hechos)
+    tema_en = limpiar_consulta(nar.get("temaIngles", ""), "science technology")
+
+    escenas = []
+    for i, e in enumerate(nar["escenas"]):
+        meta = metadatos(e, i, tema_en)
+        escenas.append({
+            "id": i + 1,
+            "etiqueta": e["etiqueta"].upper(),
+            "rol": rol_ui(e["rol"]),
+            "ritmo": "medio",
+            "pausaSeg": 0.4,
+            "tipoVisual": "stock_pix",
+            **meta,
+            "inicioSeg": None,
+            "finSeg": None,
+            "imagenArchivo": "",
+            "texto": e["texto"],
+            "subtitulosFrases": [{"texto": e["texto"], "inicioSeg": None, "finSeg": None}],
+        })
+
+    guion = {
+        "version": 2,
+        "fase": "borrador",
+        "modoVoz": a.modo,
+        "tema": a.tema,
+        "temaIngles": tema_en,
+        "titulo": nar["titulo"],
+        "audioArchivo": "assets/narracion_guion.wav",
+        "duracionSeg": None,
+        "estimacionPrevia": True,
+        "fps": 30,
+        "escenas": escenas,
+    }
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(guion, ensure_ascii=False, indent=2), encoding="utf-8")
+    palabras = sum(len(e["texto"].split()) for e in escenas)
+    print(f"Guion OK ({MODELO}): {len(escenas)} actos | {palabras} palabras | media: {tema_en}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        DEBUG_LOG.write_text("\n\n".join(DEBUG), encoding="utf-8")
+        print(f"\nDetalle de lo que respondió el modelo: {DEBUG_LOG}", file=sys.stderr)
+        raise

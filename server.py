@@ -81,6 +81,7 @@ async def emitir(job: JobState, tipo: str, mensaje: str, extra: dict[str, Any] |
 def run_cmd(args: list[str], cwd: Path = BASE_DIR) -> tuple[int, str]:
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     env["FORCE_COLOR"] = "0"
     env["NO_COLOR"] = "1"
     proc = subprocess.run(
@@ -103,7 +104,7 @@ def leer_resumen_guion() -> dict[str, Any]:
     escenas = data.get("escenas") or []
     return {
         "titulo": data.get("titulo", ""),
-        "duracionSeg": data.get("duracionSeg", 0),
+        "duracionSeg": data.get("duracionSeg") or 0,
         "numEscenas": len(escenas),
         "layouts": [e.get("varianteLayout") for e in escenas],
         "escenas": escenas,
@@ -198,7 +199,7 @@ async def ejecutar_pipeline(job: JobState) -> None:
             await emitir(job, "etapa", "Generando guion con Ollama...", {"etapa": "guion"})
 
             code, log = await asyncio.to_thread(
-                run_cmd, [python_exe, "generar_guion.py", job.tema]
+                run_cmd, [python_exe, "generar_guion.py", job.tema, "--modo", job.modo_voz]
             )
             if code != 0:
                 raise RuntimeError(f"Error en generar_guion.py:\n{log[-1000:]}")
@@ -279,16 +280,17 @@ async def ejecutar_pipeline(job: JobState) -> None:
                 if code != 0:
                     raise RuntimeError(f"Error en generar_desde_guion.py:\n{log[-1000:]}")
 
-            # 5. Sincronización de subtítulos y duraciones reales
+            # 5. Sincronía real palabra por palabra con el audio (recorta silencios, fija duración real)
             job.etapa_actual = "sync"
             job.progreso = 82
-            await emitir(job, "etapa", "Sincronizando tiempos con el audio real...", {"etapa": "sync"})
+            await emitir(job, "etapa", "Alineando guion con tu voz (palabra por palabra)...", {"etapa": "sync"})
 
+            python_alinear = os.environ.get("FLUVO_PY_ALINEAR", python_exe)
             code, log = await asyncio.to_thread(
-                run_cmd, [python_exe, "voz_local/sincronizar_tiempos.py"]
+                run_cmd, [python_alinear, "voz_local/alinear_voz.py"]
             )
             if code != 0:
-                raise RuntimeError(f"Error en sincronizar_tiempos.py:\n{log[-1000:]}")
+                raise RuntimeError(f"Error en alinear_voz.py:\n{log[-1000:]}")
 
             resumen_sync = leer_resumen_guion()
             resumen_sync_limpio = {k: v for k, v in resumen_sync.items() if k != "escenas"}
@@ -296,7 +298,7 @@ async def ejecutar_pipeline(job: JobState) -> None:
                 job,
                 "sync_lista",
                 f"Subtítulos sincronizados ({resumen_sync.get('duracionSeg', 0)}s reales).",
-                {"etapa": "sync", "guion": resumen_sync_limpio},
+                {"etapa": "sync", "guion": resumen_sync_limpio, "log": log[-600:]},
             )
 
             # 6. Render Remotion

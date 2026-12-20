@@ -1,100 +1,58 @@
 ﻿import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import guionRaw from "../../public/guion.json";
-import { GuionConfig } from "../guionData";
 import { obtenerPaletaPorGuion, PaletaTema } from "../temasVisuales";
 
-const guion = guionRaw as GuionConfig;
+type PalabraT = { t: string; ini: number; fin: number };
+type Frase = { texto: string; inicioSeg: number; finSeg: number; palabras?: PalabraT[] };
 
-const PALABRAS_CLAVE = new Set([
-  "no", "si", "sí", "clave", "real", "mejor", "peor", "paso", "pasos",
-  "flujo", "sistema", "control", "visual", "simple", "claro",
-  "espacio", "luna", "marte", "nasa", "apollo", "gagarin", "cohete",
-  "orbita", "órbita", "futuro", "historia", "primer", "primera",
-]);
+const G = guionRaw as any;
+const norm = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 
-function limpiarPalabra(palabra: string): string {
-  return palabra.toLowerCase().replace(/[.,;:!?¿¡"()]/g, "");
-}
+const FRASES: Frase[] = G.escenas.flatMap((e: any) => e.subtitulosFrases ?? []);
+const CLAVES = new Set<string>(
+  [
+    ...G.escenas.flatMap((e: any) => (e.palabrasClave ?? e.nodos ?? []) as string[]).map(norm),
+    ...((G.eventos ?? []) as any[]).filter((ev) => ev.tipo === "palabra").map((ev) => norm(ev.texto)),
+  ].filter(Boolean)
+);
 
-function limpiarTextoBasura(texto: string): string {
-  return texto
-    .replace(/\[?\s*l[íi]ne[ao]\s+(en\s+)?blanco\s*\]?\.?/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export const SubtitulosDinamicos: React.FC<{ paleta?: PaletaTema }> = ({
-  paleta,
-}) => {
+export const SubtitulosDinamicos: React.FC<{ paleta?: PaletaTema }> = ({ paleta }) => {
   const frame = useCurrentFrame();
   const { fps, height } = useVideoConfig();
-  const tiempoActual = frame / fps;
+  const t = frame / fps;
 
-  const todasFrases = guion.escenas.flatMap((e) => e.subtitulosFrases || []);
-  const activa = todasFrases.find(
-    (f) => tiempoActual >= f.inicioSeg && tiempoActual <= f.finSeg
-  );
-
+  const activa = FRASES.find((f) => t >= f.inicioSeg && t < f.finSeg);
   if (!activa) return null;
 
-  const textoLimpio = limpiarTextoBasura(activa.texto);
-  if (!textoLimpio) return null;
+  const p = paleta ?? obtenerPaletaPorGuion(`${G.titulo ?? ""}`, G.tema);
 
-  const paletaFinal =
-    paleta ??
-    obtenerPaletaPorGuion(
-      `${(guion as { tema?: string; titulo?: string }).tema ?? ""} ${textoLimpio}`,
-      (guion as { tema?: string }).tema
-    );
+  const palabras: PalabraT[] = activa.palabras?.length
+    ? activa.palabras
+    : (() => {
+        const ws = activa.texto.split(/\s+/).filter(Boolean);
+        const d = (activa.finSeg - activa.inicioSeg) / ws.length;
+        return ws.map((w, i) => ({ t: w, ini: activa.inicioSeg + i * d, fin: activa.inicioSeg + (i + 1) * d }));
+      })();
 
-  const palabras = textoLimpio.split(/\s+/).filter(Boolean);
+  const idxActual = palabras.reduce((acc, w, i) => (t >= w.ini ? i : acc), -1);
 
-  // Divide en bloques dinámicos de máximo 4 palabras según el avance de la frase
-  const TAMANO_BLOQUE = 4;
-  const totalBloques = Math.max(1, Math.ceil(palabras.length / TAMANO_BLOQUE));
-  const duracionFrase = Math.max(0.25, activa.finSeg - activa.inicioSeg);
-  const progresoFrase = Math.min(
-    0.9999,
-    Math.max(0, (tiempoActual - activa.inicioSeg) / duracionFrase)
-  );
-  const indiceBloque = Math.floor(progresoFrase * totalBloques);
-  const inicioBloque = indiceBloque * TAMANO_BLOQUE;
-  const palabrasVisibles = palabras.slice(inicioBloque, inicioBloque + TAMANO_BLOQUE);
-
-  // Animación pop en cada cambio de bloque
-  const duracionBloque = duracionFrase / totalBloques;
-  const tiempoEnBloque = Math.max(
-    0,
-    tiempoActual - (activa.inicioSeg + indiceBloque * duracionBloque)
-  );
   const pop = spring({
-    frame: Math.round(tiempoEnBloque * fps),
+    frame: Math.round((t - activa.inicioSeg) * fps),
     fps,
-    config: { damping: 14, stiffness: 180, mass: 0.6 },
+    config: { damping: 14, stiffness: 200, mass: 0.55 },
   });
-
-  const entrada = interpolate(
-    tiempoActual,
-    [activa.inicioSeg, activa.inicioSeg + 0.08],
-    [0, 1],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-  const salida = interpolate(
-    tiempoActual,
-    [activa.finSeg - 0.08, activa.finSeg],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-  const visibilidad = Math.min(entrada, salida);
-
-  const topSeguro = Math.round(height * 0.68);
+  const salida = interpolate(t, [activa.finSeg - 0.06, activa.finSeg], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <div
       style={{
         position: "absolute",
-        top: topSeguro,
+        top: Math.round(height * 0.68),
         left: 0,
         right: 0,
         display: "flex",
@@ -107,21 +65,20 @@ export const SubtitulosDinamicos: React.FC<{ paleta?: PaletaTema }> = ({
     >
       <div
         style={{
-          opacity: visibilidad,
-          transform: `translateY(${interpolate(pop, [0, 1], [12, 0])}px) scale(${interpolate(pop, [0, 1], [0.92, 1])})`,
+          opacity: salida,
+          transform: `translateY(${interpolate(pop, [0, 1], [12, 0])}px) scale(${interpolate(pop, [0, 1], [0.94, 1])})`,
           maxWidth: 960,
           padding: "14px 26px",
           borderRadius: 18,
           backgroundColor: "rgba(5, 8, 20, 0.58)",
           backdropFilter: "blur(6px)",
-          border: `1px solid ${paletaFinal.primario}33`,
+          border: `1px solid ${p.primario}33`,
           textAlign: "center",
-          fontSize: 44,
+          fontSize: 46,
           fontWeight: 900,
           lineHeight: 1.18,
           letterSpacing: 0.8,
           textTransform: "uppercase",
-          textShadow: "0 4px 18px rgba(0, 0, 0, 0.9)",
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
@@ -129,22 +86,27 @@ export const SubtitulosDinamicos: React.FC<{ paleta?: PaletaTema }> = ({
           rowGap: 6,
         }}
       >
-        {palabrasVisibles.map((palabra, index) => {
-          const limpia = limpiarPalabra(palabra);
-          const esDestacada =
-            PALABRAS_CLAVE.has(limpia) || /\d/.test(limpia) || limpia.length >= 8;
-
+        {palabras.map((w, i) => {
+          const actual = i === idxActual;
+          const clave = CLAVES.has(norm(w.t)) || /\d/.test(w.t);
+          const escala = actual
+            ? interpolate(t, [w.ini, w.ini + 0.1], [1, 1.1], { extrapolateRight: "clamp" })
+            : 1;
           return (
             <span
-              key={`${indiceBloque}-${palabra}-${index}`}
+              key={`${activa.inicioSeg}-${i}`}
               style={{
-                color: esDestacada ? paletaFinal.acentoTexto : "#F8FAFC",
-                textShadow: esDestacada
-                  ? `0 0 18px ${paletaFinal.primario}AA, 0 4px 14px rgba(0,0,0,0.9)`
-                  : "0 4px 14px rgba(0,0,0,0.9)",
+                display: "inline-block",
+                transform: `scale(${escala})`,
+                color: actual || clave ? p.acentoTexto : "#F8FAFC",
+                opacity: i > idxActual ? 0.6 : 1,
+                textShadow:
+                  actual || clave
+                    ? `0 0 18px ${p.primario}AA, 0 4px 14px rgba(0,0,0,0.9)`
+                    : "0 4px 14px rgba(0,0,0,0.9)",
               }}
             >
-              {palabra}
+              {w.t}
             </span>
           );
         })}
