@@ -1,242 +1,1168 @@
 {
-  "titulo": "Historia de los viajes espaciales",
+  "version": 2,
+  "fase": "sincronizado",
+  "modoVoz": "ia",
+  "tema": "Como automatizar mis videos con IA",
+  "temaIngles": "science technology",
+  "titulo": "Automatiza tus Vídeos con IA",
   "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": 51.52,
-  "estimacionPrevia": true,
+  "duracionSeg": 52.071,
+  "estimacionPrevia": false,
+  "fps": 30,
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "ORIGEN DEL SUEÑO ESPACIAL",
+      "etiqueta": "AUTOMATIZACIÓN",
       "rol": "introducción",
-      "ritmo": "intención corta",
+      "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "hero_imagen",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Origen",
-      "titulo": "Origen Del Sueño Espacial",
-      "subtitulo": "En el año 1962, la Tierra parecía un mundo inalcanzable para viajar más allá de su atmósfera.",
-      "consultaPixabay": "space launch",
-      "inicioSeg": 0.0,
-      "finSeg": 8.68,
-      "imagenArchivo": "assets/media/escena_1.jpg",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lab",
+      "etiquetaCorta": "tech",
+      "titulo": "Tech Editing",
+      "subtitulo": "AI Speeds Up",
+      "consultaPixabay": "lab lab coat",
+      "palabrasClave": [],
       "nodos": [
-        "a",
-        "Origen",
-        "Sueño"
+        "video editing",
+        "postprocessing",
+        "artificial intelligence"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Eje",
-          "valor": "Tiempo"
-        },
-        {
-          "etiqueta": "Matiz",
-          "valor": "Inaccesibilidad"
-        }
-      ],
+      "metricas": [],
+      "inicioSeg": 0.0,
+      "finSeg": 7.7,
+      "imagenArchivo": "assets/media/escena_1.jpg",
+      "texto": "En promedio, cada video requiere hasta 10 horas para la edición y el postproceso. Con IA, ese tiempo se reduce a solo minutos.",
       "subtitulosFrases": [
         {
-          "texto": "En el año 1962, la Tierra parecía un mundo inalcanzable para viajar más allá de su atmósfera.",
+          "texto": "En promedio,",
           "inicioSeg": 0.0,
-          "finSeg": 8.68
+          "finSeg": 0.788,
+          "palabras": [
+            {
+              "t": "En",
+              "ini": 0.0,
+              "fin": 0.158
+            },
+            {
+              "t": "promedio,",
+              "ini": 0.158,
+              "fin": 0.788
+            }
+          ]
+        },
+        {
+          "texto": "cada video requiere hasta",
+          "inicioSeg": 0.788,
+          "finSeg": 2.522,
+          "palabras": [
+            {
+              "t": "cada",
+              "ini": 0.788,
+              "fin": 1.103
+            },
+            {
+              "t": "video",
+              "ini": 1.103,
+              "fin": 1.497
+            },
+            {
+              "t": "requiere",
+              "ini": 1.497,
+              "fin": 2.128
+            },
+            {
+              "t": "hasta",
+              "ini": 2.128,
+              "fin": 2.522
+            }
+          ]
+        },
+        {
+          "texto": "10 horas",
+          "inicioSeg": 2.522,
+          "finSeg": 3.074,
+          "palabras": [
+            {
+              "t": "10",
+              "ini": 2.522,
+              "fin": 2.68
+            },
+            {
+              "t": "horas",
+              "ini": 2.68,
+              "fin": 3.074
+            }
+          ]
+        },
+        {
+          "texto": "para la edición",
+          "inicioSeg": 3.074,
+          "finSeg": 4.098,
+          "palabras": [
+            {
+              "t": "para",
+              "ini": 3.074,
+              "fin": 3.389
+            },
+            {
+              "t": "la",
+              "ini": 3.389,
+              "fin": 3.546
+            },
+            {
+              "t": "edición",
+              "ini": 3.546,
+              "fin": 4.098
+            }
+          ]
+        },
+        {
+          "texto": "y el postproceso.",
+          "inicioSeg": 4.098,
+          "finSeg": 5.201,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 4.098,
+              "fin": 4.177
+            },
+            {
+              "t": "el",
+              "ini": 4.177,
+              "fin": 4.335
+            },
+            {
+              "t": "postproceso.",
+              "ini": 4.335,
+              "fin": 5.201
+            }
+          ]
+        },
+        {
+          "texto": "Con IA,",
+          "inicioSeg": 5.201,
+          "finSeg": 5.569,
+          "palabras": [
+            {
+              "t": "Con",
+              "ini": 5.201,
+              "fin": 5.422
+            },
+            {
+              "t": "IA,",
+              "ini": 5.422,
+              "fin": 5.569
+            }
+          ]
+        },
+        {
+          "texto": "ese tiempo se reduce",
+          "inicioSeg": 5.569,
+          "finSeg": 6.818,
+          "palabras": [
+            {
+              "t": "ese",
+              "ini": 5.569,
+              "fin": 5.789
+            },
+            {
+              "t": "tiempo",
+              "ini": 5.789,
+              "fin": 6.23
+            },
+            {
+              "t": "se",
+              "ini": 6.23,
+              "fin": 6.377
+            },
+            {
+              "t": "reduce",
+              "ini": 6.377,
+              "fin": 6.818
+            }
+          ]
+        },
+        {
+          "texto": "a solo minutos.",
+          "inicioSeg": 6.818,
+          "finSeg": 7.7,
+          "palabras": [
+            {
+              "t": "a",
+              "ini": 6.818,
+              "fin": 6.892
+            },
+            {
+              "t": "solo",
+              "ini": 6.892,
+              "fin": 7.186
+            },
+            {
+              "t": "minutos.",
+              "ini": 7.186,
+              "fin": 7.7
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "En promedio, cada video requiere hasta 10 horas para la edición y el postproceso.",
+          "inicioSeg": 0.0,
+          "finSeg": 5.101
+        },
+        {
+          "texto": "Con IA, ese tiempo se reduce a solo minutos.",
+          "inicioSeg": 5.101,
+          "finSeg": 7.7
         }
       ]
     },
     {
       "id": 2,
-      "etiqueta": "LÍNEA EN BLANCO",
-      "rol": "desarrollo",
-      "ritmo": "directo",
+      "etiqueta": "TECNOLOGÍA",
+      "rol": "proceso",
+      "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "comparativa",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Línea",
-      "titulo": "Línea En Blanco",
-      "subtitulo": "[LÍNIA EN BLANCO].",
-      "consultaPixabay": "space launch",
-      "inicioSeg": 8.68,
-      "finSeg": 14.68,
-      "imagenArchivo": "assets/media/escena_2.jpg",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "SciTech",
+      "titulo": "AI Analyzes Video",
+      "subtitulo": "Key Moments, Precise Subtitles",
+      "consultaPixabay": "smartphone technology",
+      "palabrasClave": [],
       "nodos": [
-        "b",
-        "Línea",
-        "Blanco"
+        "Tecnología"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Ritmo",
-          "valor": "directo"
-        },
-        {
-          "etiqueta": "Pausa",
-          "valor": "0.4s"
-        }
-      ],
+      "metricas": [],
+      "inicioSeg": 7.7,
+      "finSeg": 20.018,
+      "imagenArchivo": "assets/media/escena_2.jpg",
+      "texto": "La IA analiza tu video y identifica automáticamente los momentos clave. Corta las partes innecesarias con solo un parpadeo. Y genera subtítulos precisos para mejorar la accesibilidad.",
       "subtitulosFrases": [
         {
-          "texto": "[LÍNIA EN BLANCO].",
-          "inicioSeg": 8.68,
-          "finSeg": 14.68
+          "texto": "La IA analiza tu",
+          "inicioSeg": 7.7,
+          "finSeg": 8.764,
+          "palabras": [
+            {
+              "t": "La",
+              "ini": 7.7,
+              "fin": 7.864
+            },
+            {
+              "t": "IA",
+              "ini": 7.864,
+              "fin": 8.027
+            },
+            {
+              "t": "analiza",
+              "ini": 8.027,
+              "fin": 8.6
+            },
+            {
+              "t": "tu",
+              "ini": 8.6,
+              "fin": 8.764
+            }
+          ]
+        },
+        {
+          "texto": "video y identifica automáticamente",
+          "inicioSeg": 8.764,
+          "finSeg": 11.3,
+          "palabras": [
+            {
+              "t": "video",
+              "ini": 8.764,
+              "fin": 9.173
+            },
+            {
+              "t": "y",
+              "ini": 9.173,
+              "fin": 9.255
+            },
+            {
+              "t": "identifica",
+              "ini": 9.255,
+              "fin": 10.073
+            },
+            {
+              "t": "automáticamente",
+              "ini": 10.073,
+              "fin": 11.3
+            }
+          ]
+        },
+        {
+          "texto": "los momentos clave.",
+          "inicioSeg": 11.3,
+          "finSeg": 12.609,
+          "palabras": [
+            {
+              "t": "los",
+              "ini": 11.3,
+              "fin": 11.546
+            },
+            {
+              "t": "momentos",
+              "ini": 11.546,
+              "fin": 12.2
+            },
+            {
+              "t": "clave.",
+              "ini": 12.2,
+              "fin": 12.609
+            }
+          ]
+        },
+        {
+          "texto": "Corta las partes innecesarias",
+          "inicioSeg": 12.609,
+          "finSeg": 14.297,
+          "palabras": [
+            {
+              "t": "Corta",
+              "ini": 12.609,
+              "fin": 12.934
+            },
+            {
+              "t": "las",
+              "ini": 12.934,
+              "fin": 13.129
+            },
+            {
+              "t": "partes",
+              "ini": 13.129,
+              "fin": 13.518
+            },
+            {
+              "t": "innecesarias",
+              "ini": 13.518,
+              "fin": 14.297
+            }
+          ]
+        },
+        {
+          "texto": "con solo un parpadeo.",
+          "inicioSeg": 14.297,
+          "finSeg": 15.4,
+          "palabras": [
+            {
+              "t": "con",
+              "ini": 14.297,
+              "fin": 14.491
+            },
+            {
+              "t": "solo",
+              "ini": 14.491,
+              "fin": 14.751
+            },
+            {
+              "t": "un",
+              "ini": 14.751,
+              "fin": 14.881
+            },
+            {
+              "t": "parpadeo.",
+              "ini": 14.881,
+              "fin": 15.4
+            }
+          ]
+        },
+        {
+          "texto": "Y genera subtítulos precisos",
+          "inicioSeg": 15.4,
+          "finSeg": 17.663,
+          "palabras": [
+            {
+              "t": "Y",
+              "ini": 15.4,
+              "fin": 15.491
+            },
+            {
+              "t": "genera",
+              "ini": 15.491,
+              "fin": 16.034
+            },
+            {
+              "t": "subtítulos",
+              "ini": 16.034,
+              "fin": 16.939
+            },
+            {
+              "t": "precisos",
+              "ini": 16.939,
+              "fin": 17.663
+            }
+          ]
+        },
+        {
+          "texto": "para mejorar la accesibilidad.",
+          "inicioSeg": 17.663,
+          "finSeg": 20.018,
+          "palabras": [
+            {
+              "t": "para",
+              "ini": 17.663,
+              "fin": 18.026
+            },
+            {
+              "t": "mejorar",
+              "ini": 18.026,
+              "fin": 18.659
+            },
+            {
+              "t": "la",
+              "ini": 18.659,
+              "fin": 18.841
+            },
+            {
+              "t": "accesibilidad.",
+              "ini": 18.841,
+              "fin": 20.018
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "La IA analiza tu video y identifica automáticamente los momentos clave.",
+          "inicioSeg": 7.7,
+          "finSeg": 12.509
+        },
+        {
+          "texto": "Corta las partes innecesarias con solo un parpadeo.",
+          "inicioSeg": 12.509,
+          "finSeg": 15.3
+        },
+        {
+          "texto": "Y genera subtítulos precisos para mejorar la accesibilidad.",
+          "inicioSeg": 15.3,
+          "finSeg": 20.018
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "COOPERACIÓN CIENTÍFICA",
-      "rol": "desarrollo",
-      "ritmo": "intención corta",
+      "etiqueta": "EFICIENCIA",
+      "rol": "proceso",
+      "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "hero_imagen",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Coop",
-      "titulo": "Cooperación Científica",
-      "subtitulo": "Pero ¿cómo las mentes brillantes de los científicos comenzaron a ver la humanidad como un solo organismo, un experimento en cooperación planetaria?",
-      "consultaPixabay": "scientists working together",
-      "inicioSeg": 14.68,
-      "finSeg": 25.56,
-      "imagenArchivo": "assets/media/escena_3.jpg",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lab",
+      "etiquetaCorta": "TechIA",
+      "titulo": "Upload & AI Magic",
+      "subtitulo": "Let the Algorithms Work",
+      "consultaPixabay": "lab tech",
+      "palabrasClave": [],
       "nodos": [
-        "c",
-        "Cooperación",
-        "Científica"
+        "AI",
+        "data",
+        "video"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Eje",
-          "valor": "Ideas"
-        },
-        {
-          "etiqueta": "Matiz",
-          "valor": "Humanidad unida"
-        }
-      ],
+      "metricas": [],
+      "inicioSeg": 20.018,
+      "finSeg": 31.01,
+      "imagenArchivo": "assets/media/escena_3.jpg",
+      "texto": "No te preocupes si no tienes experiencia, basta con que ofrezcas datos y la IA hará el trabajo. Sólo necesitas subir tu video y los algoritmos se encargarán del resto.",
       "subtitulosFrases": [
         {
-          "texto": "Pero ¿cómo las mentes brillantes de los científicos comenzaron a ver la humanidad como un solo organismo, un experimento en cooperación planetaria?",
-          "inicioSeg": 14.68,
-          "finSeg": 25.56
+          "texto": "No te preocupes si",
+          "inicioSeg": 20.018,
+          "finSeg": 21.2,
+          "palabras": [
+            {
+              "t": "No",
+              "ini": 20.018,
+              "fin": 20.175
+            },
+            {
+              "t": "te",
+              "ini": 20.175,
+              "fin": 20.333
+            },
+            {
+              "t": "preocupes",
+              "ini": 20.333,
+              "fin": 21.042
+            },
+            {
+              "t": "si",
+              "ini": 21.042,
+              "fin": 21.2
+            }
+          ]
+        },
+        {
+          "texto": "no tienes experiencia,",
+          "inicioSeg": 21.2,
+          "finSeg": 22.697,
+          "palabras": [
+            {
+              "t": "no",
+              "ini": 21.2,
+              "fin": 21.357
+            },
+            {
+              "t": "tienes",
+              "ini": 21.357,
+              "fin": 21.83
+            },
+            {
+              "t": "experiencia,",
+              "ini": 21.83,
+              "fin": 22.697
+            }
+          ]
+        },
+        {
+          "texto": "basta con que ofrezcas",
+          "inicioSeg": 22.697,
+          "finSeg": 24.194,
+          "palabras": [
+            {
+              "t": "basta",
+              "ini": 22.697,
+              "fin": 23.091
+            },
+            {
+              "t": "con",
+              "ini": 23.091,
+              "fin": 23.328
+            },
+            {
+              "t": "que",
+              "ini": 23.328,
+              "fin": 23.564
+            },
+            {
+              "t": "ofrezcas",
+              "ini": 23.564,
+              "fin": 24.194
+            }
+          ]
+        },
+        {
+          "texto": "datos y la IA",
+          "inicioSeg": 24.194,
+          "finSeg": 24.983,
+          "palabras": [
+            {
+              "t": "datos",
+              "ini": 24.194,
+              "fin": 24.588
+            },
+            {
+              "t": "y",
+              "ini": 24.588,
+              "fin": 24.667
+            },
+            {
+              "t": "la",
+              "ini": 24.667,
+              "fin": 24.825
+            },
+            {
+              "t": "IA",
+              "ini": 24.825,
+              "fin": 24.983
+            }
+          ]
+        },
+        {
+          "texto": "hará el trabajo.",
+          "inicioSeg": 24.983,
+          "finSeg": 26.007,
+          "palabras": [
+            {
+              "t": "hará",
+              "ini": 24.983,
+              "fin": 25.298
+            },
+            {
+              "t": "el",
+              "ini": 25.298,
+              "fin": 25.455
+            },
+            {
+              "t": "trabajo.",
+              "ini": 25.455,
+              "fin": 26.007
+            }
+          ]
+        },
+        {
+          "texto": "Sólo necesitas subir tu",
+          "inicioSeg": 26.007,
+          "finSeg": 27.703,
+          "palabras": [
+            {
+              "t": "Sólo",
+              "ini": 26.007,
+              "fin": 26.346
+            },
+            {
+              "t": "necesitas",
+              "ini": 26.346,
+              "fin": 27.109
+            },
+            {
+              "t": "subir",
+              "ini": 27.109,
+              "fin": 27.533
+            },
+            {
+              "t": "tu",
+              "ini": 27.533,
+              "fin": 27.703
+            }
+          ]
+        },
+        {
+          "texto": "video y los algoritmos",
+          "inicioSeg": 27.703,
+          "finSeg": 29.314,
+          "palabras": [
+            {
+              "t": "video",
+              "ini": 27.703,
+              "fin": 28.127
+            },
+            {
+              "t": "y",
+              "ini": 28.127,
+              "fin": 28.212
+            },
+            {
+              "t": "los",
+              "ini": 28.212,
+              "fin": 28.466
+            },
+            {
+              "t": "algoritmos",
+              "ini": 28.466,
+              "fin": 29.314
+            }
+          ]
+        },
+        {
+          "texto": "se encargarán del resto.",
+          "inicioSeg": 29.314,
+          "finSeg": 31.01,
+          "palabras": [
+            {
+              "t": "se",
+              "ini": 29.314,
+              "fin": 29.484
+            },
+            {
+              "t": "encargarán",
+              "ini": 29.484,
+              "fin": 30.332
+            },
+            {
+              "t": "del",
+              "ini": 30.332,
+              "fin": 30.586
+            },
+            {
+              "t": "resto.",
+              "ini": 30.586,
+              "fin": 31.01
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "No te preocupes si no tienes experiencia, basta con que ofrezcas datos y la IA hará el trabajo.",
+          "inicioSeg": 20.018,
+          "finSeg": 25.907
+        },
+        {
+          "texto": "Sólo necesitas subir tu video y los algoritmos se encargarán del resto.",
+          "inicioSeg": 25.907,
+          "finSeg": 31.01
         }
       ]
     },
     {
       "id": 4,
-      "etiqueta": "LÍNEA EN BLANCO",
-      "rol": "desarrollo",
-      "ritmo": "directo",
+      "etiqueta": "APLICACIÓN",
+      "rol": "proceso",
+      "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Línea",
-      "titulo": "Línea En Blanco",
-      "subtitulo": "[LÍNIA EN BLANCO].",
-      "consultaPixabay": "space launch",
-      "inicioSeg": 25.56,
-      "finSeg": 31.56,
-      "imagenArchivo": "assets/media/escena_4.jpg",
+      "iconoClave": "lab",
+      "etiquetaCorta": "tech",
+      "titulo": "Autosubtitulado",
+      "subtitulo": "Algoritmos mejoran accesibilidad",
+      "consultaPixabay": "science lab technology",
+      "palabrasClave": [],
       "nodos": [
-        "b",
-        "Línea",
-        "Blanco"
+        "video upload",
+        "algorithm process",
+        "subtitles generated"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Ritmo",
-          "valor": "directo"
-        },
-        {
-          "etiqueta": "Pausa",
-          "valor": "0.4s"
-        }
-      ],
+      "metricas": [],
+      "inicioSeg": 31.01,
+      "finSeg": 40.587,
+      "imagenArchivo": "assets/media/escena_4.jpg",
+      "texto": "Sube tu video y los algoritmos se encargan de generar subtítulos precisos. Con solo unos clics, tu contenido está listo para ser más accesible y completo.",
       "subtitulosFrases": [
         {
-          "texto": "[LÍNIA EN BLANCO].",
-          "inicioSeg": 25.56,
-          "finSeg": 31.56
+          "texto": "Sube tu video",
+          "inicioSeg": 31.01,
+          "finSeg": 31.814,
+          "palabras": [
+            {
+              "t": "Sube",
+              "ini": 31.01,
+              "fin": 31.302
+            },
+            {
+              "t": "tu",
+              "ini": 31.302,
+              "fin": 31.449
+            },
+            {
+              "t": "video",
+              "ini": 31.449,
+              "fin": 31.814
+            }
+          ]
+        },
+        {
+          "texto": "y los algoritmos",
+          "inicioSeg": 31.814,
+          "finSeg": 32.838,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 31.814,
+              "fin": 31.887
+            },
+            {
+              "t": "los",
+              "ini": 31.887,
+              "fin": 32.107
+            },
+            {
+              "t": "algoritmos",
+              "ini": 32.107,
+              "fin": 32.838
+            }
+          ]
+        },
+        {
+          "texto": "se encargan de generar",
+          "inicioSeg": 32.838,
+          "finSeg": 34.227,
+          "palabras": [
+            {
+              "t": "se",
+              "ini": 32.838,
+              "fin": 32.984
+            },
+            {
+              "t": "encargan",
+              "ini": 32.984,
+              "fin": 33.569
+            },
+            {
+              "t": "de",
+              "ini": 33.569,
+              "fin": 33.715
+            },
+            {
+              "t": "generar",
+              "ini": 33.715,
+              "fin": 34.227
+            }
+          ]
+        },
+        {
+          "texto": "subtítulos precisos.",
+          "inicioSeg": 34.227,
+          "finSeg": 35.543,
+          "palabras": [
+            {
+              "t": "subtítulos",
+              "ini": 34.227,
+              "fin": 34.958
+            },
+            {
+              "t": "precisos.",
+              "ini": 34.958,
+              "fin": 35.543
+            }
+          ]
+        },
+        {
+          "texto": "Con solo unos clics,",
+          "inicioSeg": 35.543,
+          "finSeg": 36.804,
+          "palabras": [
+            {
+              "t": "Con",
+              "ini": 35.543,
+              "fin": 35.779
+            },
+            {
+              "t": "solo",
+              "ini": 35.779,
+              "fin": 36.095
+            },
+            {
+              "t": "unos",
+              "ini": 36.095,
+              "fin": 36.41
+            },
+            {
+              "t": "clics,",
+              "ini": 36.41,
+              "fin": 36.804
+            }
+          ]
+        },
+        {
+          "texto": "tu contenido está listo",
+          "inicioSeg": 36.804,
+          "finSeg": 38.38,
+          "palabras": [
+            {
+              "t": "tu",
+              "ini": 36.804,
+              "fin": 36.961
+            },
+            {
+              "t": "contenido",
+              "ini": 36.961,
+              "fin": 37.671
+            },
+            {
+              "t": "está",
+              "ini": 37.671,
+              "fin": 37.986
+            },
+            {
+              "t": "listo",
+              "ini": 37.986,
+              "fin": 38.38
+            }
+          ]
+        },
+        {
+          "texto": "para ser más accesible",
+          "inicioSeg": 38.38,
+          "finSeg": 39.877,
+          "palabras": [
+            {
+              "t": "para",
+              "ini": 38.38,
+              "fin": 38.695
+            },
+            {
+              "t": "ser",
+              "ini": 38.695,
+              "fin": 38.932
+            },
+            {
+              "t": "más",
+              "ini": 38.932,
+              "fin": 39.168
+            },
+            {
+              "t": "accesible",
+              "ini": 39.168,
+              "fin": 39.877
+            }
+          ]
+        },
+        {
+          "texto": "y completo.",
+          "inicioSeg": 39.877,
+          "finSeg": 40.587,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 39.877,
+              "fin": 39.956
+            },
+            {
+              "t": "completo.",
+              "ini": 39.956,
+              "fin": 40.587
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Sube tu video y los algoritmos se encargan de generar subtítulos precisos.",
+          "inicioSeg": 31.01,
+          "finSeg": 35.443
+        },
+        {
+          "texto": "Con solo unos clics, tu contenido está listo para ser más accesible y completo.",
+          "inicioSeg": 35.443,
+          "finSeg": 40.587
         }
       ]
     },
     {
       "id": 5,
-      "etiqueta": "INNOVACIÓN EN EL CALOR",
-      "rol": "avancetecnológico",
-      "ritmo": "intención corta",
+      "etiqueta": "FUTURO",
+      "rol": "conclusión",
+      "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "hero_imagen",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Innovación",
-      "titulo": "Innovación En El Calor",
-      "subtitulo": "Llegó el momento crítico cuando el calor del cohete se acercaba peligrosamente al límite de resistencia metálica, pero una innovación en la forma de enfriamiento salvó a Apollo 8.",
-      "consultaPixabay": "rocket engine closeup",
-      "inicioSeg": 31.56,
-      "finSeg": 45.52,
-      "imagenArchivo": "assets/media/escena_5.png",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "SciTech",
+      "titulo": "AI in Tech",
+      "subtitulo": "Ensuring Clear Subtitles",
+      "consultaPixabay": "robot lab",
+      "palabrasClave": [],
       "nodos": [
-        "c",
-        "Innovación",
-        "Calor"
+        "AI Tecnología",
+        "Subtítulos Claros",
+        "Contenido Relevantes"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Eje",
-          "valor": "Tecnología"
-        },
-        {
-          "etiqueta": "Matiz",
-          "valor": "Resistencia"
-        }
-      ],
+      "metricas": [],
+      "inicioSeg": 40.587,
+      "finSeg": 52.071,
+      "imagenArchivo": "assets/media/escena_5.jpg",
+      "texto": "La IA garantiza que cada video tenga los mismos subtítulos claros y consistentes. De este modo, tu audiencia siempre encuentra información relevante de la misma manera.",
       "subtitulosFrases": [
         {
-          "texto": "Llegó el momento crítico cuando el calor del cohete se acercaba peligrosamente al límite de resistencia metálica, pero una innovación en la forma de enfriamiento salvó a Apollo 8.",
-          "inicioSeg": 31.56,
-          "finSeg": 45.52
+          "texto": "La IA garantiza",
+          "inicioSeg": 40.587,
+          "finSeg": 41.611,
+          "palabras": [
+            {
+              "t": "La",
+              "ini": 40.587,
+              "fin": 40.744
+            },
+            {
+              "t": "IA",
+              "ini": 40.744,
+              "fin": 40.902
+            },
+            {
+              "t": "garantiza",
+              "ini": 40.902,
+              "fin": 41.611
+            }
+          ]
+        },
+        {
+          "texto": "que cada video tenga",
+          "inicioSeg": 41.611,
+          "finSeg": 42.951,
+          "palabras": [
+            {
+              "t": "que",
+              "ini": 41.611,
+              "fin": 41.848
+            },
+            {
+              "t": "cada",
+              "ini": 41.848,
+              "fin": 42.163
+            },
+            {
+              "t": "video",
+              "ini": 42.163,
+              "fin": 42.557
+            },
+            {
+              "t": "tenga",
+              "ini": 42.557,
+              "fin": 42.951
+            }
+          ]
+        },
+        {
+          "texto": "los mismos subtítulos claros",
+          "inicioSeg": 42.951,
+          "finSeg": 44.921,
+          "palabras": [
+            {
+              "t": "los",
+              "ini": 42.951,
+              "fin": 43.187
+            },
+            {
+              "t": "mismos",
+              "ini": 43.187,
+              "fin": 43.66
+            },
+            {
+              "t": "subtítulos",
+              "ini": 43.66,
+              "fin": 44.448
+            },
+            {
+              "t": "claros",
+              "ini": 44.448,
+              "fin": 44.921
+            }
+          ]
+        },
+        {
+          "texto": "y consistentes.",
+          "inicioSeg": 44.921,
+          "finSeg": 45.946,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 44.921,
+              "fin": 45.0
+            },
+            {
+              "t": "consistentes.",
+              "ini": 45.0,
+              "fin": 45.946
+            }
+          ]
+        },
+        {
+          "texto": "De este modo,",
+          "inicioSeg": 45.946,
+          "finSeg": 46.734,
+          "palabras": [
+            {
+              "t": "De",
+              "ini": 45.946,
+              "fin": 46.103
+            },
+            {
+              "t": "este",
+              "ini": 46.103,
+              "fin": 46.419
+            },
+            {
+              "t": "modo,",
+              "ini": 46.419,
+              "fin": 46.734
+            }
+          ]
+        },
+        {
+          "texto": "tu audiencia siempre encuentra",
+          "inicioSeg": 46.734,
+          "finSeg": 48.862,
+          "palabras": [
+            {
+              "t": "tu",
+              "ini": 46.734,
+              "fin": 46.891
+            },
+            {
+              "t": "audiencia",
+              "ini": 46.891,
+              "fin": 47.601
+            },
+            {
+              "t": "siempre",
+              "ini": 47.601,
+              "fin": 48.152
+            },
+            {
+              "t": "encuentra",
+              "ini": 48.152,
+              "fin": 48.862
+            }
+          ]
+        },
+        {
+          "texto": "información relevante",
+          "inicioSeg": 48.862,
+          "finSeg": 50.438,
+          "palabras": [
+            {
+              "t": "información",
+              "ini": 48.862,
+              "fin": 49.729
+            },
+            {
+              "t": "relevante",
+              "ini": 49.729,
+              "fin": 50.438
+            }
+          ]
+        },
+        {
+          "texto": "de la misma manera.",
+          "inicioSeg": 50.438,
+          "finSeg": 51.87,
+          "palabras": [
+            {
+              "t": "de",
+              "ini": 50.438,
+              "fin": 50.595
+            },
+            {
+              "t": "la",
+              "ini": 50.595,
+              "fin": 50.753
+            },
+            {
+              "t": "misma",
+              "ini": 50.753,
+              "fin": 51.147
+            },
+            {
+              "t": "manera.",
+              "ini": 51.147,
+              "fin": 51.62
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "La IA garantiza que cada video tenga los mismos subtítulos claros y consistentes.",
+          "inicioSeg": 40.587,
+          "finSeg": 45.846
+        },
+        {
+          "texto": "De este modo, tu audiencia siempre encuentra información relevante de la misma manera.",
+          "inicioSeg": 45.846,
+          "finSeg": 52.071
         }
       ]
+    }
+  ],
+  "sincronia": {
+    "metodo": "energia",
+    "recorteInicioSeg": 0.0,
+    "recorteFinSeg": 0.0
+  },
+  "eventos": [
+    {
+      "tSeg": 2.482,
+      "duracionSeg": 2.0,
+      "tipo": "numero",
+      "texto": "10",
+      "pie": "HORAS PARA",
+      "escena": 1
     },
     {
-      "id": 6,
-      "etiqueta": "LÍNEA EN BLANCO",
-      "rol": "desarrollo",
-      "ritmo": "directo",
-      "pausaSeg": 0.4,
-      "tipoVisual": "stock_pix",
-      "varianteLayout": "comparativa",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Línea",
-      "titulo": "Línea En Blanco",
-      "subtitulo": "[LÍNIA EN BLANCO].",
-      "consultaPixabay": "space launch",
-      "inicioSeg": 45.52,
-      "finSeg": 51.52,
-      "imagenArchivo": "",
-      "nodos": [
-        "b",
-        "Línea",
-        "Blanco"
-      ],
-      "metricas": [
-        {
-          "etiqueta": "Ritmo",
-          "valor": "directo"
-        },
-        {
-          "etiqueta": "Pausa",
-          "valor": "0.4s"
-        }
-      ],
-      "subtitulosFrases": [
-        {
-          "texto": "[LÍNIA EN BLANCO].",
-          "inicioSeg": 45.52,
-          "finSeg": 51.52
-        }
-      ]
+      "tSeg": 27.663,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "VIDEO",
+      "pie": "",
+      "escena": 3
     }
   ]
 }
