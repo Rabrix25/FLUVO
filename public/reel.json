@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "titulo": "¿Por qué el cielo es azul?",
+  "audio": "assets/narracion_reel.wav",
+  "duracionSeg": 47.708,
+  "escenas": [
+    {
+      "desde": 0.0,
+      "hasta": 10.431,
+      "texto": "El cielo es un lienzo vasto, azul intenso al amanecer. Las nubes son puntitos blancos. Un lienzo vivo, cambiante constantemente.",
+      "palabras": [
+        {
+          "w": "El",
+          "t": 0.0
+        },
+        {
+          "w": "cielo",
+          "t": 0.133
+        },
+        {
+          "w": "es",
+          "t": 0.483
+        },
+        {
+          "w": "un",
+          "t": 0.596
+        },
+        {
+          "w": "lienzo",
+          "t": 0.733
+        },
+        {
+          "w": "vasto,",
+          "t": 1.146
+        },
+        {
+          "w": "azul",
+          "t": 1.821
+        },
+        {
+          "w": "intenso",
+          "t": 2.146
+        },
+        {
+          "w": "al",
+          "t": 2.583
+        },
+        {
+          "w": "amanecer.",
+          "t": 2.683
+        },
+        {
+          "w": "Las",
+          "t": 4.221
+        },
+        {
+          "w": "nubes",
+          "t": 4.521
+        },
+        {
+          "w": "son",
+          "t": 4.821
+        },
+        {
+          "w": "puntitos",
+          "t": 5.058
+        },
+        {
+          "w": "blancos.",
+          "t": 5.608
+        },
+        {
+          "w": "Un",
+          "t": 7.108
+        },
+        {
+          "w": "lienzo",
+          "t": 7.321
+        },
+        {
+          "w": "vivo,",
+          "t": 7.721
+        },
+        {
+          "w": "cambiante",
+          "t": 8.358
+        },
+        {
+          "w": "constantemente.",
+          "t": 8.883
+        }
+      ],
+      "visual": {
+        "tipo": "concepto",
+        "icono": "chispa",
+        "titulo": "SKY CANVAS"
+      }
+    },
+    {
+      "desde": 10.431,
+      "hasta": 17.671,
+      "texto": "El cielo fue blanco durante millones de años. Luego, las partículas empezaron a filtrar la luz.",
+      "palabras": [
+        {
+          "w": "El",
+          "t": 10.431
+        },
+        {
+          "w": "cielo",
+          "t": 10.577
+        },
+        {
+          "w": "fue",
+          "t": 10.889
+        },
+        {
+          "w": "blanco",
+          "t": 11.089
+        },
+        {
+          "w": "durante",
+          "t": 11.464
+        },
+        {
+          "w": "millones",
+          "t": 11.827
+        },
+        {
+          "w": "de",
+          "t": 12.302
+        },
+        {
+          "w": "años.",
+          "t": 12.389
+        },
+        {
+          "w": "Luego,",
+          "t": 13.764
+        },
+        {
+          "w": "las",
+          "t": 14.627
+        },
+        {
+          "w": "partículas",
+          "t": 14.877
+        },
+        {
+          "w": "empezaron",
+          "t": 15.489
+        },
+        {
+          "w": "a",
+          "t": 16.027
+        },
+        {
+          "w": "filtrar",
+          "t": 16.102
+        },
+        {
+          "w": "la",
+          "t": 16.539
+        },
+        {
+          "w": "luz.",
+          "t": 16.677
+        }
+      ],
+      "visual": {
+        "tipo": "chat",
+        "prompt": "Cuéntame algo increíble sobre Por qué el cielo es azul.",
+        "respuesta": "El cielo fue blanco durante millones de años."
+      }
+    },
+    {
+      "desde": 17.671,
+      "hasta": 27.908,
+      "texto": "Una cámara toma el cielo a pleno sol, luces y sombras se mezclan intensamente. Las nubes cobran vida, adoptando tonos dorados y rojizos.",
+      "palabras": [
+        {
+          "w": "Una",
+          "t": 17.671
+        },
+        {
+          "w": "cámara",
+          "t": 17.926
+        },
+        {
+          "w": "toma",
+          "t": 18.376
+        },
+        {
+          "w": "el",
+          "t": 18.589
+        },
+        {
+          "w": "cielo",
+          "t": 18.689
+        },
+        {
+          "w": "a",
+          "t": 18.976
+        },
+        {
+          "w": "pleno",
+          "t": 19.101
+        },
+        {
+          "w": "sol,",
+          "t": 19.426
+        },
+        {
+          "w": "luces",
+          "t": 19.989
+        },
+        {
+          "w": "y",
+          "t": 20.489
+        },
+        {
+          "w": "sombras",
+          "t": 20.564
+        },
+        {
+          "w": "se",
+          "t": 20.952
+        },
+        {
+          "w": "mezclan",
+          "t": 21.101
+        },
+        {
+          "w": "intensamente.",
+          "t": 21.539
+        },
+        {
+          "w": "Las",
+          "t": 23.289
+        },
+        {
+          "w": "nubes",
+          "t": 23.614
+        },
+        {
+          "w": "cobran",
+          "t": 23.976
+        },
+        {
+          "w": "vida,",
+          "t": 24.389
+        },
+        {
+          "w": "adoptando",
+          "t": 25.052
+        },
+        {
+          "w": "tonos",
+          "t": 25.702
+        },
+        {
+          "w": "dorados",
+          "t": 26.014
+        },
+        {
+          "w": "y",
+          "t": 26.514
+        },
+        {
+          "w": "rojizos.",
+          "t": 26.589
+        }
+      ],
+      "visual": {
+        "tipo": "tarjetas",
+        "items": [
+          {
+            "titulo": "1 · Sky dynamics",
+            "detalle": "Una cámara toma el cielo a pleno sol, luces y sombras se…"
+          },
+          {
+            "titulo": "2 · Golden hour",
+            "detalle": "Las nubes cobran vida, adoptando tonos dorados y rojizos."
+          },
+          {
+            "titulo": "3 · Aerial view",
+            "detalle": ""
+          }
+        ]
+      }
+    },
+    {
+      "desde": 27.908,
+      "hasta": 36.775,
+      "texto": "La atmósfera filtra la luz solar, creando el azul del cielo. Las partículas dispersan la luz blanca, dejando solo azul.",
+      "palabras": [
+        {
+          "w": "La",
+          "t": 27.908
+        },
+        {
+          "w": "atmósfera",
+          "t": 28.058
+        },
+        {
+          "w": "filtra",
+          "t": 28.67
+        },
+        {
+          "w": "la",
+          "t": 29.12
+        },
+        {
+          "w": "luz",
+          "t": 29.258
+        },
+        {
+          "w": "solar,",
+          "t": 29.433
+        },
+        {
+          "w": "creando",
+          "t": 30.158
+        },
+        {
+          "w": "el",
+          "t": 30.533
+        },
+        {
+          "w": "azul",
+          "t": 30.633
+        },
+        {
+          "w": "del",
+          "t": 30.983
+        },
+        {
+          "w": "cielo.",
+          "t": 31.146
+        },
+        {
+          "w": "Las",
+          "t": 32.496
+        },
+        {
+          "w": "partículas",
+          "t": 32.77
+        },
+        {
+          "w": "dispersan",
+          "t": 33.383
+        },
+        {
+          "w": "la",
+          "t": 33.97
+        },
+        {
+          "w": "luz",
+          "t": 34.083
+        },
+        {
+          "w": "blanca,",
+          "t": 34.333
+        },
+        {
+          "w": "dejando",
+          "t": 35.12
+        },
+        {
+          "w": "solo",
+          "t": 35.533
+        },
+        {
+          "w": "azul.",
+          "t": 35.783
+        }
+      ],
+      "visual": {
+        "tipo": "tarjetas",
+        "items": [
+          {
+            "titulo": "1 · Blue sky",
+            "detalle": "La atmósfera filtra la luz solar, creando el azul del cielo."
+          },
+          {
+            "titulo": "2 · Light filtering",
+            "detalle": "Las partículas dispersan la luz blanca, dejando solo azul."
+          },
+          {
+            "titulo": "3 · Atm. scattering",
+            "detalle": ""
+          }
+        ]
+      }
+    },
+    {
+      "desde": 36.775,
+      "hasta": 47.708,
+      "texto": "El Día Internacional del Aire Limpio destaca la belleza del cielo azul. Cada partícula contamina lo roba. Observamos el cielo, cuidándolo más.",
+      "palabras": [
+        {
+          "w": "El",
+          "t": 36.775
+        },
+        {
+          "w": "Día",
+          "t": 36.952
+        },
+        {
+          "w": "Internacional",
+          "t": 37.127
+        },
+        {
+          "w": "del",
+          "t": 37.939
+        },
+        {
+          "w": "Aire",
+          "t": 38.077
+        },
+        {
+          "w": "Limpio",
+          "t": 38.352
+        },
+        {
+          "w": "destaca",
+          "t": 38.739
+        },
+        {
+          "w": "la",
+          "t": 39.202
+        },
+        {
+          "w": "belleza",
+          "t": 39.327
+        },
+        {
+          "w": "del",
+          "t": 39.789
+        },
+        {
+          "w": "cielo",
+          "t": 39.927
+        },
+        {
+          "w": "azul.",
+          "t": 40.202
+        },
+        {
+          "w": "Cada",
+          "t": 41.489
+        },
+        {
+          "w": "partícula",
+          "t": 41.789
+        },
+        {
+          "w": "contamina",
+          "t": 42.352
+        },
+        {
+          "w": "lo",
+          "t": 42.877
+        },
+        {
+          "w": "roba.",
+          "t": 43.002
+        },
+        {
+          "w": "Observamos",
+          "t": 44.314
+        },
+        {
+          "w": "el",
+          "t": 44.977
+        },
+        {
+          "w": "cielo,",
+          "t": 45.102
+        },
+        {
+          "w": "cuidándolo",
+          "t": 45.814
+        },
+        {
+          "w": "más.",
+          "t": 46.327
+        }
+      ],
+      "visual": {
+        "tipo": "cta",
+        "texto": "¿Lo sabías?",
+        "boton": "Seguir"
+      }
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "audio": "assets/exp1.wav",
+  "duracionSeg": 39.762,
+  "escenas": [
+    {
+      "desde": 0.0,
+      "hasta": 6.413,
+      "texto": "Es el deporte más popular del planeta. Pero hace menos de doscientos años, ni siquiera tenía reglas.",
+      "palabras": [
+        {
+          "w": "Es",
+          "t": 0.0
+        },
+        {
+          "w": "el",
+          "t": 0.165
+        },
+        {
+          "w": "deporte",
+          "t": 0.286
+        },
+        {
+          "w": "más",
+          "t": 0.662
+        },
+        {
+          "w": "popular",
+          "t": 0.869
+        },
+        {
+          "w": "del",
+          "t": 1.269
+        },
+        {
+          "w": "planeta.",
+          "t": 1.427
+        },
+        {
+          "w": "Pero",
+          "t": 2.172
+        },
+        {
+          "w": "hace",
+          "t": 2.356
+        },
+        {
+          "w": "menos",
+          "t": 2.612
+        },
+        {
+          "w": "de",
+          "t": 2.896
+        },
+        {
+          "w": "doscientos",
+          "t": 3.052
+        },
+        {
+          "w": "años,",
+          "t": 3.606
+        },
+        {
+          "w": "ni",
+          "t": 4.387
+        },
+        {
+          "w": "siquiera",
+          "t": 4.515
+        },
+        {
+          "w": "tenía",
+          "t": 4.956
+        },
+        {
+          "w": "reglas.",
+          "t": 5.268
+        }
+      ],
+      "visual": {
+        "tipo": "mundo",
+        "pack": "futbol",
+        "escena": "estadio",
+        "etiqueta": "HISTORIA DEL FÚTBOL"
+      }
+    },
+    {
+      "desde": 6.413,
+      "hasta": 19.239,
+      "texto": "En 1863, en Londres, nació la Asociación de Fútbol y por fin se escribieron las primeras reglas. Años después llegó la FIFA, y el fútbol se volvió mundial. Y en 1930, llegó el primer Mundial.",
+      "palabras": [
+        {
+          "w": "En",
+          "t": 6.413
+        },
+        {
+          "w": "1863,",
+          "t": 6.537
+        },
+        {
+          "w": "en",
+          "t": 8.532
+        },
+        {
+          "w": "Londres,",
+          "t": 8.665
+        },
+        {
+          "w": "nació",
+          "t": 9.502
+        },
+        {
+          "w": "la",
+          "t": 9.835
+        },
+        {
+          "w": "Asociación",
+          "t": 9.888
+        },
+        {
+          "w": "de",
+          "t": 10.486
+        },
+        {
+          "w": "Fútbol",
+          "t": 10.566
+        },
+        {
+          "w": "y",
+          "t": 11.005
+        },
+        {
+          "w": "por",
+          "t": 11.138
+        },
+        {
+          "w": "fin",
+          "t": 11.271
+        },
+        {
+          "w": "se",
+          "t": 11.484
+        },
+        {
+          "w": "escribieron",
+          "t": 11.603
+        },
+        {
+          "w": "las",
+          "t": 12.069
+        },
+        {
+          "w": "primeras",
+          "t": 12.268
+        },
+        {
+          "w": "reglas.",
+          "t": 12.614
+        },
+        {
+          "w": "Años",
+          "t": 13.368
+        },
+        {
+          "w": "después",
+          "t": 13.622
+        },
+        {
+          "w": "llegó",
+          "t": 13.901
+        },
+        {
+          "w": "la",
+          "t": 14.102
+        },
+        {
+          "w": "FIFA,",
+          "t": 14.202
+        },
+        {
+          "w": "y",
+          "t": 14.671
+        },
+        {
+          "w": "el",
+          "t": 14.738
+        },
+        {
+          "w": "fútbol",
+          "t": 14.816
+        },
+        {
+          "w": "se",
+          "t": 15.106
+        },
+        {
+          "w": "volvió",
+          "t": 15.24
+        },
+        {
+          "w": "mundial.",
+          "t": 15.464
+        },
+        {
+          "w": "Y",
+          "t": 16.098
+        },
+        {
+          "w": "en",
+          "t": 16.171
+        },
+        {
+          "w": "1930,",
+          "t": 16.281
+        },
+        {
+          "w": "llegó",
+          "t": 17.761
+        },
+        {
+          "w": "el",
+          "t": 17.919
+        },
+        {
+          "w": "primer",
+          "t": 18.04
+        },
+        {
+          "w": "Mundial.",
+          "t": 18.283
+        }
+      ],
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "linea_tiempo",
+        "items": [
+          {
+            "a": "1863",
+            "b": "Primeras reglas · Londres"
+          },
+          {
+            "a": "1904",
+            "b": "Nace la FIFA"
+          },
+          {
+            "a": "1930",
+            "b": "Primer Mundial"
+          }
+        ]
+      }
+    },
+    {
+      "desde": 19.239,
+      "hasta": 30.157,
+      "texto": "Con el tiempo, el juego dejó de ser solo correr detrás de una pelota. Aparecieron las posiciones, los pases y las estrategias. Hoy, cada jugada se piensa como una partida de ajedrez.",
+      "palabras": [
+        {
+          "w": "Con",
+          "t": 19.239
+        },
+        {
+          "w": "el",
+          "t": 19.365
+        },
+        {
+          "w": "tiempo,",
+          "t": 19.551
+        },
+        {
+          "w": "el",
+          "t": 20.269
+        },
+        {
+          "w": "juego",
+          "t": 20.402
+        },
+        {
+          "w": "dejó",
+          "t": 20.721
+        },
+        {
+          "w": "de",
+          "t": 20.934
+        },
+        {
+          "w": "ser",
+          "t": 20.987
+        },
+        {
+          "w": "solo",
+          "t": 21.173
+        },
+        {
+          "w": "correr",
+          "t": 21.479
+        },
+        {
+          "w": "detrás",
+          "t": 21.785
+        },
+        {
+          "w": "de",
+          "t": 22.157
+        },
+        {
+          "w": "una",
+          "t": 22.224
+        },
+        {
+          "w": "pelota.",
+          "t": 22.436
+        },
+        {
+          "w": "Aparecieron",
+          "t": 23.178
+        },
+        {
+          "w": "las",
+          "t": 23.725
+        },
+        {
+          "w": "posiciones,",
+          "t": 23.912
+        },
+        {
+          "w": "los",
+          "t": 24.937
+        },
+        {
+          "w": "pases",
+          "t": 25.15
+        },
+        {
+          "w": "y",
+          "t": 25.525
+        },
+        {
+          "w": "las",
+          "t": 25.6
+        },
+        {
+          "w": "estrategias.",
+          "t": 25.737
+        },
+        {
+          "w": "Hoy,",
+          "t": 26.871
+        },
+        {
+          "w": "cada",
+          "t": 27.399
+        },
+        {
+          "w": "jugada",
+          "t": 27.545
+        },
+        {
+          "w": "se",
+          "t": 27.86
+        },
+        {
+          "w": "piensa",
+          "t": 28.03
+        },
+        {
+          "w": "como",
+          "t": 28.322
+        },
+        {
+          "w": "una",
+          "t": 28.431
+        },
+        {
+          "w": "partida",
+          "t": 28.661
+        },
+        {
+          "w": "de",
+          "t": 29.038
+        },
+        {
+          "w": "ajedrez.",
+          "t": 29.05
+        }
+      ],
+      "visual": {
+        "tipo": "mundo",
+        "pack": "futbol",
+        "escena": "tactica",
+        "etiqueta": "LA TÁCTICA"
+      }
+    },
+    {
+      "desde": 30.157,
+      "hasta": 34.571,
+      "texto": "Y entonces llega ese instante. Un solo gol, y un estadio entero explota.",
+      "palabras": [
+        {
+          "w": "Y",
+          "t": 30.157
+        },
+        {
+          "w": "entonces",
+          "t": 30.214
+        },
+        {
+          "w": "llega",
+          "t": 30.74
+        },
+        {
+          "w": "ese",
+          "t": 31.024
+        },
+        {
+          "w": "instante.",
+          "t": 31.152
+        },
+        {
+          "w": "Un",
+          "t": 32.057
+        },
+        {
+          "w": "solo",
+          "t": 32.171
+        },
+        {
+          "w": "gol,",
+          "t": 32.428
+        },
+        {
+          "w": "y",
+          "t": 32.819
+        },
+        {
+          "w": "un",
+          "t": 32.897
+        },
+        {
+          "w": "estadio",
+          "t": 32.975
+        },
+        {
+          "w": "entero",
+          "t": 33.288
+        },
+        {
+          "w": "explota.",
+          "t": 33.555
+        }
+      ],
+      "visual": {
+        "tipo": "mundo",
+        "pack": "futbol",
+        "escena": "gol",
+        "etiqueta": "UN GOL LO CAMBIA TODO"
+      }
+    },
+    {
+      "desde": 34.571,
+      "hasta": 39.762,
+      "texto": "Todo empezó con una pelota y una idea. ¿Cuál es tu momento favorito de la historia del fútbol?",
+      "palabras": [
+        {
+          "w": "Todo",
+          "t": 34.571
+        },
+        {
+          "w": "empezó",
+          "t": 34.71
+        },
+        {
+          "w": "con",
+          "t": 35.122
+        },
+        {
+          "w": "una",
+          "t": 35.255
+        },
+        {
+          "w": "pelota",
+          "t": 35.495
+        },
+        {
+          "w": "y",
+          "t": 35.894
+        },
+        {
+          "w": "una",
+          "t": 35.947
+        },
+        {
+          "w": "idea.",
+          "t": 36.106
+        },
+        {
+          "w": "¿Cuál",
+          "t": 36.773
+        },
+        {
+          "w": "es",
+          "t": 36.889
+        },
+        {
+          "w": "tu",
+          "t": 37.026
+        },
+        {
+          "w": "momento",
+          "t": 37.101
+        },
+        {
+          "w": "favorito",
+          "t": 37.439
+        },
+        {
+          "w": "de",
+          "t": 37.864
+        },
+        {
+          "w": "la",
+          "t": 37.901
+        },
+        {
+          "w": "historia",
+          "t": 37.951
+        },
+        {
+          "w": "del",
+          "t": 38.326
+        },
+        {
+          "w": "fútbol?",
+          "t": 38.414
+        }
+      ],
+      "visual": {
+        "tipo": "mundo",
+        "pack": "futbol",
+        "escena": "estadio",
+        "etiqueta": "¿CUÁL ES EL TUYO?"
+      }
+    }
+  ]
+}
