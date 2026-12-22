@@ -1,10 +1,10 @@
 {
   "version": 2,
   "fase": "borrador",
-  "modoVoz": "ia",
-  "tema": "Historia de los viajes espaciales",
+  "modoVoz": "propia",
+  "tema": "los misterios del océano",
   "temaIngles": "science technology",
-  "titulo": "Espacio Explorado",
+  "titulo": "Misterios del Océano Profundo",
   "audioArchivo": "assets/narracion_guion.wav",
   "duracionSeg": null,
   "estimacionPrevia": true,
@@ -12,31 +12,29 @@
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "SPACE",
+      "etiqueta": "MISTERIO",
       "rol": "introducción",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
-      "iconoClave": "lab",
-      "etiquetaCorta": "SciTech",
-      "titulo": "2007 Space Launch",
-      "subtitulo": "New Era in Exploration",
-      "consultaPixabay": "rocket launch space",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "sci_tech",
+      "titulo": "Ocean's Secrets",
+      "subtitulo": "Unveiling the Unknown",
+      "consultaPixabay": "deep ocean submarine",
       "palabrasClave": [],
       "nodos": [
-        "2007 Launch",
-        "Space Exploration",
-        "Control Center"
+        "Misterio"
       ],
       "metricas": [],
       "inicioSeg": null,
       "finSeg": null,
-      "imagenArchivo": "assets/media/escena_1.jpg",
-      "texto": "En el año 2007, la Tierra se convirtió en un punto de partida. Un cohete rugió y despegó con fuerza, rompiendo el silencio matutino. Este momento marcó el inicio de una nueva era en la exploración espacial.",
+      "imagenArchivo": "",
+      "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
       "subtitulosFrases": [
         {
-          "texto": "En el año 2007, la Tierra se convirtió en un punto de partida. Un cohete rugió y despegó con fuerza, rompiendo el silencio matutino. Este momento marcó el inicio de una nueva era en la exploración espacial.",
+          "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
           "inicioSeg": null,
           "finSeg": null
         }
@@ -44,31 +42,31 @@
     },
     {
       "id": 2,
-      "etiqueta": "LAUNCHPAD",
+      "etiqueta": "DEEP SEA",
       "rol": "proceso",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "lista_hitos",
-      "iconoClave": "lab",
+      "iconoClave": "orbita",
       "etiquetaCorta": "SciTech",
-      "titulo": "Kennedy Launch",
-      "subtitulo": "Misión Espacial",
-      "consultaPixabay": "rocket launch space",
+      "titulo": "Ocean's Mysteries",
+      "subtitulo": "Depth Hides Secrets",
+      "consultaPixabay": "deep sea submarine",
       "palabrasClave": [],
       "nodos": [
-        "Kennedy Center",
-        "Cohete",
-        "Control Room"
+        "ocean depths",
+        "extreme pressure",
+        "mysterious life"
       ],
       "metricas": [],
       "inicioSeg": null,
       "finSeg": null,
-      "imagenArchivo": "assets/media/escena_2.jpg",
-      "texto": "Desde el despegue sonoro y potente, Kennedy, Florida, se convierte en el punto de partida para la historia. Un cohete colossal toma vida, marcando el comienzo de una misión que cambiará la percepción del mundo.",
+      "imagenArchivo": "",
+      "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
       "subtitulosFrases": [
         {
-          "texto": "Desde el despegue sonoro y potente, Kennedy, Florida, se convierte en el punto de partida para la historia. Un cohete colossal toma vida, marcando el comienzo de una misión que cambiará la percepción del mundo.",
+          "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
           "inicioSeg": null,
           "finSeg": null
         }
@@ -76,31 +74,31 @@
     },
     {
       "id": 3,
-      "etiqueta": "ORBITATERRITORIAL",
+      "etiqueta": "ANIMALITIES",
       "rol": "proceso",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
-      "iconoClave": "nano",
-      "etiquetaCorta": "SciTech",
-      "titulo": "Rocket Beyond Atmosphere",
-      "subtitulo": "Gravity's No More Guide",
-      "consultaPixabay": "rocket launch space",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "sci_tech",
+      "titulo": "Deep Ocean Mysteries",
+      "subtitulo": "Unveiling the Unknown",
+      "consultaPixabay": "flickering lights ocean",
       "palabrasClave": [],
       "nodos": [
-        "Cohete",
-        "Órbita",
-        "Manto Atmosférico"
+        "bioluminescent creatures",
+        "dancing shadows",
+        "uncovered truths"
       ],
       "metricas": [],
       "inicioSeg": null,
       "finSeg": null,
-      "imagenArchivo": "assets/media/escena_3.jpg",
-      "texto": "El cohete rompe el manto atmosférico, alcanzando la órbita terrestre. Gravedad deja de ser su aliada, permitiendo un viaje sin restricciones.",
+      "imagenArchivo": "",
+      "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
       "subtitulosFrases": [
         {
-          "texto": "El cohete rompe el manto atmosférico, alcanzando la órbita terrestre. Gravedad deja de ser su aliada, permitiendo un viaje sin restricciones.",
+          "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
           "inicioSeg": null,
           "finSeg": null
         }
@@ -108,36 +106,31 @@
     },
     {
       "id": 4,
-      "etiqueta": "LUNARMISSION",
+      "etiqueta": "MYSTERY",
       "rol": "proceso",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "lista_hitos",
-      "iconoClave": "safety",
-      "etiquetaCorta": "science technology",
-      "titulo": "Moon Journey",
-      "subtitulo": "384,000 km to the Moon",
-      "consultaPixabay": "rocket launch pad",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lab",
+      "etiquetaCorta": "tech_sea",
+      "titulo": "Unknown Ocean",
+      "subtitulo": "Mysteries of the Deep",
+      "consultaPixabay": "floating objects deep",
       "palabrasClave": [],
       "nodos": [
-        "Rocket",
-        "Moon",
-        "Distance"
+        "Ocean",
+        "Secrets",
+        "Technology"
       ],
-      "metricas": [
-        {
-          "etiqueta": "Distance",
-          "valor": "384,000 km"
-        }
-      ],
+      "metricas": [],
       "inicioSeg": null,
       "finSeg": null,
-      "imagenArchivo": "assets/media/escena_4.jpg",
-      "texto": "Al alcanzar la óbitra, el cohete avanza hacia la Luna, un viaje de 384,000 kilómetros que marcará un nuevo hito en la exploración espacial.",
+      "imagenArchivo": "",
+      "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
       "subtitulosFrases": [
         {
-          "texto": "Al alcanzar la óbitra, el cohete avanza hacia la Luna, un viaje de 384,000 kilómetros que marcará un nuevo hito en la exploración espacial.",
+          "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
           "inicioSeg": null,
           "finSeg": null
         }
@@ -145,32 +138,61 @@
     },
     {
       "id": 5,
-      "etiqueta": "EXPLORACIONINTERESTELAR",
-      "rol": "conclusión",
+      "etiqueta": "UNSEEN FORCES",
+      "rol": "proceso",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
+      "varianteLayout": "lista_hitos",
       "iconoClave": "lab",
-      "etiquetaCorta": "space tech",
-      "titulo": "Beyond Solar System",
-      "subtitulo": "Exploring Unknown Worlds",
-      "consultaPixabay": "moon spacecraft telescope",
-      "palabrasClave": [
-        "Solar"
-      ],
+      "etiquetaCorta": "sci_tech",
+      "titulo": "Dancing Shadows",
+      "subtitulo": "Ocean Life Rhythms",
+      "consultaPixabay": "dancing shadows ocean",
+      "palabrasClave": [],
       "nodos": [
-        "Solar",
-        "Exploracioninterestelar"
+        "dancing shadows",
+        "ocean life",
+        "hidden rhythms"
       ],
       "metricas": [],
       "inicioSeg": null,
       "finSeg": null,
-      "imagenArchivo": "assets/media/escena_5.jpg",
-      "texto": "Desde la Luna, el viaje continúa hacia lo desconocido. El sistema solar queda atrás, dejando paso a mundos aún más lejanos. Hoy, miramos más allá con esperanza y curiosidad, llevados por los avances anteriores.",
+      "imagenArchivo": "",
+      "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
       "subtitulosFrases": [
         {
-          "texto": "Desde la Luna, el viaje continúa hacia lo desconocido. El sistema solar queda atrás, dejando paso a mundos aún más lejanos. Hoy, miramos más allá con esperanza y curiosidad, llevados por los avances anteriores.",
+          "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
+          "inicioSeg": null,
+          "finSeg": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "etiqueta": "DISCOVERY",
+      "rol": "conclusión",
+      "ritmo": "medio",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Ocean Mysteries",
+      "titulo": "Ocean Secrets",
+      "subtitulo": "Unveiling Marine Dance",
+      "consultaPixabay": "deep sea coral",
+      "palabrasClave": [],
+      "nodos": [
+        "Discovery"
+      ],
+      "metricas": [],
+      "inicioSeg": null,
+      "finSeg": null,
+      "imagenArchivo": "",
+      "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
+      "subtitulosFrases": [
+        {
+          "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
           "inicioSeg": null,
           "finSeg": null
         }
