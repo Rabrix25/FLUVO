@@ -45,6 +45,7 @@ class JobState:
     etapa_actual: str = "en_cola"
     progreso: int = 0
     video_url: str | None = None
+    video_path: Path | None = None
     error: str | None = None
     eventos: list[dict[str, Any]] = field(default_factory=list)
     subscribers: list[asyncio.Queue[dict[str, Any]]] = field(default_factory=list)
@@ -156,6 +157,31 @@ def localizar_video_final() -> Path | None:
     return candidatos[0]
 
 
+def motor_seleccionado() -> str:
+    motor = os.environ.get("FLUVO_MOTOR", "exp1").strip().lower()
+    return "clasico" if motor == "clasico" else "exp1"
+
+
+def validar_salida_exp1() -> None:
+    ruta_json = BASE_DIR / "public" / "exp1.json"
+    if not ruta_json.is_file():
+        raise RuntimeError("No se generó public/exp1.json.")
+    try:
+        data = json.loads(ruta_json.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        raise RuntimeError(f"public/exp1.json no es un JSON válido: {exc}") from exc
+    escenas = data.get("escenas")
+    if not isinstance(escenas, list) or not escenas:
+        raise RuntimeError("public/exp1.json no contiene escenas.")
+    audio_rel = str(data.get("audio") or "").strip().replace("\\", "/").lstrip("/")
+    if not audio_rel:
+        raise RuntimeError("public/exp1.json no indica archivo de audio.")
+    public_dir = (BASE_DIR / "public").resolve()
+    audio_abs = (public_dir / audio_rel).resolve()
+    if public_dir not in audio_abs.parents or not audio_abs.is_file():
+        raise RuntimeError(f"Audio de Exp1 no encontrado en public/{audio_rel}")
+
+
 def normalizar_audio_voz(origen: Path) -> Path:
     VOZ_DIR.mkdir(parents=True, exist_ok=True)
     destino_wav = VOZ_DIR / "narracion_usuario.wav"
@@ -188,6 +214,7 @@ async def ejecutar_pipeline(job: JobState) -> None:
     async with render_lock:
         job.estado = "ejecutando"
         python_exe = sys.executable
+        motor = motor_seleccionado()
 
         try:
             if job.modo_voz == "ia":
@@ -254,19 +281,24 @@ async def ejecutar_pipeline(job: JobState) -> None:
                     {"etapa": "voz"},
                 )
 
-            # 3. Medios en Pixabay
+            # 3. Medios en Pixabay (solo motor clásico; Exp1 usa animaciones procedurales)
             job.etapa_actual = "media"
             job.progreso = 55
-            await emitir(job, "etapa", "Descargando recursos visuales de Pixabay...", {"etapa": "media"})
+            if motor == "clasico":
+                await emitir(job, "etapa", "Descargando recursos visuales de Pixabay...", {"etapa": "media"})
 
-            code, log = await asyncio.to_thread(
-                run_cmd, [python_exe, "descargar_media.py"]
-            )
-            if code != 0:
-                raise RuntimeError(f"Error en descargar_media.py:\n{log[-1000:]}")
+                code, log = await asyncio.to_thread(
+                    run_cmd, [python_exe, "descargar_media.py"]
+                )
+                if code != 0:
+                    raise RuntimeError(f"Error en descargar_media.py:\n{log[-1000:]}")
 
-            job.progreso = 68
-            await emitir(job, "media_lista", "Imágenes de escena actualizadas.", {"etapa": "media"})
+                job.progreso = 68
+                await emitir(job, "media_lista", "Imágenes de escena actualizadas.", {"etapa": "media"})
+            else:
+                await emitir(job, "etapa", "Preparando animaciones procedurales (sin descarga de medios)...", {"etapa": "media"})
+                job.progreso = 68
+                await emitir(job, "media_lista", "Medios omitidos: el motor Exp1 usa animaciones procedurales.", {"etapa": "media"})
 
             # 4. Voz IA (solo cuando no se grabó voz propia)
             if job.modo_voz != "propia":
@@ -286,8 +318,14 @@ async def ejecutar_pipeline(job: JobState) -> None:
             await emitir(job, "etapa", "Alineando guion con tu voz (palabra por palabra)...", {"etapa": "sync"})
 
             python_alinear = os.environ.get("FLUVO_PY_ALINEAR", python_exe)
+            if job.modo_voz == "propia":
+                audio_alinear = job.voz_ruta or (VOZ_DIR / "narracion_usuario.wav")
+            else:
+                audio_alinear = VOZ_DIR / "narracion_ia_actual.wav"
+            if not audio_alinear.is_file():
+                raise RuntimeError(f"No se encontró el audio para alinear: {audio_alinear}")
             code, log = await asyncio.to_thread(
-                run_cmd, [python_alinear, "voz_local/alinear_voz.py"]
+                run_cmd, [python_alinear, "voz_local/alinear_voz.py", "--audio", str(audio_alinear)]
             )
             if code != 0:
                 raise RuntimeError(f"Error en alinear_voz.py:\n{log[-1000:]}")
@@ -305,14 +343,31 @@ async def ejecutar_pipeline(job: JobState) -> None:
             if job.incluir_render:
                 job.etapa_actual = "render"
                 job.progreso = 90
-                await emitir(job, "etapa", "Renderizando video con Remotion...", {"etapa": "render"})
 
                 OUT_DIR.mkdir(parents=True, exist_ok=True)
                 salida_mp4 = OUT_DIR / f"fluvo_{job.job_id[:8]}.mp4"
                 npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
-                code, log = await asyncio.to_thread(
-                    run_cmd,
-                    [
+                if motor == "exp1":
+                    await emitir(job, "etapa", "Preparando escenas animadas (Exp1)...", {"etapa": "render"})
+                    code, log = await asyncio.to_thread(
+                        run_cmd, [python_exe, "voz_local/construir_exp1.py"]
+                    )
+                    if code != 0:
+                        raise RuntimeError(f"Error en construir_exp1.py:\n{log[-1000:]}")
+                    validar_salida_exp1()
+                    comando_render = [
+                        npm_cmd,
+                        "exec",
+                        "--",
+                        "remotion",
+                        "render",
+                        "src/entry-exp1.ts",
+                        "Exp1",
+                        str(salida_mp4),
+                    ]
+                    mensaje_render = "Renderizando video animado con Remotion (Exp1)..."
+                else:
+                    comando_render = [
                         npm_cmd,
                         "exec",
                         "--",
@@ -320,11 +375,14 @@ async def ejecutar_pipeline(job: JobState) -> None:
                         "render",
                         "VideoVerticalAutomatizado",
                         str(salida_mp4),
-                    ],
-                )
+                    ]
+                    mensaje_render = "Renderizando video con Remotion..."
+                await emitir(job, "etapa", mensaje_render, {"etapa": "render"})
+                code, log = await asyncio.to_thread(run_cmd, comando_render)
                 if code != 0:
                     raise RuntimeError(f"Error en Remotion render:\n{log[-1000:]}")
 
+                job.video_path = salida_mp4
                 job.video_url = f"/api/jobs/{job.job_id}/video"
                 job.progreso = 100
                 job.estado = "completado"
@@ -430,10 +488,7 @@ async def obtener_video(job_id: str) -> FileResponse:
     job = JOBS.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job no encontrado.")
-    candidato = OUT_DIR / f"fluvo_{job_id[:8]}.mp4"
+    candidato = job.video_path or (OUT_DIR / f"fluvo_{job_id[:8]}.mp4")
     if not candidato.exists():
-        fallback = localizar_video_final()
-        if not fallback:
-            raise HTTPException(status_code=404, detail="Video no encontrado.")
-        candidato = fallback
+        raise HTTPException(status_code=404, detail="Video no encontrado.")
     return FileResponse(candidato, media_type="video/mp4", filename=candidato.name)

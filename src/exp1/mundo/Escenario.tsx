@@ -30,8 +30,7 @@ export const Escenario: React.FC<{
   pack: string; escena: string; t: number; d: number; idx?: number;
   etiqueta?: string; dato?: string; unidad?: string; items?: Item[]; emojis?: string[]; tono?: string;
 }> = ({ pack, escena, t, d, idx = 0, etiqueta, dato, unidad, items = [], emojis = [], tono = "oscuro" }) => {
-  const pl = REGISTRO[pack]?.[escena];
-  if (!pl) return <svg viewBox="0 0 1080 1920" width="100%" height="100%"><rect width={1080} height={1920} fill="#111" /></svg>;
+  const pl = (REGISTRO[pack] && REGISTRO[pack][escena]) || GENERAL.emoji_pop;
   const num = dato ? parseFloat(dato.replace(/\./g, "").replace(",", ".")) || 1000 : 1000;
   const plano = !!dato && /^\d{4}$/.test(dato) && num >= 1000 && num <= 2100;
   const cam = camaraDe(pl.camara, t, d, pl.impactos ?? []);
