@@ -1107,7 +1107,6 @@
 
     /* =====================================================
        ANIMACIONES SUAVES (dinamismo sutil)
-       ===================================================== */
 
     /* 2. Glow que respira y logo con flotación casi imperceptible */
     @keyframes respiraGlow {
@@ -1622,15 +1621,12 @@
           <span class="header-status" id="headerStatus" role="status" aria-live="polite">Studio local</span>
           <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
         </div>
-<<<<<<< Updated upstream
-=======
         <label class="switch"><input type="checkbox" id="chkRender" checked /><span class="track" aria-hidden="true"></span><span>Renderizar MP4 con Remotion</span></label>
         <select id="selMotorVoz" aria-label="Motor de voz" title="Motor de voz"></select>
         <select id="selVoz" aria-label="Voz IA" title="Voz IA"></select>
         <select id="selLLM" aria-label="Proveedor del guion" title="Proveedor del guion"></select>
         <input id="inpModeloLLM" class="opt-input" type="text" placeholder="Modelo LLM" aria-label="Modelo LLM" />
         <span class="hint" id="jobHint">Enter para crear · Shift+Enter para otra línea</span>
->>>>>>> Stashed changes
       </div>
       <div class="progress-wrap" id="progressWrap" hidden>
         <div class="progress-bar" id="progressBar"></div>
@@ -1694,7 +1690,6 @@
   <script>
     /* ================================================================
        ESTUDIO: lógica original (backend, SSE, grabadora) sin cambios
-       ================================================================ */
     const chat = document.getElementById("chat");
     const emptyState = document.getElementById("emptyState");
     const form = document.getElementById("form");
@@ -2296,12 +2291,8 @@
       });
     });
 
-<<<<<<< Updated upstream
-    async function iniciarJob(tema, incluirRender, modoVoz, esReintento = false) {
-=======
     /* ---------- Crear video ---------- */
     async function iniciarJob(tema, incluirRender, modoVoz, opts, esReintento = false) {
->>>>>>> Stashed changes
       btnEnviar.disabled = true;
       if (!esReintento) addUserMsg(tema, modoVoz);
 
@@ -2398,7 +2389,6 @@
 
     /* ================================================================
        LANDING: navegación entre vistas (sin recargar la página)
-       ================================================================ */
     const landing = document.getElementById("landing");
     const studio = document.getElementById("studio");
     const nav = document.getElementById("nav");
@@ -2487,7 +2477,6 @@
 
     /* ================================================================
        ANIMACIONES: aparición al scroll, FAQ fluido y fundido de vistas
-       ================================================================ */
     function fundirVista(el) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       el.classList.remove("vista-in");
@@ -2607,7 +2596,6 @@
     /* ================================================================
        PARTÍCULAS DE FONDO (canvas): polvo estelar, nodos luminosos,
        constelación tenue y reacción suave al mouse
-       ================================================================ */
     (function () {
       const canvas = document.getElementById("fluvoParticulas");
       if (!canvas || !canvas.getContext) return;
