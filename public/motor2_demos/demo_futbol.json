@@ -1,0 +1,149 @@
+{
+  "version": 2,
+  "titulo": "El fútbol en datos",
+  "mundo": "futbol",
+  "duracionSeg": 30.85,
+  "escenas": [
+    {
+      "texto": "Un jugador de élite recorre más de diez kilómetros en un solo partido.",
+      "emocion": "energia",
+      "etiqueta": "INCREÍBLE",
+      "camara": "empujar",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "dato",
+        "numero": 10,
+        "prefijo": "+",
+        "sufijo": " km",
+        "etiqueta": "corridos por partido",
+        "sujeto": "🏃"
+      },
+      "desde": 0.0,
+      "hasta": 5.6
+    },
+    {
+      "texto": "Y todo gira alrededor de una esfera de apenas setenta centímetros.",
+      "emocion": "asombro",
+      "etiqueta": "EL BALÓN",
+      "camara": "derecha",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "balon_futbol",
+        "titulo": "70 CM",
+        "movimiento": "cruzar"
+      },
+      "desde": 5.6,
+      "hasta": 10.43
+    },
+    {
+      "texto": "Once por equipo: portero, defensas, volantes y delanteros.",
+      "emocion": "serio",
+      "etiqueta": "LA ALINEACIÓN",
+      "camara": "subir",
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          {
+            "sujeto": "🧤",
+            "texto": "Portero"
+          },
+          {
+            "sujeto": "🛡️",
+            "texto": "Defensas"
+          },
+          {
+            "sujeto": "⚙️",
+            "texto": "Volantes"
+          },
+          {
+            "sujeto": "🎯",
+            "texto": "Delanteros"
+          }
+        ]
+      },
+      "desde": 10.43,
+      "hasta": 14.11
+    },
+    {
+      "texto": "¿Qué ataca mejor? ¿Un contragolpe veloz o la posesión paciente?",
+      "emocion": "intriga",
+      "etiqueta": "LA GRAN DUDA",
+      "camara": "giro",
+      "visual": {
+        "tipo": "versus",
+        "izq": {
+          "sujeto": "⚡",
+          "texto": "Contragolpe"
+        },
+        "der": {
+          "sujeto": "🧠",
+          "texto": "Posesión"
+        }
+      },
+      "desde": 14.11,
+      "hasta": 18.55
+    },
+    {
+      "texto": "¿Viste ese golazo? ¡Imposible de atajar! Así es el fútbol.",
+      "emocion": "humor",
+      "etiqueta": "EN LA GRADA",
+      "camara": "empujar",
+      "visual": {
+        "tipo": "dialogo",
+        "personajes": [
+          "🧑",
+          "👩"
+        ],
+        "lineas": [
+          {
+            "quien": "A",
+            "texto": "¿Viste ese golazo?",
+            "t": 18.75
+          },
+          {
+            "quien": "B",
+            "texto": "¡Imposible de atajar!",
+            "t": 19.91
+          },
+          {
+            "quien": "A",
+            "texto": "Así es el fútbol.",
+            "t": 21.06
+          }
+        ]
+      },
+      "desde": 18.55,
+      "hasta": 23.0
+    },
+    {
+      "texto": "Y cuando entra, todo el estadio estalla.",
+      "emocion": "emocion",
+      "etiqueta": "¡GOL!",
+      "camara": "sacudir",
+      "fx": "confeti",
+      "visual": {
+        "tipo": "lluvia",
+        "sujeto": "balon_futbol",
+        "titulo": "¡GOOOL!",
+        "cantidad": 24
+      },
+      "desde": 23.0,
+      "hasta": 26.4
+    },
+    {
+      "texto": "Si amas el fútbol, sígueme para más datos como estos.",
+      "emocion": "energia",
+      "etiqueta": "NO TE VAYAS",
+      "camara": "empujar",
+      "fx": "ondas",
+      "visual": {
+        "tipo": "cta",
+        "texto": "¡Sigue el juego!",
+        "boton": "Seguir",
+        "sujeto": "🏆"
+      },
+      "desde": 26.4,
+      "hasta": 30.85
+    }
+  ]
+}

@@ -23,58 +23,6 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 import generar_guion as gg  # noqa: E402  (tu script de guion; solo se lee, no se cambia)
 
-
-def _extraer_json_de_texto(texto: str) -> dict:
-    """Intenta parsear JSON directo o extraer el primer bloque {...} si viene con texto extra."""
-    s = texto.strip()
-    if s.startswith("```"):
-        s = re.sub(r"^```(?:json)?\s*|\s*```$", "", s, flags=re.IGNORECASE | re.DOTALL).strip()
-    try:
-        data = json.loads(s)
-        if isinstance(data, dict):
-            return data
-    except Exception:
-        pass
-    if hasattr(gg, "extraer_json_robusto"):
-        try:
-            data = gg.extraer_json_robusto(s)
-            if isinstance(data, dict):
-                return data
-        except Exception:
-            pass
-    m = re.search(r"\{.*\}", s, flags=re.DOTALL)
-    if m:
-        data = json.loads(m.group(0))
-        if isinstance(data, dict):
-            return data
-    raise ValueError("La respuesta de Ollama no contiene un objeto JSON válido.")
-
-
-def _llamar_adapter(msgs, schema=None, temp=0.7):
-    es_json = schema is not None
-    try:
-        resp = gg.llamar_ollama(msgs, json_mode=es_json, temperature=temp)
-    except TypeError:
-        try:
-            resp = gg.llamar_ollama(msgs, json_mode=es_json)
-        except TypeError:
-            resp = gg.llamar_ollama(msgs)
-
-    if not es_json:
-        return resp if isinstance(resp, str) else json.dumps(resp, ensure_ascii=False)
-
-    if isinstance(resp, dict):
-        return resp
-    if isinstance(resp, str):
-        try:
-            return _extraer_json_de_texto(resp)
-        except Exception as exc:
-            raise ValueError(f"JSON inválido desde Ollama: {exc}") from exc
-    raise ValueError(f"Respuesta inesperada de Ollama: {type(resp).__name__}")
-
-
-gg.llamar = _llamar_adapter
-
 SALIDA = RAIZ / "public" / "motor2_guion.json"
 
 MUNDOS = ["futbol", "baloncesto", "oceano", "espacio", "cielo", "tecnologia", "naturaleza",
