@@ -1023,6 +1023,11 @@
     .segmented span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-weight: 600; color: var(--muted); transition: all 0.2s ease; }
     .segmented input:checked + span { background: rgba(99, 102, 241, 0.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.6); }
     .segmented input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+    .options select, .options input.opt-input {
+      background: var(--bg-elev); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 0.8rem;
+    }
+    .options input.opt-input { width: 150px; }
 
     .switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; position: relative; font-weight: 500; }
     .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -1617,6 +1622,15 @@
           <span class="header-status" id="headerStatus" role="status" aria-live="polite">Studio local</span>
           <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
         </div>
+<<<<<<< Updated upstream
+=======
+        <label class="switch"><input type="checkbox" id="chkRender" checked /><span class="track" aria-hidden="true"></span><span>Renderizar MP4 con Remotion</span></label>
+        <select id="selMotorVoz" aria-label="Motor de voz" title="Motor de voz"></select>
+        <select id="selVoz" aria-label="Voz IA" title="Voz IA"></select>
+        <select id="selLLM" aria-label="Proveedor del guion" title="Proveedor del guion"></select>
+        <input id="inpModeloLLM" class="opt-input" type="text" placeholder="Modelo LLM" aria-label="Modelo LLM" />
+        <span class="hint" id="jobHint">Enter para crear · Shift+Enter para otra línea</span>
+>>>>>>> Stashed changes
       </div>
       <div class="progress-wrap" id="progressWrap" hidden>
         <div class="progress-bar" id="progressBar"></div>
@@ -1687,6 +1701,45 @@
     const temaInput = document.getElementById("temaInput");
     const btnEnviar = document.getElementById("btnEnviar");
     const chkRender = document.getElementById("chkRender");
+    const selMotorVoz = document.getElementById("selMotorVoz");
+    const selVoz = document.getElementById("selVoz");
+    const selLLM = document.getElementById("selLLM");
+    const inpModeloLLM = document.getElementById("inpModeloLLM");
+    let CONFIG = null;
+
+    function pintarVoces() {
+      if (!CONFIG) return;
+      selVoz.innerHTML = "";
+      if (selMotorVoz.value === "edge") {
+        CONFIG.tts.voces.forEach((v) => { const o = h("option", "", v.nombre); o.value = v.id; selVoz.appendChild(o); });
+        selVoz.disabled = false;
+      } else {
+        const o = h("option", "", selMotorVoz.value === "chatterbox" ? "Voz de referencia local" : "Voz por defecto / env");
+        o.value = ""; selVoz.appendChild(o); selVoz.disabled = true;
+      }
+    }
+
+    async function cargarConfig() {
+      try {
+        const r = await fetch("/api/config");
+        if (!r.ok) return;
+        CONFIG = await r.json();
+        selMotorVoz.innerHTML = "";
+        CONFIG.tts.motores.forEach((m) => {
+          const o = h("option", "", `${m.nombre}${m.disponible ? "" : " (no disponible)"}`);
+          o.value = m.id; o.disabled = !m.disponible; selMotorVoz.appendChild(o);
+        });
+        selMotorVoz.value = CONFIG.tts.motor;
+        if (selMotorVoz.selectedOptions[0]?.disabled) selMotorVoz.value = CONFIG.tts.motores.find((m) => m.disponible)?.id || "chatterbox";
+        selLLM.innerHTML = "";
+        CONFIG.llm.proveedores.forEach((p) => { const o = h("option", "", p === "ollama" ? "Ollama (local)" : "API OpenAI-compatible"); o.value = p; selLLM.appendChild(o); });
+        selLLM.value = CONFIG.llm.proveedor;
+        inpModeloLLM.value = CONFIG.llm.modelo;
+        pintarVoces();
+      } catch (_) {}
+    }
+    selMotorVoz.addEventListener("change", pintarVoces);
+    cargarConfig();
 
     const headerStatus = document.getElementById("headerStatus");
     const progressWrap = document.getElementById("progressWrap");
@@ -2243,7 +2296,12 @@
       });
     });
 
+<<<<<<< Updated upstream
     async function iniciarJob(tema, incluirRender, modoVoz, esReintento = false) {
+=======
+    /* ---------- Crear video ---------- */
+    async function iniciarJob(tema, incluirRender, modoVoz, opts, esReintento = false) {
+>>>>>>> Stashed changes
       btnEnviar.disabled = true;
       if (!esReintento) addUserMsg(tema, modoVoz);
 
@@ -2255,7 +2313,7 @@
         () => jobId,
         incluirRender,
         () => setHeaderBusy(true, "Reanudando · voz"),
-        () => iniciarJob(tema, incluirRender, modoVoz, true)
+        () => iniciarJob(tema, incluirRender, modoVoz, opts, true)
       );
       currentCard = card;
 
@@ -2267,6 +2325,10 @@
             tema,
             incluir_render: incluirRender,
             modo_voz: modoVoz,
+            motor_voz: opts.motorVoz,
+            voz_ia: opts.vozIA,
+            llm_proveedor: opts.llmProveedor,
+            llm_modelo: opts.llmModelo,
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2323,9 +2385,15 @@
 
       const incluirRender = chkRender.checked;
       const modoVoz = getModoVoz();
+      const opts = {
+        motorVoz: selMotorVoz.value || "chatterbox",
+        vozIA: selVoz.disabled ? "" : selVoz.value,
+        llmProveedor: selLLM.value || "ollama",
+        llmModelo: inpModeloLLM.value.trim(),
+      };
       temaInput.value = "";
       ajustarAltura();
-      iniciarJob(tema, incluirRender, modoVoz);
+      iniciarJob(tema, incluirRender, modoVoz, opts);
     });
 
     /* ================================================================

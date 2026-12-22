@@ -16,8 +16,13 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
-GUION_PATH = BASE_DIR / "public" / "guion.json"
 VOZ_DIR = BASE_DIR / "voz_local"
+sys.path.insert(0, str(VOZ_DIR))
+import llm_cliente  # noqa: E402
+import motores_voz  # noqa: E402
+llm_cliente.cargar_env()
+
+GUION_PATH = BASE_DIR / "public" / "guion.json"
 OUT_DIR = BASE_DIR / "out"
 RENDERS_DIR = BASE_DIR / "renders"
 UI_PATH = BASE_DIR / "fluvo_ui.html"
@@ -41,6 +46,10 @@ class JobState:
     tema: str
     incluir_render: bool = True
     modo_voz: str = "ia"  # "ia" | "propia"
+    motor_voz: str = "chatterbox"
+    voz_ia: str = ""
+    llm_proveedor: str = "ollama"
+    llm_modelo: str = ""
     estado: str = "pendiente"
     etapa_actual: str = "en_cola"
     progreso: int = 0
@@ -60,6 +69,10 @@ class CreateJobRequest(BaseModel):
     tema: str
     incluir_render: bool = True
     modo_voz: str = "ia"
+    motor_voz: str = ""
+    voz_ia: str = ""
+    llm_proveedor: str = ""
+    llm_modelo: str = ""
 
 
 def limpiar_ansi(texto: str) -> str:
@@ -79,8 +92,9 @@ async def emitir(job: JobState, tipo: str, mensaje: str, extra: dict[str, Any] |
         await q.put(payload)
 
 
-def run_cmd(args: list[str], cwd: Path = BASE_DIR) -> tuple[int, str]:
+def run_cmd(args: list[str], cwd: Path = BASE_DIR, env_extra: dict[str, str] | None = None) -> tuple[int, str]:
     env = os.environ.copy()
+    env.update(env_extra or {})
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
     env["FORCE_COLOR"] = "0"
@@ -144,6 +158,26 @@ def limpiar_voz_usuario_previa() -> None:
                 ruta.unlink()
             except Exception:
                 pass
+
+
+def limpiar_audio_ia_previo() -> None:
+    ruta = VOZ_DIR / "narracion_ia_actual.wav"
+    if ruta.exists():
+        try:
+            ruta.unlink()
+        except Exception:
+            pass
+
+
+def entorno_job(job: JobState) -> dict[str, str]:
+    env = {
+        "FLUVO_TTS": job.motor_voz,
+        "FLUVO_LLM": job.llm_proveedor,
+        "FLUVO_LLM_MODELO": job.llm_modelo,
+    }
+    if job.voz_ia:
+        env["FLUVO_TTS_VOZ"] = job.voz_ia
+    return env
 
 
 def localizar_video_final() -> Path | None:
@@ -219,14 +253,15 @@ async def ejecutar_pipeline(job: JobState) -> None:
         try:
             if job.modo_voz == "ia":
                 limpiar_voz_usuario_previa()
+                limpiar_audio_ia_previo()
 
-            # 1. Guion con Ollama
+            # 1. Guion con el proveedor LLM configurado
             job.etapa_actual = "guion"
             job.progreso = 12
-            await emitir(job, "etapa", "Generando guion con Ollama...", {"etapa": "guion"})
+            await emitir(job, "etapa", f"Generando guion con {job.llm_proveedor} ({job.llm_modelo or 'modelo por defecto'})...", {"etapa": "guion"})
 
             code, log = await asyncio.to_thread(
-                run_cmd, [python_exe, "generar_guion.py", job.tema, "--modo", job.modo_voz]
+                run_cmd, [python_exe, "generar_guion.py", job.tema, "--modo", job.modo_voz], BASE_DIR, entorno_job(job)
             )
             if code != 0:
                 raise RuntimeError(f"Error en generar_guion.py:\n{log[-1000:]}")
@@ -304,10 +339,13 @@ async def ejecutar_pipeline(job: JobState) -> None:
             if job.modo_voz != "propia":
                 job.etapa_actual = "voz"
                 job.progreso = 74
-                await emitir(job, "etapa", "Sintetizando narración de voz...", {"etapa": "voz"})
+                await emitir(job, "etapa", f"Sintetizando narración de voz ({job.motor_voz})...", {"etapa": "voz"})
 
+                cmd_voz = [python_exe, "voz_local/generar_desde_guion.py", "--motor", job.motor_voz]
+                if job.voz_ia:
+                    cmd_voz += ["--voz", job.voz_ia]
                 code, log = await asyncio.to_thread(
-                    run_cmd, [python_exe, "voz_local/generar_desde_guion.py"]
+                    run_cmd, cmd_voz, BASE_DIR, entorno_job(job)
                 )
                 if code != 0:
                     raise RuntimeError(f"Error en generar_desde_guion.py:\n{log[-1000:]}")
@@ -350,7 +388,7 @@ async def ejecutar_pipeline(job: JobState) -> None:
                 if motor == "exp1":
                     await emitir(job, "etapa", "Preparando escenas animadas (Exp1)...", {"etapa": "render"})
                     code, log = await asyncio.to_thread(
-                        run_cmd, [python_exe, "voz_local/construir_exp1.py"]
+                        run_cmd, [python_exe, "voz_local/construir_exp1.py"], BASE_DIR, entorno_job(job)
                     )
                     if code != 0:
                         raise RuntimeError(f"Error en construir_exp1.py:\n{log[-1000:]}")
@@ -415,18 +453,36 @@ def servir_ui() -> FileResponse:
     return FileResponse(UI_PATH, media_type="text/html; charset=utf-8")
 
 
+@app.get("/api/config")
+def obtener_config() -> dict[str, Any]:
+    cfg = llm_cliente.config()
+    return {
+        "motor": motor_seleccionado(),
+        "llm": {"proveedor": cfg["proveedor"], "modelo": cfg["modelo"], "proveedores": ["ollama", "openai"]},
+        "tts": {"motor": motores_voz.motor_por_defecto(), "motores": motores_voz.listar(), "voces": motores_voz.VOCES_EDGE},
+    }
+
+
 @app.post("/api/jobs")
 async def crear_job(req: CreateJobRequest) -> dict[str, str]:
     tema = req.tema.strip()
     if not tema:
         raise HTTPException(status_code=400, detail="El tema no puede estar vacío.")
     modo_voz = req.modo_voz if req.modo_voz in ("ia", "propia") else "ia"
+    motor_voz = req.motor_voz if req.motor_voz in motores_voz.MOTORES else motores_voz.motor_por_defecto()
+    cfg_llm = llm_cliente.config()
+    llm_proveedor = req.llm_proveedor if req.llm_proveedor in ("ollama", "openai") else cfg_llm["proveedor"]
+    llm_modelo = req.llm_modelo.strip() or cfg_llm["modelo"]
     job_id = uuid.uuid4().hex
     job = JobState(
         job_id=job_id,
         tema=tema,
         incluir_render=req.incluir_render,
         modo_voz=modo_voz,
+        motor_voz=motor_voz,
+        voz_ia=req.voz_ia.strip(),
+        llm_proveedor=llm_proveedor,
+        llm_modelo=llm_modelo,
     )
     JOBS[job_id] = job
     asyncio.create_task(ejecutar_pipeline(job))

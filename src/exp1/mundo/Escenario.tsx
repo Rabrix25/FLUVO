@@ -8,7 +8,6 @@ import { GENERAL } from "./general";
 export const REGISTRO: Record<string, Record<string, Plantilla>> = { futbol: FUTBOL, baloncesto: BALONCESTO, oceano: OCEANO, general: GENERAL };
 export const PACKS: Record<string, string[]> = Object.fromEntries(Object.entries(REGISTRO).map(([k, v]) => [k, Object.keys(v)]));
 
-const CHIPS: [string, string][] = [["#7C4DFF", "#fff"], ["#FFC21A", "#1b1400"], ["#22C55E", "#04210f"], ["#EF4444", "#fff"], ["#FF4DA6", "#fff"], ["#2DD4BF", "#032a26"]];
 const FONT = "Inter, Segoe UI, system-ui, sans-serif";
 
 const camaraDe = (k: Camara, t: number, d: number, impactos: number[]) => {
@@ -28,14 +27,12 @@ const camaraDe = (k: Camara, t: number, d: number, impactos: number[]) => {
 
 export const Escenario: React.FC<{
   pack: string; escena: string; t: number; d: number; idx?: number;
-  etiqueta?: string; dato?: string; unidad?: string; items?: Item[]; emojis?: string[]; tono?: string;
-}> = ({ pack, escena, t, d, idx = 0, etiqueta, dato, unidad, items = [], emojis = [], tono = "oscuro" }) => {
+  dato?: string; unidad?: string; items?: Item[]; emojis?: string[]; tono?: string;
+}> = ({ pack, escena, t, d, dato, unidad, items = [], emojis = [], tono = "oscuro" }) => {
   const pl = (REGISTRO[pack] && REGISTRO[pack][escena]) || GENERAL.emoji_pop;
   const num = dato ? parseFloat(dato.replace(/\./g, "").replace(",", ".")) || 1000 : 1000;
   const plano = !!dato && /^\d{4}$/.test(dato) && num >= 1000 && num <= 2100;
   const cam = camaraDe(pl.camara, t, d, pl.impactos ?? []);
-  const [bg, fg] = CHIPS[idx % CHIPS.length];
-  const ec = etiqueta ? eob(seg(t, 0.15, 0.55)) : 0;
   const dc = dato ? eob(seg(t, 0.6, 1.0)) : 0;
   return (
     <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block", background: pl.fondo }}>
@@ -46,17 +43,6 @@ export const Escenario: React.FC<{
         <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient>
       </defs>
       <rect width={1080} height={1920} fill="url(#vineta)" />
-      {etiqueta ? (() => {
-        const n = etiqueta.length, fs = Math.min(66, Math.floor(860 / (n * 0.62))), w = n * fs * 0.62 + 90;
-        return (
-          <g transform={`translate(540 575) scale(${ec})`} opacity={cl(ec)}>
-            <g transform="rotate(-2)">
-              <rect x={-w / 2} y={-fs * 0.75} width={w} height={fs * 1.5} rx={22} fill={bg} />
-              <text textAnchor="middle" y={fs * 0.34} fontSize={fs} fontWeight={900} fill={fg} fontFamily={FONT}>{etiqueta}</text>
-            </g>
-          </g>
-        );
-      })() : null}
       {dato && escena !== "numero" ? (
         <g transform={`translate(540 1700) scale(${dc})`} opacity={cl(dc)}>
           <rect x={-190} y={-62} width={380} height={124} rx={30} fill="#0b0f1a" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} />

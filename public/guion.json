@@ -1,202 +1,867 @@
 {
   "version": 2,
-  "fase": "borrador",
-  "modoVoz": "propia",
-  "tema": "los misterios del océano",
+  "fase": "sincronizado",
+  "modoVoz": "ia",
+  "tema": "Agujeros negros",
   "temaIngles": "science technology",
-  "titulo": "Misterios del Océano Profundo",
+  "titulo": "¿Qué son los agujeros negros?",
   "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": null,
-  "estimacionPrevia": true,
+  "duracionSeg": 29.37,
+  "estimacionPrevia": false,
   "fps": 30,
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "MISTERIO",
+      "etiqueta": "AGUJEROS NEGROS",
       "rol": "introducción",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
       "iconoClave": "orbita",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Ocean's Secrets",
-      "subtitulo": "Unveiling the Unknown",
-      "consultaPixabay": "deep ocean submarine",
-      "palabrasClave": [],
+      "etiquetaCorta": "blackhole_light",
+      "titulo": "Black Hole Trap",
+      "subtitulo": "Invisible Capture",
+      "consultaPixabay": "black hole cosmos",
+      "palabrasClave": [
+        "invisible"
+      ],
       "nodos": [
-        "Misterio"
+        "space",
+        "gravity",
+        "event horizon"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 0.0,
+      "finSeg": 4.73,
       "imagenArchivo": "",
-      "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
+      "texto": "Un agujero negro atrapa hasta la luz. Algo invisible te engulle, sin dejar rastro.",
       "subtitulosFrases": [
         {
-          "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "Un agujero negro atrapa",
+          "inicioSeg": 0.05,
+          "finSeg": 1.437,
+          "palabras": [
+            {
+              "t": "Un",
+              "ini": 0.05,
+              "fin": 0.189
+            },
+            {
+              "t": "agujero",
+              "ini": 0.189,
+              "fin": 0.674
+            },
+            {
+              "t": "negro",
+              "ini": 0.674,
+              "fin": 1.021
+            },
+            {
+              "t": "atrapa",
+              "ini": 1.021,
+              "fin": 1.437
+            }
+          ]
+        },
+        {
+          "texto": "hasta la luz.",
+          "inicioSeg": 1.437,
+          "finSeg": 2.13,
+          "palabras": [
+            {
+              "t": "hasta",
+              "ini": 1.437,
+              "fin": 1.783
+            },
+            {
+              "t": "la",
+              "ini": 1.783,
+              "fin": 1.922
+            },
+            {
+              "t": "luz.",
+              "ini": 1.922,
+              "fin": 2.13
+            }
+          ]
+        },
+        {
+          "texto": "Algo invisible te engulle,",
+          "inicioSeg": 2.13,
+          "finSeg": 3.719,
+          "palabras": [
+            {
+              "t": "Algo",
+              "ini": 2.13,
+              "fin": 2.419
+            },
+            {
+              "t": "invisible",
+              "ini": 2.419,
+              "fin": 3.069
+            },
+            {
+              "t": "te",
+              "ini": 3.069,
+              "fin": 3.213
+            },
+            {
+              "t": "engulle,",
+              "ini": 3.213,
+              "fin": 3.719
+            }
+          ]
+        },
+        {
+          "texto": "sin dejar rastro.",
+          "inicioSeg": 3.719,
+          "finSeg": 4.73,
+          "palabras": [
+            {
+              "t": "sin",
+              "ini": 3.719,
+              "fin": 3.936
+            },
+            {
+              "t": "dejar",
+              "ini": 3.936,
+              "fin": 4.297
+            },
+            {
+              "t": "rastro.",
+              "ini": 4.297,
+              "fin": 4.73
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Un agujero negro atrapa hasta la luz.",
+          "inicioSeg": 0.0,
+          "finSeg": 2.03
+        },
+        {
+          "texto": "Algo invisible te engulle, sin dejar rastro.",
+          "inicioSeg": 2.03,
+          "finSeg": 4.73
         }
       ]
     },
     {
       "id": 2,
-      "etiqueta": "DEEP SEA",
+      "etiqueta": "ATRACCIÓN GRAVITACIONAL",
       "rol": "proceso",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "lista_hitos",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "SciTech",
-      "titulo": "Ocean's Mysteries",
-      "subtitulo": "Depth Hides Secrets",
-      "consultaPixabay": "deep sea submarine",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "lab",
+      "etiquetaCorta": "time_space",
+      "titulo": "Converging Streams",
+      "subtitulo": "Time and Space Collide",
+      "consultaPixabay": "converging lines time",
       "palabrasClave": [],
       "nodos": [
-        "ocean depths",
-        "extreme pressure",
-        "mysterious life"
+        "Converging Lines",
+        "Tunnel Effect",
+        "Warp Speed"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 4.73,
+      "finSeg": 9.32,
       "imagenArchivo": "",
-      "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
+      "texto": "Todo se arrastra hacia ese punto. El tiempo y el espacio se contraen.",
       "subtitulosFrases": [
         {
-          "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "Todo se arrastra hacia",
+          "inicioSeg": 4.73,
+          "finSeg": 6.507,
+          "palabras": [
+            {
+              "t": "Todo",
+              "ini": 4.73,
+              "fin": 5.104
+            },
+            {
+              "t": "se",
+              "ini": 5.104,
+              "fin": 5.291
+            },
+            {
+              "t": "arrastra",
+              "ini": 5.291,
+              "fin": 6.039
+            },
+            {
+              "t": "hacia",
+              "ini": 6.039,
+              "fin": 6.507
+            }
+          ]
+        },
+        {
+          "texto": "ese punto.",
+          "inicioSeg": 6.507,
+          "finSeg": 7.255,
+          "palabras": [
+            {
+              "t": "ese",
+              "ini": 6.507,
+              "fin": 6.787
+            },
+            {
+              "t": "punto.",
+              "ini": 6.787,
+              "fin": 7.255
+            }
+          ]
+        },
+        {
+          "texto": "El tiempo",
+          "inicioSeg": 7.255,
+          "finSeg": 7.845,
+          "palabras": [
+            {
+              "t": "El",
+              "ini": 7.255,
+              "fin": 7.403
+            },
+            {
+              "t": "tiempo",
+              "ini": 7.403,
+              "fin": 7.845
+            }
+          ]
+        },
+        {
+          "texto": "y el espacio",
+          "inicioSeg": 7.845,
+          "finSeg": 8.583,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 7.845,
+              "fin": 7.919
+            },
+            {
+              "t": "el",
+              "ini": 7.919,
+              "fin": 8.066
+            },
+            {
+              "t": "espacio",
+              "ini": 8.066,
+              "fin": 8.583
+            }
+          ]
+        },
+        {
+          "texto": "se contraen.",
+          "inicioSeg": 8.583,
+          "finSeg": 9.32,
+          "palabras": [
+            {
+              "t": "se",
+              "ini": 8.583,
+              "fin": 8.73
+            },
+            {
+              "t": "contraen.",
+              "ini": 8.73,
+              "fin": 9.32
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Todo se arrastra hacia ese punto.",
+          "inicioSeg": 4.73,
+          "finSeg": 7.155
+        },
+        {
+          "texto": "El tiempo y el espacio se contraen.",
+          "inicioSeg": 7.155,
+          "finSeg": 9.32
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "ANIMALITIES",
+      "etiqueta": "CURVATURA ESPACIO-TIEMPO",
       "rol": "proceso",
+      "ritmo": "medio",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "gravity_time_space_loop",
+      "titulo": "Gravity Loop",
+      "subtitulo": "Time & Space Spiral",
+      "consultaPixabay": "black hole orbit",
+      "palabrasClave": [],
+      "nodos": [
+        "space warping",
+        "event horizon",
+        "cosmic loop"
+      ],
+      "metricas": [],
+      "inicioSeg": 9.32,
+      "finSeg": 16.552,
+      "imagenArchivo": "",
+      "texto": "El campo gravitatorio es tan fuerte que dobla el tiempo y el espacio. Todo se encierra en una espiral sin retorno.",
+      "subtitulosFrases": [
+        {
+          "texto": "El campo gravitatorio es",
+          "inicioSeg": 9.32,
+          "finSeg": 10.986,
+          "palabras": [
+            {
+              "t": "El",
+              "ini": 9.32,
+              "fin": 9.479
+            },
+            {
+              "t": "campo",
+              "ini": 9.479,
+              "fin": 9.875
+            },
+            {
+              "t": "gravitatorio",
+              "ini": 9.875,
+              "fin": 10.827
+            },
+            {
+              "t": "es",
+              "ini": 10.827,
+              "fin": 10.986
+            }
+          ]
+        },
+        {
+          "texto": "tan fuerte que dobla",
+          "inicioSeg": 10.986,
+          "finSeg": 12.335,
+          "palabras": [
+            {
+              "t": "tan",
+              "ini": 10.986,
+              "fin": 11.224
+            },
+            {
+              "t": "fuerte",
+              "ini": 11.224,
+              "fin": 11.7
+            },
+            {
+              "t": "que",
+              "ini": 11.7,
+              "fin": 11.938
+            },
+            {
+              "t": "dobla",
+              "ini": 11.938,
+              "fin": 12.335
+            }
+          ]
+        },
+        {
+          "texto": "el tiempo",
+          "inicioSeg": 12.335,
+          "finSeg": 12.969,
+          "palabras": [
+            {
+              "t": "el",
+              "ini": 12.335,
+              "fin": 12.493
+            },
+            {
+              "t": "tiempo",
+              "ini": 12.493,
+              "fin": 12.969
+            }
+          ]
+        },
+        {
+          "texto": "y el espacio.",
+          "inicioSeg": 12.969,
+          "finSeg": 13.763,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 12.969,
+              "fin": 13.049
+            },
+            {
+              "t": "el",
+              "ini": 13.049,
+              "fin": 13.207
+            },
+            {
+              "t": "espacio.",
+              "ini": 13.207,
+              "fin": 13.763
+            }
+          ]
+        },
+        {
+          "texto": "Todo se encierra",
+          "inicioSeg": 13.763,
+          "finSeg": 14.847,
+          "palabras": [
+            {
+              "t": "Todo",
+              "ini": 13.763,
+              "fin": 14.073
+            },
+            {
+              "t": "se",
+              "ini": 14.073,
+              "fin": 14.228
+            },
+            {
+              "t": "encierra",
+              "ini": 14.228,
+              "fin": 14.847
+            }
+          ]
+        },
+        {
+          "texto": "en una espiral",
+          "inicioSeg": 14.847,
+          "finSeg": 15.777,
+          "palabras": [
+            {
+              "t": "en",
+              "ini": 14.847,
+              "fin": 15.002
+            },
+            {
+              "t": "una",
+              "ini": 15.002,
+              "fin": 15.235
+            },
+            {
+              "t": "espiral",
+              "ini": 15.235,
+              "fin": 15.777
+            }
+          ]
+        },
+        {
+          "texto": "sin retorno.",
+          "inicioSeg": 15.777,
+          "finSeg": 16.552,
+          "palabras": [
+            {
+              "t": "sin",
+              "ini": 15.777,
+              "fin": 16.01
+            },
+            {
+              "t": "retorno.",
+              "ini": 16.01,
+              "fin": 16.552
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "El campo gravitatorio es tan fuerte que dobla el tiempo y el espacio.",
+          "inicioSeg": 9.32,
+          "finSeg": 13.663
+        },
+        {
+          "texto": "Todo se encierra en una espiral sin retorno.",
+          "inicioSeg": 13.663,
+          "finSeg": 16.552
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "etiqueta": "SINGULARIDAD",
+      "rol": "conclusión",
+      "ritmo": "medio",
+      "pausaSeg": 0.4,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "lista_hitos",
+      "iconoClave": "lab",
+      "etiquetaCorta": "science tech",
+      "titulo": "Event Horizon",
+      "subtitulo": "No Return Point",
+      "consultaPixabay": "black hole event",
+      "palabrasClave": [],
+      "nodos": [
+        "black hole",
+        "curvature",
+        "time"
+      ],
+      "metricas": [],
+      "inicioSeg": 16.552,
+      "finSeg": 22.11,
+      "imagenArchivo": "",
+      "texto": "El horizonte de sucesos es el punto de no retorno. Dentro, el tiempo se estanca y el espacio se dobla.",
+      "subtitulosFrases": [
+        {
+          "texto": "El horizonte de sucesos",
+          "inicioSeg": 16.552,
+          "finSeg": 18.101,
+          "palabras": [
+            {
+              "t": "El",
+              "ini": 16.552,
+              "fin": 16.707
+            },
+            {
+              "t": "horizonte",
+              "ini": 16.707,
+              "fin": 17.404
+            },
+            {
+              "t": "de",
+              "ini": 17.404,
+              "fin": 17.559
+            },
+            {
+              "t": "sucesos",
+              "ini": 17.559,
+              "fin": 18.101
+            }
+          ]
+        },
+        {
+          "texto": "es el punto",
+          "inicioSeg": 18.101,
+          "finSeg": 18.799,
+          "palabras": [
+            {
+              "t": "es",
+              "ini": 18.101,
+              "fin": 18.256
+            },
+            {
+              "t": "el",
+              "ini": 18.256,
+              "fin": 18.411
+            },
+            {
+              "t": "punto",
+              "ini": 18.411,
+              "fin": 18.799
+            }
+          ]
+        },
+        {
+          "texto": "de no retorno.",
+          "inicioSeg": 18.799,
+          "finSeg": 19.651,
+          "palabras": [
+            {
+              "t": "de",
+              "ini": 18.799,
+              "fin": 18.954
+            },
+            {
+              "t": "no",
+              "ini": 18.954,
+              "fin": 19.108
+            },
+            {
+              "t": "retorno.",
+              "ini": 19.108,
+              "fin": 19.651
+            }
+          ]
+        },
+        {
+          "texto": "Dentro, el tiempo",
+          "inicioSeg": 19.651,
+          "finSeg": 20.512,
+          "palabras": [
+            {
+              "t": "Dentro,",
+              "ini": 19.651,
+              "fin": 20.02
+            },
+            {
+              "t": "el",
+              "ini": 20.02,
+              "fin": 20.143
+            },
+            {
+              "t": "tiempo",
+              "ini": 20.143,
+              "fin": 20.512
+            }
+          ]
+        },
+        {
+          "texto": "se estanca",
+          "inicioSeg": 20.512,
+          "finSeg": 21.065,
+          "palabras": [
+            {
+              "t": "se",
+              "ini": 20.512,
+              "fin": 20.634
+            },
+            {
+              "t": "estanca",
+              "ini": 20.634,
+              "fin": 21.065
+            }
+          ]
+        },
+        {
+          "texto": "y el espacio",
+          "inicioSeg": 21.065,
+          "finSeg": 21.68,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 21.065,
+              "fin": 21.126
+            },
+            {
+              "t": "el",
+              "ini": 21.126,
+              "fin": 21.249
+            },
+            {
+              "t": "espacio",
+              "ini": 21.249,
+              "fin": 21.68
+            }
+          ]
+        },
+        {
+          "texto": "se dobla.",
+          "inicioSeg": 21.68,
+          "finSeg": 22.11,
+          "palabras": [
+            {
+              "t": "se",
+              "ini": 21.68,
+              "fin": 21.803
+            },
+            {
+              "t": "dobla.",
+              "ini": 21.803,
+              "fin": 22.11
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "El horizonte de sucesos es el punto de no retorno.",
+          "inicioSeg": 16.552,
+          "finSeg": 19.551
+        },
+        {
+          "texto": "Dentro, el tiempo se estanca y el espacio se dobla.",
+          "inicioSeg": 19.551,
+          "finSeg": 22.11
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "etiqueta": "EL CIERRE",
+      "rol": "conclusión",
       "ritmo": "medio",
       "pausaSeg": 0.4,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
       "iconoClave": "lightning",
       "etiquetaCorta": "sci_tech",
-      "titulo": "Deep Ocean Mysteries",
-      "subtitulo": "Unveiling the Unknown",
-      "consultaPixabay": "flickering lights ocean",
-      "palabrasClave": [],
+      "titulo": "Time Paused",
+      "subtitulo": "Space Warps Reality",
+      "consultaPixabay": "clock stop curved",
+      "palabrasClave": [
+        "cosmos"
+      ],
       "nodos": [
-        "bioluminescent creatures",
-        "dancing shadows",
-        "uncovered truths"
+        "paused time",
+        "warped space",
+        "real cosmos"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 22.11,
+      "finSeg": 29.37,
       "imagenArchivo": "",
-      "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
+      "texto": "El tiempo se congela, el espacio se curva. Cambiando nuestra comprensión de lo que es real en el cosmos.",
       "subtitulosFrases": [
         {
-          "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "El tiempo se congela,",
+          "inicioSeg": 22.11,
+          "finSeg": 23.619,
+          "palabras": [
+            {
+              "t": "El",
+              "ini": 22.11,
+              "fin": 22.288
+            },
+            {
+              "t": "tiempo",
+              "ini": 22.288,
+              "fin": 22.82
+            },
+            {
+              "t": "se",
+              "ini": 22.82,
+              "fin": 22.998
+            },
+            {
+              "t": "congela,",
+              "ini": 22.998,
+              "fin": 23.619
+            }
+          ]
+        },
+        {
+          "texto": "el espacio se curva.",
+          "inicioSeg": 23.619,
+          "finSeg": 25.04,
+          "palabras": [
+            {
+              "t": "el",
+              "ini": 23.619,
+              "fin": 23.797
+            },
+            {
+              "t": "espacio",
+              "ini": 23.797,
+              "fin": 24.418
+            },
+            {
+              "t": "se",
+              "ini": 24.418,
+              "fin": 24.596
+            },
+            {
+              "t": "curva.",
+              "ini": 24.596,
+              "fin": 25.04
+            }
+          ]
+        },
+        {
+          "texto": "Cambiando nuestra comprensión",
+          "inicioSeg": 25.04,
+          "finSeg": 27.276,
+          "palabras": [
+            {
+              "t": "Cambiando",
+              "ini": 25.04,
+              "fin": 25.785
+            },
+            {
+              "t": "nuestra",
+              "ini": 25.785,
+              "fin": 26.365
+            },
+            {
+              "t": "comprensión",
+              "ini": 26.365,
+              "fin": 27.276
+            }
+          ]
+        },
+        {
+          "texto": "de lo que es",
+          "inicioSeg": 27.276,
+          "finSeg": 28.021,
+          "palabras": [
+            {
+              "t": "de",
+              "ini": 27.276,
+              "fin": 27.441
+            },
+            {
+              "t": "lo",
+              "ini": 27.441,
+              "fin": 27.607
+            },
+            {
+              "t": "que",
+              "ini": 27.607,
+              "fin": 27.855
+            },
+            {
+              "t": "es",
+              "ini": 27.855,
+              "fin": 28.021
+            }
+          ]
+        },
+        {
+          "texto": "real en el cosmos.",
+          "inicioSeg": 28.021,
+          "finSeg": 29.37,
+          "palabras": [
+            {
+              "t": "real",
+              "ini": 28.021,
+              "fin": 28.352
+            },
+            {
+              "t": "en",
+              "ini": 28.352,
+              "fin": 28.518
+            },
+            {
+              "t": "el",
+              "ini": 28.518,
+              "fin": 28.683
+            },
+            {
+              "t": "cosmos.",
+              "ini": 28.683,
+              "fin": 29.18
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "El tiempo se congela, el espacio se curva.",
+          "inicioSeg": 22.11,
+          "finSeg": 24.94
+        },
+        {
+          "texto": "Cambiando nuestra comprensión de lo que es real en el cosmos.",
+          "inicioSeg": 24.94,
+          "finSeg": 29.37
         }
       ]
+    }
+  ],
+  "sincronia": {
+    "metodo": "energia",
+    "recorteInicioSeg": 0.0,
+    "recorteFinSeg": 0.0
+  },
+  "eventos": [
+    {
+      "tSeg": 2.379,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "INVISIBLE",
+      "pie": "",
+      "escena": 1
     },
     {
-      "id": 4,
-      "etiqueta": "MYSTERY",
-      "rol": "proceso",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
-      "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
-      "iconoClave": "lab",
-      "etiquetaCorta": "tech_sea",
-      "titulo": "Unknown Ocean",
-      "subtitulo": "Mysteries of the Deep",
-      "consultaPixabay": "floating objects deep",
-      "palabrasClave": [],
-      "nodos": [
-        "Ocean",
-        "Secrets",
-        "Technology"
-      ],
-      "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
-      "imagenArchivo": "",
-      "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
-      "subtitulosFrases": [
-        {
-          "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
-          "inicioSeg": null,
-          "finSeg": null
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "etiqueta": "UNSEEN FORCES",
-      "rol": "proceso",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
-      "tipoVisual": "stock_pix",
-      "varianteLayout": "lista_hitos",
-      "iconoClave": "lab",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Dancing Shadows",
-      "subtitulo": "Ocean Life Rhythms",
-      "consultaPixabay": "dancing shadows ocean",
-      "palabrasClave": [],
-      "nodos": [
-        "dancing shadows",
-        "ocean life",
-        "hidden rhythms"
-      ],
-      "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
-      "imagenArchivo": "",
-      "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
-      "subtitulosFrases": [
-        {
-          "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
-          "inicioSeg": null,
-          "finSeg": null
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "etiqueta": "DISCOVERY",
-      "rol": "conclusión",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
-      "tipoVisual": "stock_pix",
-      "varianteLayout": "hero_imagen",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Ocean Mysteries",
-      "titulo": "Ocean Secrets",
-      "subtitulo": "Unveiling Marine Dance",
-      "consultaPixabay": "deep sea coral",
-      "palabrasClave": [],
-      "nodos": [
-        "Discovery"
-      ],
-      "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
-      "imagenArchivo": "",
-      "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
-      "subtitulosFrases": [
-        {
-          "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
-          "inicioSeg": null,
-          "finSeg": null
-        }
-      ]
+      "tSeg": 28.643,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "COSMOS",
+      "pie": "",
+      "escena": 5
     }
   ]
 }

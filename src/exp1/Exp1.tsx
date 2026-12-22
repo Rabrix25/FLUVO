@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { ESCENAS, AUDIO } from "./Datos";
+import { ESCENAS, AUDIO, SUBTITULOS } from "./Datos";
 import { FPS, T } from "./Tema";
 import { Handle, Subtitulos } from "./Subs";
 import { Mundo } from "./mundo/Mundo";
@@ -11,7 +11,7 @@ const TIPOS = ["zoom", "deslizar", "flash", "giro"];
 // Transición de entrada (según tipo) + salida con desenfoque
 const Transicion: React.FC<{ dur: number; tipo: string; children: React.ReactNode }> = ({ dur, tipo, children }) => {
   const f = useCurrentFrame();
-  const N = 8;
+  const N = 6;
   const e = interpolate(f, [0, N], [0, 1], { extrapolateRight: "clamp" });
   const ee = 1 - Math.pow(1 - e, 3);
   const sale = interpolate(f, [dur - N, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -45,17 +45,8 @@ export const Exp1: React.FC = () => (
         </Sequence>
       );
     })}
-    {/* capa de subtítulos: siempre nítida, sin transiciones */}
-    {ESCENAS.map((e, i) => {
-      const ini = Math.round(e.desde * FPS);
-      const dur = Math.max(2, Math.round(e.hasta * FPS) - ini);
-      const palabras = e.palabras.map((p) => ({ ...p, t: p.t - ini / FPS }));
-      return (
-        <Sequence key={"s" + i} from={ini} durationInFrames={dur}>
-          <Subtitulos palabras={palabras} />
-        </Sequence>
-      );
-    })}
+    {/* subtítulos globales con tiempos absolutos: los micro-cortes no los alteran */}
+    <Subtitulos palabras={SUBTITULOS} />
     <Handle />
     {AUDIO ? <Audio src={staticFile(AUDIO)} /> : null}
   </AbsoluteFill>

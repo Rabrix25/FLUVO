@@ -1,5 +1,5 @@
 import React from "react";
-import { Plantilla, Ctx, seg, eob, eo, rnd } from "./util";
+import { Plantilla, Ctx, seg, eob, rnd } from "./util";
 
 const FONT = "Inter, Segoe UI, system-ui, sans-serif";
 const EMO = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
@@ -60,15 +60,15 @@ const emoji_pop: Plantilla = {
   },
 };
 
-// NÚMERO: cifra enorme que sube contando, con rayos de fondo
+// NÚMERO: cifra enorme con el valor final exacto (sin conteo inventado)
 const numero: Plantilla = {
   camara: "push",
   fondo: "#07070d",
   mundo: ({ t, num, tono: tn, plano, unidad }: Ctx) => {
-    const c = tono(tn)[2], u = eo(seg(t, 0.15, 1.5)), val = Math.round(num * u);
-    const txt = plano ? String(val) : val.toLocaleString("es-CO");
+    const c = tono(tn)[2];
+    const txt = plano ? String(Math.round(num)) : num.toLocaleString("es-CO");
     const fs = Math.min(330, Math.floor(900 / (Math.max(3, String(Math.round(num)).length + (plano ? 0 : 1)) * 0.6)));
-    const p = eob(seg(t, 0, 0.45));
+    const p = eob(seg(t, 0, 0.4));
     return (
       <g>
         <FondoTono tn={tn} t={t} />
@@ -195,4 +195,49 @@ const linea_tiempo: Plantilla = {
   },
 };
 
-export const GENERAL: Record<string, Plantilla> = { emoji_pop, numero, lista, versus, titulo_cinetico, linea_tiempo };
+// TARJETA: una palabra clave literal de la frase en una tarjeta grande
+const tarjeta: Plantilla = {
+  camara: "push",
+  fondo: "#07070d",
+  mundo: ({ t, items, emojis, tono: tn }: Ctx) => {
+    const c = tono(tn)[2], it = items[0] ?? { a: "", b: "" }, p = eob(seg(t, 0.05, 0.5));
+    const txt = it.a || "", emo = it.b || emojis[0] || "✨";
+    return (
+      <g>
+        <FondoTono tn={tn} t={t} />
+        <g transform={`translate(540 1040) scale(${0.86 + 0.14 * p})`} opacity={Math.min(1, p * 1.5)}>
+          <rect x={-390} y={-300} width={780} height={600} rx={64} fill="#fff" fillOpacity={0.08} stroke={c} strokeWidth={6} />
+          <text textAnchor="middle" y={-55} fontSize={230} fontFamily={EMO}>{emo}</text>
+          <text textAnchor="middle" y={175} fontSize={Math.min(94, Math.floor(680 / Math.max(6, txt.length * 0.58)))} fontWeight={900} fill="#fff" fontFamily={FONT}>{txt}</text>
+        </g>
+      </g>
+    );
+  },
+};
+
+// ICONOS: 2 a 4 iconos en abanico con su etiqueta corta
+const iconos: Plantilla = {
+  camara: "pull",
+  fondo: "#07070d",
+  mundo: ({ t, items, tono: tn }: Ctx) => {
+    const c = tono(tn)[2], n = Math.max(2, Math.min(4, items.length));
+    return (
+      <g>
+        <FondoTono tn={tn} t={t} />
+        {items.slice(0, 4).map((it, i) => {
+          const p = eob(seg(t, 0.08 + i * 0.12, 0.45 + i * 0.12));
+          const ang = -0.36 + (i / Math.max(1, n - 1)) * 0.72;
+          return (
+            <g key={i} transform={`translate(${540 + Math.sin(ang) * 560} ${1090 - Math.cos(ang) * 250}) scale(${p})`} opacity={Math.min(1, p * 2)}>
+              <circle r={138} fill="#fff" fillOpacity={0.08} stroke={c} strokeWidth={6} />
+              <text textAnchor="middle" dominantBaseline="central" y={-16} fontSize={140} fontFamily={EMO}>{it.a}</text>
+              {it.b ? <text textAnchor="middle" y={210} fontSize={48} fontWeight={800} fill="#fff" fontFamily={FONT}>{it.b}</text> : null}
+            </g>
+          );
+        })}
+      </g>
+    );
+  },
+};
+
+export const GENERAL: Record<string, Plantilla> = { emoji_pop, tarjeta, iconos, numero, lista, versus, titulo_cinetico, linea_tiempo };
