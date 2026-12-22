@@ -9,7 +9,8 @@ base_dir = Path(__file__).resolve().parent.parent
 voz_dir = Path(__file__).resolve().parent
 guion_path = base_dir / "public" / "guion.json"
 ref_path = voz_dir / "referencia.wav"
-out_audio = base_dir / "public" / "assets" / "narracion_guion.wav"
+# Audio crudo del TTS IA: alinear_voz.py lo recorta y escribe public/assets/narracion_guion.wav
+out_audio = voz_dir / "narracion_ia_actual.wav"
 
 guion = json.loads(guion_path.read_text(encoding="utf-8-sig"))
 frases = []

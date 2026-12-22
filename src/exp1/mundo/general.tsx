@@ -1,6 +1,5 @@
 import React from "react";
 import { Plantilla, Ctx, seg, eob, eo, rnd } from "./util";
-import { BalonFut } from "./dibujos";
 
 const FONT = "Inter, Segoe UI, system-ui, sans-serif";
 const EMO = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
@@ -190,7 +189,7 @@ const linea_tiempo: Plantilla = {
             </g>
           );
         })}
-        <BalonFut x={x0} y={ballY} r={30} rot={ballY * 1.4} />
+        <circle cx={x0} cy={ballY} r={24} fill="#fff" stroke="#ffc21a" strokeWidth={8} />
       </g>
     );
   },
