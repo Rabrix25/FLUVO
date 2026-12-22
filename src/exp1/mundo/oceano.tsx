@@ -2,12 +2,15 @@ import React from "react";
 import { Plantilla, Ctx, seg, eio, lerp, mezcla, rnd } from "./util";
 import { Ballena, Orca, Pez, Burbujas, Rayos } from "./dibujos";
 
-const Agua: React.FC<{ a: string; b: string }> = ({ a, b }) => (
-  <g>
-    <defs><linearGradient id="oagua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
-    <rect width={1080} height={1920} fill="url(#oagua)" />
-  </g>
-);
+const Agua: React.FC<{ a: string; b: string }> = ({ a, b }) => {
+  const id = "oagua" + a.slice(1) + b.slice(1);
+  return (
+    <g>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <rect width={1080} height={1920} fill={`url(#${id})`} />
+    </g>
+  );
+};
 
 const ballenas: Plantilla = {
   camara: "pull",

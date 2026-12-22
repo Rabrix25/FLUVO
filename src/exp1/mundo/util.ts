@@ -15,6 +15,6 @@ export const mezcla = (a: string, b: string, u: number) => {
 };
 
 export type Item = { a: string; b: string };
-export type Ctx = { t: number; d: number; num: number; items: Item[] };
+export type Ctx = { t: number; d: number; num: number; items: Item[]; emojis: string[]; tono: string; plano: boolean; unidad: string };
 export type Camara = "push" | "pull" | "panIzq" | "panDer" | "quieta";
 export type Plantilla = { mundo: (c: Ctx) => React.ReactElement; camara: Camara; impactos?: number[]; fondo: string };

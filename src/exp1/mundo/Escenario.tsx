@@ -28,11 +28,12 @@ const camaraDe = (k: Camara, t: number, d: number, impactos: number[]) => {
 
 export const Escenario: React.FC<{
   pack: string; escena: string; t: number; d: number; idx?: number;
-  etiqueta?: string; dato?: string; unidad?: string; items?: Item[];
-}> = ({ pack, escena, t, d, idx = 0, etiqueta, dato, unidad, items = [] }) => {
+  etiqueta?: string; dato?: string; unidad?: string; items?: Item[]; emojis?: string[]; tono?: string;
+}> = ({ pack, escena, t, d, idx = 0, etiqueta, dato, unidad, items = [], emojis = [], tono = "oscuro" }) => {
   const pl = REGISTRO[pack]?.[escena];
   if (!pl) return <svg viewBox="0 0 1080 1920" width="100%" height="100%"><rect width={1080} height={1920} fill="#111" /></svg>;
   const num = dato ? parseFloat(dato.replace(/\./g, "").replace(",", ".")) || 1000 : 1000;
+  const plano = !!dato && /^\d{4}$/.test(dato) && num >= 1000 && num <= 2100;
   const cam = camaraDe(pl.camara, t, d, pl.impactos ?? []);
   const [bg, fg] = CHIPS[idx % CHIPS.length];
   const ec = etiqueta ? eob(seg(t, 0.15, 0.55)) : 0;
@@ -40,7 +41,7 @@ export const Escenario: React.FC<{
   return (
     <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block", background: pl.fondo }}>
       <g transform={`translate(540 960) scale(${cam.z}) translate(-540 -960) translate(${cam.x} ${cam.y})`}>
-        {pl.mundo({ t, d, num, items })}
+        {pl.mundo({ t, d, num, items, emojis, tono, plano, unidad: unidad ?? "" })}
       </g>
       <defs>
         <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient>
@@ -57,7 +58,7 @@ export const Escenario: React.FC<{
           </g>
         );
       })() : null}
-      {dato ? (
+      {dato && escena !== "numero" ? (
         <g transform={`translate(540 1700) scale(${dc})`} opacity={cl(dc)}>
           <rect x={-190} y={-62} width={380} height={124} rx={30} fill="#0b0f1a" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} />
           <text textAnchor="middle" y={22} fontSize={78} fontWeight={900} fill="#fff" fontFamily={FONT}>{dato}<tspan fontSize={36} fill="#9fb0c8" dx={10}>{unidad ?? ""}</tspan></text>
