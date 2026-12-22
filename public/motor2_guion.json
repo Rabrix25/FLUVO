@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "tema": "El calentamiento global",
+  "titulo": "Calentamiento Global: Tierra en Calema",
+  "mundo": "naturaleza",
+  "escenas": [
+    {
+      "texto": "¿Sabías que las temperaturas promedio de la Tierra se han elevado a niveles no vistos en miles de años?",
+      "emocion": "asombro",
+      "etiqueta": "EL DATO",
+      "camara": "alejar",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "pregunta",
+        "texto": "¿Sabías que las temperaturas promedio de la",
+        "sujeto": "sol"
+      }
+    },
+    {
+      "texto": "Durante seis milenios, el clima de nuestra Tierra ha experimentado variaciones. Pero algo está cambiando rápidamente.",
+      "emocion": "calma",
+      "etiqueta": "EL DATO",
+      "camara": "derecha",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "sol",
+        "movimiento": "flotar",
+        "titulo": "VARIACIONES CLIMÁTICAS"
+      }
+    },
+    {
+      "texto": "El calentamiento global es real, desde la Revolución Industrial.",
+      "emocion": "serio",
+      "etiqueta": "EL DATO",
+      "camara": "subir",
+      "fx": "confeti",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🌿",
+        "movimiento": "flotar",
+        "titulo": "LA REVOLUCIÓN"
+      }
+    },
+    {
+      "texto": "Es asombroso cómo ha sido tan rápida.",
+      "emocion": "asombro",
+      "etiqueta": "EL DATO",
+      "camara": "derecha",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🦊",
+        "movimiento": "latir",
+        "titulo": "RÁPIDO CAMBIO"
+      }
+    },
+    {
+      "texto": "Glaciares en retiro, niveles del mar subiendo, cielo más cálido que antes.",
+      "emocion": "asombro",
+      "etiqueta": "EVIDENCIAS VISIBLES",
+      "camara": "subir",
+      "fx": "confeti",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🌋",
+        "movimiento": "latir",
+        "titulo": "MARCAS DEL TIEMPO"
+      }
+    },
+    {
+      "texto": "Un consenso científico asombroso: el calentamiento global es causado por la actividad humana.",
+      "emocion": "serio",
+      "etiqueta": "EL DATO",
+      "camara": "derecha",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🌳",
+        "movimiento": "flotar",
+        "titulo": "UN CONSENSO CIENTÍFICO"
+      }
+    },
+    {
+      "texto": "La paleoclimatología nos muestra que los cambios climáticos ocurren, pero estos actuales son excepcionalmente rápidos.",
+      "emocion": "asombro",
+      "etiqueta": "EL DATO",
+      "camara": "subir",
+      "fx": "ninguno",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "🌊",
+        "movimiento": "latir",
+        "titulo": "CAMBIOS CLIMÁTICOS"
+      }
+    },
+    {
+      "texto": "El Sexto Informe del IPCC lo dice claramente: el calentamiento global es real. ¿Qué haces al respecto?",
+      "emocion": "serio",
+      "etiqueta": "ACCIÓN ES NECESARIA",
+      "camara": "derecha",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "sol",
+        "movimiento": "flotar",
+        "titulo": "REALIDAD CLARA"
+      }
+    },
+    {
+      "texto": "Este rápido calentamiento no solo cambia el clima, sino que amenaza con alterar toda nuestra vida en la Tierra.",
+      "emocion": "asombro",
+      "etiqueta": "FUTURO EN JUEGO",
+      "camara": "subir",
+      "fx": "rayos",
+      "visual": {
+        "tipo": "heroe",
+        "sujeto": "sol",
+        "movimiento": "latir",
+        "titulo": "AMENAZA TOTAL"
+      }
+    },
+    {
+      "texto": "Cada pequeña acción cuenta. Tu elección hoy puede marcar una diferencia significativa para nuestro futuro.",
+      "emocion": "calma",
+      "etiqueta": "CAMBIAR HACE LA",
+      "camara": "derecha",
+      "fx": "particulas",
+      "visual": {
+        "tipo": "cta",
+        "texto": "TU ELECCIÓN Cuenta",
+        "boton": "Seguir",
+        "sujeto": "🌋"
+      }
+    }
+  ]
+}

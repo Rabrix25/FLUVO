@@ -1,82 +1,171 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080d" />
   <title>FLUVO Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0f14;
-      --panel: #141922;
-      --panel-2: #1b2230;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #eef2f7;
-      --muted: #98a4b8;
-      --accent: #f3c64f;
-      --ok: #58d68d;
-      --err: #ff6b6b;
-      --container-w: 820px;
+      --bg: #07080d;
+      --bg-elev: #0e121b;
+      --panel: rgba(16, 20, 30, 0.72);
+      --panel-2: rgba(24, 30, 44, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f9;
+      --muted: #93a0b8;
+      --faint: #76829a;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --grad: linear-gradient(135deg, #6366f1, #22d3ee);
+      --wait: #f59e0b;
+      --ok: #10b981;
+      --err: #f43f5e;
+      --container-w: 880px;
+      --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
 
     body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 50% -10%, rgba(243, 198, 79, 0.11), transparent 45%), var(--bg);
+      font-family: var(--font-body);
+      background:
+        radial-gradient(ellipse 65% 45% at 50% -12%, rgba(99, 102, 241, 0.2), transparent 60%),
+        radial-gradient(ellipse 45% 35% at 88% 16%, rgba(34, 211, 238, 0.09), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 12% 96%, rgba(99, 102, 241, 0.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
-    /* Splash de entrada */
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    button { font-family: inherit; }
+
+    /* ============ 1. Intro ============ */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: #090c10;
+      background: #05060a;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      gap: 14px;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
     }
-    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.03); }
+
+    .aurora { position: absolute; inset: 0; pointer-events: none; }
+    .aurora::before, .aurora::after {
+      content: "";
+      position: absolute;
+      width: 55vmax;
+      height: 55vmax;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+    }
+    .aurora::before {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 62%);
+      top: -18vmax; left: -12vmax;
+      animation: derivaA 14s ease-in-out infinite alternate;
+    }
+    .aurora::after {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 62%);
+      bottom: -22vmax; right: -14vmax;
+      animation: derivaB 17s ease-in-out infinite alternate;
+    }
+    @keyframes derivaA { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+    @keyframes derivaB { to { transform: translate(-12vmax, -8vmax) scale(1.1); } }
 
     .logo-fluvo {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      background: linear-gradient(90deg, #fff8e6, var(--accent), var(--ok));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: pulsoLogo 1.4s ease-in-out infinite alternate;
+      position: relative;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      display: flex;
+      animation: brilloLogo 3s ease-in-out 1.4s infinite alternate;
     }
-    @keyframes pulsoLogo {
-      from { transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(243,198,79,0)); }
-      to { transform: scale(1.03); filter: drop-shadow(0 0 24px rgba(243,198,79,0.35)); }
+    .logo-fluvo span {
+      display: inline-block;
+      opacity: 0;
+      animation: letra 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i) * 90ms + 200ms);
+    }
+    @keyframes letra {
+      from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+    @keyframes brilloLogo {
+      from { filter: drop-shadow(0 0 0 rgba(99, 102, 241, 0)); }
+      to { filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.45)); }
+    }
+    .splash-sub {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: aparece 0.8s ease 1s forwards;
     }
     .splash-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      position: relative;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 6px 15px;
-      font-size: 0.85rem;
+      padding: 11px 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: aparece 0.8s ease 1.4s forwards;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
+    .splash-btn svg { transition: transform 0.2s ease; }
+    .splash-btn:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.32);
+      transform: translateY(-1px);
+    }
+    .splash-btn:hover svg { transform: translateX(3px); }
+    @keyframes aparece { to { opacity: 1; } }
 
-    /* Barra superior limpia */
+    /* ============ Barra superior ============ */
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      backdrop-filter: blur(12px);
-      background: rgba(12, 15, 20, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 8, 13, 0.72);
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 12px 22px;
     }
     .topbar {
       max-width: var(--container-w);
@@ -85,360 +174,716 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 28px;
+      min-height: 30px;
     }
-    .brand { font-weight: 800; letter-spacing: 0.14em; color: var(--accent); font-size: 0.95rem; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      font-size: 0.98rem;
+    }
+    .brand-word {
+      background: linear-gradient(90deg, #ffffff, #a5b4fc 55%, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .header-status {
       font-size: 0.78rem;
+      font-weight: 500;
       color: var(--muted);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-variant-numeric: tabular-nums;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
     }
     .header-status::before {
       content: "";
-      width: 7px;
-      height: 7px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: var(--ok);
-      opacity: 0.85;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
     }
-    .header-status.busy { color: var(--text); }
+    .header-status.busy {
+      color: var(--text);
+      border-color: rgba(99, 102, 241, 0.35);
+      background: rgba(99, 102, 241, 0.1);
+    }
     .header-status.busy::before {
-      background: var(--accent);
-      animation: pulsoDot 1s ease-in-out infinite alternate;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+      animation: pulsoDot 0.9s ease-in-out infinite alternate;
     }
-    @keyframes pulsoDot { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes pulsoDot { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
 
     .btn-ghost {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.76rem;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .btn-ghost:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
 
     .progress-wrap {
       max-width: var(--container-w);
-      margin: 8px auto 0;
+      margin: 10px auto 0;
       height: 3px;
-      background: var(--panel-2);
+      background: rgba(255, 255, 255, 0.06);
       border-radius: 999px;
       overflow: hidden;
     }
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--ok));
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Área de chat */
+    /* ============ 2. Pantalla principal ============ */
     main {
       flex: 1;
       width: 100%;
       max-width: var(--container-w);
       margin: 0 auto;
-      padding: 28px 24px 160px;
+      padding: 32px 24px 200px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 18px;
     }
+
     .empty-state {
       margin: auto 0;
       text-align: center;
-      padding: 36px 16px;
+      padding: 36px 0 24px;
     }
-    .empty-state h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 700; }
-    .empty-state p { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
-    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .empty-state h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.6vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 25%, #b3bfd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .empty-state > p {
+      color: var(--muted);
+      margin: 0 auto 30px;
+      max-width: 520px;
+      font-size: 1rem;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
     .chip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.85rem;
+      border-radius: 16px;
+      padding: 16px;
       cursor: pointer;
+      text-align: left;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
-    .chip:hover { border-color: var(--accent); }
+    .chip:hover {
+      border-color: rgba(99, 102, 241, 0.6);
+      background: rgba(99, 102, 241, 0.12);
+      transform: translateY(-2px);
+    }
+    .chip-ic {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+    .chip:nth-child(2) .chip-ic { background: rgba(34, 211, 238, 0.14); color: #67e8f9; }
+    .chip:nth-child(3) .chip-ic { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+    .chip-title { font-weight: 700; font-size: 0.94rem; }
+    .chip-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .empty-tip { margin: 22px 0 0; font-size: 0.84rem; color: var(--faint); }
 
+    /* Mensaje del usuario */
     .msg {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 15px;
-      line-height: 1.45;
-      font-size: 0.92rem;
+      scroll-margin-bottom: 210px;
+      animation: entra 0.3s ease both;
     }
     .msg.user {
       align-self: flex-end;
-      max-width: 72%;
-      background: var(--panel-2);
-      border-color: rgba(243, 198, 79, 0.35);
+      max-width: min(78%, 560px);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.09));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      overflow-wrap: anywhere;
     }
-    .msg-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+    .msg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+    @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    /* Tarjeta viva de progreso estilo chat */
+    /* ============ 3. Tarjeta de progreso ============ */
     .live-card {
-      background: linear-gradient(180deg, rgba(27, 34, 48, 0.92), rgba(20, 25, 34, 0.98));
-      border: 1px solid rgba(243, 198, 79, 0.25);
-      border-radius: 16px;
-      padding: 16px 18px;
+      scroll-margin-bottom: 210px;
+      background: linear-gradient(180deg, rgba(19, 24, 38, 0.9), rgba(12, 15, 24, 0.96));
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: 20px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+      animation: entra 0.35s ease both;
+      transition: border-color 0.3s ease;
     }
-    .live-card.done { border-color: rgba(88, 214, 141, 0.42); }
-    .live-card.error { border-color: rgba(255, 107, 107, 0.5); }
-    .live-card.waiting { border-color: rgba(243, 198, 79, 0.55); }
+    .live-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.7), rgba(34, 211, 238, 0.7), transparent);
+    }
+    .live-card.done { border-color: rgba(16, 185, 129, 0.42); }
+    .live-card.done::before { background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.8), transparent); }
+    .live-card.error { border-color: rgba(244, 63, 94, 0.5); }
+    .live-card.error::before { background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.85), transparent); }
+    .live-card.waiting { border-color: rgba(245, 158, 11, 0.52); }
+    .live-card.waiting::before { background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.85), transparent); }
 
-    .live-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .live-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    .live-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .live-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+    .status-ic {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--accent-2);
     }
     .spinner {
-      width: 20px;
-      height: 20px;
+      width: 22px; height: 22px;
       border-radius: 50%;
-      border: 2.5px solid rgba(255, 255, 255, 0.14);
-      border-top-color: var(--accent);
-      animation: girar 0.85s linear infinite;
-      flex-shrink: 0;
-    }
-    .live-card.waiting .spinner {
-      animation: none;
-      border-color: var(--accent);
-      background: rgba(243, 198, 79, 0.16);
-    }
-    .live-card.done .spinner {
-      animation: none;
-      border-color: var(--ok);
-      background: rgba(88, 214, 141, 0.16);
-    }
-    .live-card.error .spinner {
-      animation: none;
-      border-color: var(--err);
-      background: rgba(255, 107, 107, 0.16);
+      border: 2.5px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent-2);
+      border-right-color: var(--accent);
+      animation: girar 0.8s linear infinite;
     }
     @keyframes girar { to { transform: rotate(360deg); } }
+    .live-card.waiting .status-ic { background: rgba(245, 158, 11, 0.16); color: var(--wait); }
+    .live-card.done .status-ic { background: rgba(16, 185, 129, 0.16); color: var(--ok); }
+    .live-card.error .status-ic { background: rgba(244, 63, 94, 0.16); color: var(--err); }
 
-    .live-stage { font-weight: 700; font-size: 0.93rem; }
-    .live-sub { color: var(--muted); font-size: 0.82rem; margin-top: 1px; }
+    .live-stage { font-family: var(--font-display); font-weight: 600; font-size: 1.06rem; letter-spacing: -0.01em; }
+    .live-sub { color: var(--muted); font-size: 0.86rem; margin-top: 2px; overflow-wrap: anywhere; }
+
+    .live-right { text-align: right; flex-shrink: 0; }
     .live-pct {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #a5b4fc, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
-    .live-card.done .live-pct { color: var(--ok); }
-    .live-card.error .live-pct { color: var(--err); }
+    .live-card.waiting .live-pct { background: linear-gradient(135deg, #fcd34d, #f59e0b); -webkit-background-clip: text; background-clip: text; }
+    .live-card.done .live-pct { background: linear-gradient(135deg, #6ee7b7, #10b981); -webkit-background-clip: text; background-clip: text; }
+    .live-card.error .live-pct { background: linear-gradient(135deg, #fda4af, #f43f5e); -webkit-background-clip: text; background-clip: text; }
+    .live-time { font-size: 0.74rem; color: var(--faint); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
     .live-bar-wrap {
-      height: 5px;
-      background: #0b0e14;
+      height: 6px;
+      background: rgba(7, 8, 13, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 999px;
       overflow: hidden;
+      margin-top: -6px;
     }
     .live-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--ok));
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok));
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.55);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 6px;
-    }
-    .step-chip {
-      background: rgba(12, 15, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .step-chip.active { border-color: var(--accent); color: var(--text); }
-    .step-chip.done { border-color: rgba(88, 214, 141, 0.45); color: var(--ok); }
-    .step-chip.err { border-color: rgba(255, 107, 107, 0.55); color: var(--err); }
-
-    /* Panel de grabación de voz propia */
-    .voice-recorder {
-      background: rgba(12, 15, 20, 0.72);
-      border: 1px solid rgba(243, 198, 79, 0.3);
-      border-radius: 14px;
-      padding: 14px;
+    /* Línea de tiempo de etapas */
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; }
+    .step {
+      position: relative;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .voice-script {
-      background: #090c10;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 0.98rem;
-      line-height: 1.72;
-      color: #eef2f7;
-      max-height: 260px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
-    .voice-controls {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--faint);
+      text-align: center;
+      transition: color 0.25s ease;
     }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: calc(50% + 22px);
+      right: calc(-50% + 22px);
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease;
+    }
+    .step.done:not(:last-child)::after { background: rgba(16, 185, 129, 0.6); }
+    .dot {
+      position: relative;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      background: rgba(7, 8, 13, 0.7);
+      border: 1px solid var(--border-strong);
+      color: var(--faint);
+      transition: all 0.25s ease;
+    }
+    .step.active { color: #fff; }
+    .step.active .dot {
+      border-color: rgba(34, 211, 238, 0.7);
+      background: rgba(99, 102, 241, 0.2);
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.4);
+      color: transparent;
+    }
+    .step.active .dot::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--accent-2);
+      animation: girar 0.8s linear infinite;
+    }
+    .live-card.waiting .step.active { color: #fde68a; }
+    .live-card.waiting .step.active .dot {
+      border-color: rgba(245, 158, 11, 0.7);
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.3);
+    }
+    .live-card.waiting .step.active .dot::after { border-top-color: var(--wait); animation-duration: 2.4s; }
+    .step.done { color: #6ee7b7; }
+    .step.done .dot { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.14); color: var(--ok); }
+    .step.err { color: #fda4af; }
+    .step.err .dot { border-color: rgba(244, 63, 94, 0.6); background: rgba(244, 63, 94, 0.14); color: var(--err); font-weight: 800; }
+
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.primary {
+      background: var(--grad);
+      color: #060913;
+      border: none;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+    }
+    .btn.primary:hover:not(:disabled) { background: var(--grad); box-shadow: 0 8px 26px rgba(34, 211, 238, 0.35); }
+    .btn.ok { background: linear-gradient(135deg, #10b981, #059669); color: #03150e; border: none; }
+    .btn.ok:hover:not(:disabled) { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.3); }
+    .error-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Grabadora de voz propia */
+    .voice-recorder {
+      background: rgba(7, 8, 13, 0.6);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .vr-head-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+    .vr-head-sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    .voice-script {
+      background: rgba(5, 6, 10, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #f1f5f9;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      max-width: 68ch;
+      width: 100%;
+      align-self: center;
+    }
+    .voice-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .voice-controls select {
       flex: 1;
       min-width: 190px;
-      background: var(--panel);
+      background: var(--bg-elev);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
     }
     .btn-mic {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid rgba(243, 198, 79, 0.45);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-    }
-    .btn-mic.recording {
-      background: rgba(255, 107, 107, 0.18);
-      border-color: var(--err);
-      color: #ffd6d6;
-    }
-    .btn-upload {
-      background: var(--ok);
-      color: #09130d;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
+      gap: 8px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .btn-upload:disabled, .btn-mic:disabled { opacity: 0.45; cursor: not-allowed; }
-    .voice-meta { font-size: 0.8rem; color: var(--muted); }
-    .voice-audio { width: 100%; height: 36px; }
+    .btn-mic:hover:not(:disabled) { border-color: var(--accent-2); background: rgba(99, 102, 241, 0.22); }
+    .btn-mic.recording {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--err);
+      color: #ffe4e6;
+      animation: latido 1.4s ease-in-out infinite;
+    }
+    @keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); } 50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); } }
+    .rec-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--muted);
+      min-width: 3.2ch;
+    }
+    .voice-recorder.recording .rec-time { color: #fda4af; }
+    .btn-upload { align-self: flex-start; }
+    .voice-meta { font-size: 0.84rem; color: var(--muted); }
+    .voice-audio { width: 100%; height: 40px; border-radius: 10px; }
 
-    details { margin-top: 2px; }
-    summary { cursor: pointer; color: var(--muted); font-size: 0.8rem; }
-    pre {
-      margin: 6px 0 0;
-      padding: 9px;
-      background: #090c10;
-      border-radius: 9px;
-      font-size: 0.75rem;
-      overflow-x: auto;
-      color: #c8d3e3;
-      white-space: pre-wrap;
+    details { margin-top: -4px; }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      user-select: none;
+      padding: 2px 0;
     }
-    video {
+    summary:hover { color: var(--text); }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      background: #06070b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    /* ============ 4. Resultado ============ */
+    .result {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: center;
+      justify-content: center;
+      padding-top: 6px;
+      animation: entra 0.45s ease both;
+    }
+    .phone {
+      width: min(300px, calc(62vh * 9 / 16 + 16px));
+      padding: 8px;
+      border-radius: 32px;
+      background: #0b0e16;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 60px rgba(99, 102, 241, 0.12);
+    }
+    .phone video {
       display: block;
       width: 100%;
-      max-width: 340px;
-      max-height: 62vh;
+      aspect-ratio: 9 / 16;
       object-fit: contain;
-      border-radius: 13px;
-      margin: 10px auto 2px;
-      border: 1px solid var(--border);
+      border-radius: 24px;
       background: #000;
     }
+    .result-side { display: flex; flex-direction: column; gap: 12px; max-width: 300px; }
+    .result-side p { margin: 0 0 4px; color: var(--muted); font-size: 0.9rem; }
 
-    /* Composer inferior */
+    /* Aviso flotante */
+    .toasts {
+      position: fixed;
+      left: 50%;
+      bottom: 168px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 18, 27, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      animation: toastIn 0.3s ease both;
+    }
+    .toast.warn { border-color: rgba(245, 158, 11, 0.55); }
+    .toast.out { animation: toastOut 0.3s ease both; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes toastOut { to { opacity: 0; transform: translateY(6px); } }
+
+    /* ============ Barra de creación ============ */
     footer {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to top, var(--bg) 76%, transparent);
-      padding: 14px 20px 18px;
+      background: linear-gradient(to top, rgba(7, 8, 13, 0.97) 58%, transparent);
+      padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+      pointer-events: none;
+      z-index: 20;
     }
     .composer {
+      pointer-events: auto;
       max-width: var(--container-w);
       margin: 0 auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 9px 12px;
+      background: rgba(16, 20, 30, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 12px 14px 12px 18px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .composer-row { display: flex; gap: 8px; align-items: center; }
-    input[type="text"] {
+    .composer:focus-within {
+      border-color: rgba(99, 102, 241, 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+    .composer-row { display: flex; gap: 12px; align-items: flex-end; }
+    textarea {
       flex: 1;
+      resize: none;
       background: transparent;
       border: none;
       outline: none;
       color: var(--text);
-      font-size: 0.94rem;
-      padding: 5px 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      padding: 8px 0;
+      max-height: 140px;
     }
+    textarea::placeholder { color: var(--faint); }
     button.send {
-      background: var(--accent);
-      color: #111;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--grad);
+      color: #060913;
       border: none;
-      border-radius: 11px;
-      padding: 9px 16px;
-      font-weight: 700;
-      font-size: 0.88rem;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    button.send:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(34, 211, 238, 0.35); }
+    button.send:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+
     .options {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 12px 18px;
+      font-size: 0.82rem;
       color: var(--muted);
-      padding: 0 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
-    .voice-modes { display: flex; align-items: center; gap: 12px; }
-    label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: rgba(7, 8, 13, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .segmented label { position: relative; cursor: pointer; }
+    .segmented input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .segmented span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .segmented input:checked + span { background: rgba(99, 102, 241, 0.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.6); }
+    .segmented input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+
+    .switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; position: relative; font-weight: 500; }
+    .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .switch .track {
+      width: 34px; height: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch .track::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .switch input:checked + .track { background: var(--accent); }
+    .switch input:checked + .track::after { transform: translateX(14px); }
+    .switch input:focus-visible + .track { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    .hint { margin-left: auto; font-size: 0.76rem; color: var(--faint); }
+
+    /* ============ Adaptación a móvil ============ */
+    @media (max-width: 720px) {
+      header { padding: 10px 16px; }
+      main { padding: 22px 16px 220px; }
+      .examples { grid-template-columns: 1fr; }
+      .chip { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
+      .chip-ic { margin-bottom: 0; }
+      .chip-title { flex: 1; }
+      .chip-desc { width: 100%; padding-left: 46px; margin-top: -8px; }
+      .msg.user { max-width: 92%; }
+      .live-card { padding: 18px 16px; }
+      .step { font-size: 0.7rem; }
+      .result { grid-template-columns: 1fr; justify-items: center; gap: 20px; }
+      .result-side { width: 100%; max-width: 340px; }
+      .hint { display: none; }
+      footer { padding: 18px 12px calc(12px + env(safe-area-inset-bottom)); }
+      .toasts { bottom: 190px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .logo-fluvo span, .splash-sub, .splash-btn { opacity: 1; }
+    }
   </style>
 </head>
 <body>
-  <div id="splash">
-    <div class="logo-fluvo">FLUVO</div>
-    <button class="splash-btn" id="skipSplash">Entrar al estudio</button>
+  <!-- 1. Intro -->
+  <div id="splash" role="dialog" aria-label="Bienvenida a FLUVO">
+    <div class="aurora" aria-hidden="true"></div>
+    <h1 class="logo-fluvo" aria-label="FLUVO">
+      <span aria-hidden="true" style="--i:0;color:#ffffff">F</span><span aria-hidden="true" style="--i:1;color:#dbe0ff">L</span><span aria-hidden="true" style="--i:2;color:#a5b4fc">U</span><span aria-hidden="true" style="--i:3;color:#7cc3fb">V</span><span aria-hidden="true" style="--i:4;color:#22d3ee">O</span>
+    </h1>
+    <div class="splash-sub">Vertical Video Studio</div>
+    <button class="splash-btn" id="skipSplash" type="button">
+      Entrar al estudio
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
 
   <header>
     <div class="topbar">
-      <div class="brand">FLUVO</div>
+      <div class="brand">
+        <svg width="18" height="26" viewBox="0 0 18 26" fill="none" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="18" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <rect x="1" y="1" width="16" height="24" rx="4.5" stroke="url(#lg)" stroke-width="2"/>
+          <path d="M7 9.5v7l5.5-3.5L7 9.5z" fill="url(#lg)"/>
+        </svg>
+        <span class="brand-word">FLUVO</span>
+      </div>
       <div class="header-actions">
-        <span class="header-status" id="headerStatus">Studio local</span>
+        <span class="header-status" id="headerStatus" role="status" aria-live="polite">Studio local</span>
         <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
       </div>
     </div>
@@ -447,41 +892,71 @@
     </div>
   </header>
 
+  <!-- 2. Pantalla principal -->
   <main id="chat">
     <div class="empty-state" id="emptyState">
       <h1>¿Sobre qué será el video de hoy?</h1>
-      <p>Escribe un tema y FLUVO ejecutará el guion, medios, voz, sincronización y render en vivo.</p>
-      <div class="chips">
-        <button class="chip" data-tema="El calentamiento global">El calentamiento global</button>
-        <button class="chip" data-tema="Cómo funciona la memoria a corto plazo">Memoria a corto plazo</button>
-        <button class="chip" data-tema="Historia de los viajes espaciales">Viajes espaciales</button>
+      <p>Escribe un tema y FLUVO se encarga del resto: guion, imágenes, voz, subtítulos y video final.</p>
+      <div class="examples">
+        <button class="chip" type="button" data-tema="El calentamiento global">
+          <span class="chip-ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          </span>
+          <span class="chip-title">El calentamiento global</span>
+          <span class="chip-desc">Causas, efectos y qué podemos hacer.</span>
+        </button>
+        <button class="chip" type="button" data-tema="Cómo funciona la memoria a corto plazo">
+          <span class="chip-ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a3.5 3.5 0 0 0-3.4 4.3A3.5 3.5 0 0 0 4 10.5a3.5 3.5 0 0 0 1.4 2.8A3.5 3.5 0 0 0 9 18.5a3 3 0 0 0 3 2.5V3.5A2.5 2.5 0 0 0 9.5 3zM14.5 3a3.5 3.5 0 0 1 3.4 4.3A3.5 3.5 0 0 1 20 10.5a3.5 3.5 0 0 1-1.4 2.8 3.5 3.5 0 0 1-3.6 5.2 3 3 0 0 1-3 2.5"/></svg>
+          </span>
+          <span class="chip-title">Memoria a corto plazo</span>
+          <span class="chip-desc">Cómo funciona y por qué olvidamos.</span>
+        </button>
+        <button class="chip" type="button" data-tema="Historia de los viajes espaciales">
+          <span class="chip-ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M14 10l-4 4M9 12l-4-1 2-3 4 .5M12 15l1 4 3-2-.5-4M19.5 4.5c-3 .3-6 2-8.5 5l4 4c3-2.500 4.700-5.500 5-8.500a.5.5 0 0 0-.5-.5z"/></svg>
+          </span>
+          <span class="chip-title">Viajes espaciales</span>
+          <span class="chip-desc">De los primeros cohetes a las misiones actuales.</span>
+        </button>
       </div>
+      <p class="empty-tip">Elige abajo si quieres narración con voz IA o con tu propia voz.</p>
     </div>
   </main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
   <footer>
     <form class="composer" id="form">
       <div class="composer-row">
-        <input id="temaInput" type="text" placeholder="Sobre qué será el video de hoy..." autocomplete="off" required />
-        <button class="send" id="btnEnviar" type="submit">Crear</button>
+        <textarea id="temaInput" rows="1" placeholder="Describe el tema de tu video…" aria-label="Tema del video" autocomplete="off" required></textarea>
+        <button class="send" id="btnEnviar" type="submit">
+          Crear
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
       <div class="options">
-        <div class="voice-modes" role="radiogroup" aria-label="Modo de voz">
-          <label><input type="radio" name="modoVoz" value="ia" checked /> Usar voz IA</label>
-          <label><input type="radio" name="modoVoz" value="propia" /> Usar mi propia voz</label>
+        <div class="segmented" role="radiogroup" aria-label="Modo de voz">
+          <label><input type="radio" name="modoVoz" value="ia" checked /><span>Voz IA</span></label>
+          <label><input type="radio" name="modoVoz" value="propia" /><span>Mi propia voz</span></label>
         </div>
-        <label><input type="checkbox" id="chkRender" checked /> Renderizar MP4 con Remotion</label>
-        <span id="jobHint">127.0.0.1:8000</span>
+        <label class="switch"><input type="checkbox" id="chkRender" checked /><span class="track" aria-hidden="true"></span><span>Renderizar MP4 con Remotion</span></label>
+        <span class="hint" id="jobHint">Enter para crear · Shift+Enter para otra línea</span>
       </div>
     </form>
   </footer>
 
   <script>
+    /* ---------- Intro ---------- */
     const splash = document.getElementById("splash");
-    const cerrarSplash = () => splash.classList.add("hide");
+    const cerrarSplash = () => {
+      splash.classList.add("hide");
+      splash.setAttribute("aria-hidden", "true");
+    };
     document.getElementById("skipSplash").addEventListener("click", cerrarSplash);
-    setTimeout(cerrarSplash, 1500);
+    setTimeout(cerrarSplash, 3200);
 
+    /* ---------- Referencias ---------- */
     const chat = document.getElementById("chat");
     const emptyState = document.getElementById("emptyState");
     const form = document.getElementById("form");
@@ -493,27 +968,84 @@
     const progressWrap = document.getElementById("progressWrap");
     const progressBar = document.getElementById("progressBar");
     const btnLimpiar = document.getElementById("btnLimpiar");
+    const toasts = document.getElementById("toasts");
+
+    const TITULO_BASE = document.title;
+    let currentES = null;
+    let currentCard = null;
 
     const ETAPAS = [
-      { key: "guion", label: "Guion" },
-      { key: "media", label: "Medios" },
-      { key: "voz", label: "Voz" },
-      { key: "sync", label: "Sincronía" },
-      { key: "render", label: "Render" },
+      { key: "guion", label: "Guion", activo: "Escribiendo el guion" },
+      { key: "media", label: "Medios", activo: "Buscando imágenes y clips" },
+      { key: "voz", label: "Voz", activo: "Creando la narración" },
+      { key: "sync", label: "Sincronía", activo: "Sincronizando los subtítulos" },
+      { key: "render", label: "Render", activo: "Montando el video final" },
     ];
 
+    const ICON = {
+      check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>',
+      checkBig: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+      alert: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.500v.01"/><path d="M10.300 3.900L2.400 18a2 2 0 0 0 1.700 3h15.800a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg>',
+      mic: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.500"/></svg>',
+      download: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',
+      copy: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg>',
+      plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+      retry: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.700M3 4v5h5"/></svg>',
+      mic2: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.500"/></svg>',
+      stop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+    };
+
+    /* ---------- Utilidades ---------- */
+    function h(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+    function mmss(total) {
+      const s = Math.max(0, Math.floor(total));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
     function getModoVoz() {
       const sel = document.querySelector('input[name="modoVoz"]:checked');
       return sel ? sel.value : "ia";
+    }
+    function toast(msg, tipo = "ok") {
+      const t = h("div", `toast ${tipo === "ok" ? "" : "warn"}`);
+      t.innerHTML = tipo === "ok" ? `<span style="color:var(--ok);display:inline-flex">${ICON.check}</span>` : "";
+      t.append(document.createTextNode(msg));
+      toasts.appendChild(t);
+      setTimeout(() => {
+        t.classList.add("out");
+        setTimeout(() => t.remove(), 320);
+      }, 3200);
     }
 
     function setHeaderBusy(activa, texto) {
       headerStatus.textContent = texto;
       headerStatus.classList.toggle("busy", activa);
       progressWrap.hidden = !activa;
+      if (!activa) document.title = TITULO_BASE;
     }
 
+    /* ---------- Cuadro de texto ---------- */
+    function ajustarAltura() {
+      temaInput.style.height = "auto";
+      temaInput.style.height = Math.min(temaInput.scrollHeight, 140) + "px";
+    }
+    temaInput.addEventListener("input", ajustarAltura);
+    temaInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        if (!btnEnviar.disabled) form.requestSubmit();
+      }
+    });
+
+    /* ---------- Limpiar ---------- */
     btnLimpiar.addEventListener("click", () => {
+      if (currentES) { currentES.close(); currentES = null; }
+      if (currentCard) { currentCard.stopTimer(); currentCard = null; }
+      btnEnviar.disabled = false;
       chat.innerHTML = "";
       chat.appendChild(emptyState);
       btnLimpiar.hidden = true;
@@ -524,18 +1056,17 @@
     function addUserMsg(tema, modoVoz) {
       if (emptyState.parentNode) emptyState.remove();
       btnLimpiar.hidden = false;
-      const el = document.createElement("div");
-      el.className = "msg user";
-      const title = document.createElement("div");
-      title.className = "msg-title";
-      title.textContent = modoVoz === "propia" ? "Tema · Voz propia" : "Tema · Voz IA";
-      const body = document.createElement("div");
-      body.textContent = tema;
-      el.append(title, body);
+      const el = h("div", "msg user");
+      const badge = h("div", "msg-badge");
+      badge.innerHTML = ICON.mic2.replace('width="17" height="17"', 'width="13" height="13"');
+      badge.append(document.createTextNode(modoVoz === "propia" ? "Tu tema · con tu voz" : "Tu tema · con voz IA"));
+      const body = h("div", "", tema);
+      el.append(badge, body);
       chat.appendChild(el);
       el.scrollIntoView({ behavior: "smooth", block: "end" });
     }
 
+    /* ---------- Guion ---------- */
     function extraerNarracionDeEscenas(escenas) {
       if (!Array.isArray(escenas) || !escenas.length) return "";
       return escenas
@@ -583,43 +1114,42 @@
       return "Lee el guion generado y graba tu narración.";
     }
 
+    /* ---------- Grabadora de voz propia ---------- */
     function crearGrabadoraVoz(jobId, data, onSubmitted) {
-      const box = document.createElement("div");
-      box.className = "voice-recorder";
+      const box = h("div", "voice-recorder");
 
-      const title = document.createElement("div");
-      title.className = "msg-title";
-      title.textContent = "Guion para grabar tu voz";
+      const head = h("div");
+      head.append(
+        h("div", "vr-head-title", "Es tu turno: graba tu voz"),
+        h("div", "vr-head-sub", "Lee el guion en voz alta, a tu ritmo y en un lugar tranquilo.")
+      );
 
-      const script = document.createElement("div");
-      script.className = "voice-script";
-      script.textContent = formatearGuionParaLeer(data);
+      const script = h("div", "voice-script", formatearGuionParaLeer(data));
 
-      const controls = document.createElement("div");
-      controls.className = "voice-controls";
+      const controls = h("div", "voice-controls");
 
       const micSelect = document.createElement("select");
+      micSelect.setAttribute("aria-label", "Micrófono");
       const optDefault = document.createElement("option");
       optDefault.value = "";
-      optDefault.textContent = "Micrófono predeterminado (permiso al grabar)";
+      optDefault.textContent = "Micrófono predeterminado";
       micSelect.appendChild(optDefault);
 
-      const btnMic = document.createElement("button");
+      const btnMic = h("button", "btn-mic");
       btnMic.type = "button";
-      btnMic.className = "btn-mic";
-      btnMic.textContent = "🎙 Grabar voz";
+      btnMic.innerHTML = `${ICON.mic2}<span>Grabar voz</span>`;
+      const btnMicLabel = btnMic.querySelector("span");
 
-      const btnSubir = document.createElement("button");
+      const timeEl = h("span", "rec-time", "0:00");
+
+      controls.append(micSelect, btnMic, timeEl);
+
+      const btnSubir = h("button", "btn ok btn-upload");
       btnSubir.type = "button";
-      btnSubir.className = "btn-upload";
-      btnSubir.textContent = "Usar grabación y continuar";
+      btnSubir.textContent = "Usar esta grabación y continuar";
       btnSubir.disabled = true;
 
-      controls.append(micSelect, btnMic, btnSubir);
-
-      const meta = document.createElement("div");
-      meta.className = "voice-meta";
-      meta.textContent = "Lee a tu ritmo. Al terminar, escucha la toma o regraba antes de enviar.";
+      const meta = h("div", "voice-meta", "El navegador te pedirá permiso para usar el micrófono.");
 
       const preview = document.createElement("audio");
       preview.className = "voice-audio";
@@ -632,6 +1162,12 @@
       let audioBlob = null;
       let timerId = null;
       let segundos = 0;
+
+      function setBtnMic(recording, texto) {
+        btnMic.classList.toggle("recording", recording);
+        box.classList.toggle("recording", recording);
+        btnMic.innerHTML = `${recording ? ICON.stop : ICON.mic2}<span>${texto}</span>`;
+      }
 
       async function refrescarMicrofonos() {
         if (!navigator.mediaDevices?.enumerateDevices) return;
@@ -662,7 +1198,7 @@
         }
 
         if (!navigator.mediaDevices?.getUserMedia) {
-          meta.textContent = "Tu navegador no soporta grabación de micrófono.";
+          meta.textContent = "Tu navegador no permite grabar desde el micrófono.";
           return;
         }
 
@@ -689,8 +1225,7 @@
 
           recorder.onstop = () => {
             clearInterval(timerId);
-            btnMic.classList.remove("recording");
-            btnMic.textContent = "🎙 Regrabar";
+            setBtnMic(false, "Grabar de nuevo");
             detenerStream();
 
             audioBlob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
@@ -698,24 +1233,24 @@
               preview.src = URL.createObjectURL(audioBlob);
               preview.hidden = false;
               btnSubir.disabled = false;
-              meta.textContent = `Grabación lista (${segundos}s). Revisa el audio o envíalo.`;
+              meta.textContent = `Grabación lista (${mmss(segundos)}). Escúchala y, si te gusta, continúa.`;
             } else {
-              meta.textContent = "No se capturó audio. Intenta grabar de nuevo.";
+              meta.textContent = "No se captó audio. Inténtalo de nuevo.";
             }
           };
 
           segundos = 0;
+          timeEl.textContent = "0:00";
           recorder.start();
-          btnMic.classList.add("recording");
-          btnMic.textContent = "⏹ Detener grabación";
-          meta.textContent = "Grabando... 0s";
+          setBtnMic(true, "Detener grabación");
+          meta.textContent = "Grabando… lee el guion con calma.";
           timerId = setInterval(() => {
             segundos += 1;
-            meta.textContent = `Grabando... ${segundos}s`;
+            timeEl.textContent = mmss(segundos);
           }, 1000);
         } catch (err) {
           detenerStream();
-          meta.textContent = `No se pudo acceder al micrófono: ${err.message}`;
+          meta.textContent = `No pudimos acceder al micrófono: ${err.message}. Revisa los permisos del navegador.`;
         }
       });
 
@@ -724,7 +1259,7 @@
         btnMic.disabled = true;
         btnSubir.disabled = true;
         micSelect.disabled = true;
-        meta.textContent = "Subiendo audio y reanudando el pipeline...";
+        meta.textContent = "Subiendo tu audio y reanudando el video…";
 
         const fd = new FormData();
         const ext = audioBlob.type.includes("ogg") ? "ogg" : "webm";
@@ -742,173 +1277,271 @@
           btnMic.disabled = false;
           btnSubir.disabled = false;
           micSelect.disabled = false;
-          meta.textContent = `Error al subir la voz: ${err.message}`;
+          meta.textContent = `No se pudo subir la voz (${err.message}). Inténtalo otra vez.`;
         }
       });
 
-      box.append(title, script, controls, meta, preview);
+      box.append(head, script, controls, meta, preview, btnSubir);
       return box;
     }
 
-    function crearTarjetaViva(jobId, incluirRender, onResume) {
-      const card = document.createElement("div");
-      card.className = "live-card";
+    /* ---------- Tarjeta de progreso y resultado ---------- */
+    function crearTarjetaViva(getJobId, incluirRender, onResume, onRetry) {
+      const card = h("div", "live-card");
+      const t0 = Date.now();
+      let lastEtapa = "";
+      let lastPct = 3;
+      let guionTexto = "";
 
-      const top = document.createElement("div");
-      top.className = "live-top";
+      const top = h("div", "live-top");
+      const left = h("div", "live-left");
 
-      const left = document.createElement("div");
-      left.className = "live-left";
-      const spinner = document.createElement("div");
-      spinner.className = "spinner";
+      const statusIc = h("div", "status-ic");
+      statusIc.setAttribute("aria-hidden", "true");
+      const setIcon = (kind) => {
+        if (kind === "spin") statusIc.innerHTML = '<div class="spinner"></div>';
+        else statusIc.innerHTML = ICON[kind] || "";
+      };
+      setIcon("spin");
 
-      const textBox = document.createElement("div");
-      const stageEl = document.createElement("div");
-      stageEl.className = "live-stage";
-      stageEl.textContent = "Preparando pipeline...";
-      const subEl = document.createElement("div");
-      subEl.className = "live-sub";
-      subEl.textContent = "En cola para iniciar";
+      const textBox = h("div");
+      const stageEl = h("div", "live-stage", "Preparando tu video…");
+      const subEl = h("div", "live-sub", "Conectando con el estudio");
       textBox.append(stageEl, subEl);
-      left.append(spinner, textBox);
+      left.append(statusIc, textBox);
 
-      const pctEl = document.createElement("div");
-      pctEl.className = "live-pct";
-      pctEl.textContent = "0%";
-      top.append(left, pctEl);
+      const right = h("div", "live-right");
+      const pctEl = h("div", "live-pct", "0%");
+      const timeEl = h("div", "live-time", "0:00");
+      right.append(pctEl, timeEl);
+      top.append(left, right);
 
-      const barWrap = document.createElement("div");
-      barWrap.className = "live-bar-wrap";
-      const barEl = document.createElement("div");
-      barEl.className = "live-bar";
+      const timer = setInterval(() => {
+        timeEl.textContent = mmss((Date.now() - t0) / 1000);
+      }, 1000);
+      const stopTimer = () => clearInterval(timer);
+
+      const barWrap = h("div", "live-bar-wrap");
+      const barEl = h("div", "live-bar");
       barWrap.appendChild(barEl);
 
-      const stepsGrid = document.createElement("div");
-      stepsGrid.className = "steps-grid";
+      const stepsList = h("ol", "steps");
       const stepNodes = {};
-      ETAPAS.filter((s) => incluirRender || s.key !== "render").forEach((s) => {
-        const chip = document.createElement("div");
-        chip.className = "step-chip";
-        chip.textContent = `• ${s.label}`;
-        stepsGrid.appendChild(chip);
-        stepNodes[s.key] = chip;
+      const visibles = ETAPAS.filter((s) => incluirRender || s.key !== "render");
+      visibles.forEach((s, i) => {
+        const li = h("li", "step");
+        const dot = h("span", "dot", String(i + 1));
+        const lbl = h("span", "", s.label);
+        li.append(dot, lbl);
+        stepsList.appendChild(li);
+        stepNodes[s.key] = { li, dot, n: i + 1 };
       });
+      function setStep(key, estado) {
+        const node = stepNodes[key];
+        if (!node) return;
+        node.li.className = "step" + (estado ? " " + estado : "");
+        node.dot.innerHTML =
+          estado === "done" ? ICON.check : estado === "err" ? "!" : estado === "active" ? "" : String(node.n);
+      }
 
-      const voiceSlot = document.createElement("div");
+      const metaPills = h("div", "meta-pills");
+      metaPills.hidden = true;
+
+      const voiceSlot = h("div");
 
       const logDetails = document.createElement("details");
       logDetails.hidden = true;
       const logSummary = document.createElement("summary");
-      logSummary.textContent = "Ver salida del guion";
+      logSummary.textContent = "Ver el guion generado";
       const logPre = document.createElement("pre");
       logDetails.append(logSummary, logPre);
 
-      const mediaSlot = document.createElement("div");
+      const errorSlot = h("div");
+      const mediaSlot = h("div");
 
-      card.append(top, barWrap, stepsGrid, voiceSlot, logDetails, mediaSlot);
+      card.append(top, barWrap, stepsList, metaPills, voiceSlot, errorSlot, logDetails, mediaSlot);
       chat.appendChild(card);
       card.scrollIntoView({ behavior: "smooth", block: "end" });
 
+      function mostrarResultado(videoUrl) {
+        mediaSlot.innerHTML = "";
+        const wrap = h("div", "result");
+
+        const phone = h("div", "phone");
+        const vid = document.createElement("video");
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.src = `${videoUrl}?t=${Date.now()}`;
+        phone.appendChild(vid);
+
+        const side = h("div", "result-side");
+        side.appendChild(h("p", "", "Tu video vertical está listo para compartir."));
+
+        const aDescargar = h("a", "btn primary");
+        aDescargar.href = videoUrl;
+        aDescargar.download = "fluvo-video.mp4";
+        aDescargar.innerHTML = `${ICON.download}<span>Descargar video</span>`;
+
+        const btnCopiar = h("button", "btn");
+        btnCopiar.type = "button";
+        btnCopiar.innerHTML = `${ICON.copy}<span>Copiar guion</span>`;
+        btnCopiar.addEventListener("click", async () => {
+          const texto = guionTexto || logPre.textContent;
+          if (!texto) { toast("Aún no hay guion para copiar", "warn"); return; }
+          try {
+            await navigator.clipboard.writeText(texto);
+            toast("Guion copiado");
+          } catch (_) {
+            toast("No se pudo copiar el guion", "warn");
+          }
+        });
+
+        const btnOtro = h("button", "btn");
+        btnOtro.type = "button";
+        btnOtro.innerHTML = `${ICON.plus}<span>Crear otro video</span>`;
+        btnOtro.addEventListener("click", () => {
+          temaInput.focus();
+          temaInput.scrollIntoView({ behavior: "smooth", block: "end" });
+        });
+
+        side.append(aDescargar, btnCopiar, btnOtro);
+        wrap.append(phone, side);
+        mediaSlot.appendChild(wrap);
+        setTimeout(() => wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
+      }
+
       return {
+        stopTimer,
         update(data) {
-          const pct = Math.max(0, Math.min(100, Number(data.progreso ?? 0)));
+          const tipo = data.tipo || "";
+          if (data.etapa) lastEtapa = data.etapa;
+          const etapa = data.etapa || (tipo === "error" ? lastEtapa : "");
+          const etapaInfo = ETAPAS.find((s) => s.key === etapa);
+
+          const pct = Math.max(0, Math.min(100, Number(data.progreso ?? lastPct)));
+          lastPct = pct;
           pctEl.textContent = `${pct}%`;
           barEl.style.width = `${pct}%`;
           progressBar.style.width = `${pct}%`;
+          if (tipo !== "completado" && tipo !== "error") document.title = `${pct}% · FLUVO`;
 
-          const etapa = data.etapa || "";
           const metaParts = [];
           if (data.guion) {
             metaParts.push(`${data.guion.numEscenas ?? 0} escenas`);
-            if (data.guion.duracionSeg) metaParts.push(`${data.guion.duracionSeg}s`);
+            if (data.guion.duracionSeg) metaParts.push(`${data.guion.duracionSeg} s de video`);
+            metaPills.innerHTML = "";
+            metaParts.forEach((p) => metaPills.appendChild(h("span", "pill", p)));
+            metaPills.hidden = false;
           }
-          const extraMeta = metaParts.length ? ` · ${metaParts.join(" · ")}` : "";
-          headerStatus.textContent = `${etapa || "Proceso"} · ${pct}%${extraMeta}`;
+
+          headerStatus.textContent = `${etapaInfo ? etapaInfo.label : "Proceso"} · ${pct}%`;
+
+          if (data.guion?.escenas || data.guion_texto) {
+            guionTexto = formatearGuionParaLeer(data);
+          }
 
           if (data.mensaje) subEl.textContent = data.mensaje;
 
           const activeIdx = ETAPAS.findIndex((s) => s.key === etapa);
           ETAPAS.forEach((s, i) => {
-            const node = stepNodes[s.key];
-            if (!node) return;
-            node.className = "step-chip";
-            if (data.tipo === "completado") {
-              node.classList.add("done");
-              node.textContent = `✓ ${s.label}`;
-            } else if (data.tipo === "error" && s.key === etapa) {
-              node.classList.add("err");
-              node.textContent = `! ${s.label}`;
-            } else if (activeIdx > -1 && i < activeIdx) {
-              node.classList.add("done");
-              node.textContent = `✓ ${s.label}`;
-            } else if (s.key === etapa) {
-              node.classList.add("active");
-              node.textContent = `↻ ${s.label}`;
-            } else {
-              node.textContent = `• ${s.label}`;
-            }
+            if (tipo === "completado") setStep(s.key, "done");
+            else if (tipo === "error" && s.key === etapa) setStep(s.key, "err");
+            else if (activeIdx > -1 && i < activeIdx) setStep(s.key, "done");
+            else if (s.key === etapa) setStep(s.key, "active");
+            else setStep(s.key, "");
           });
 
-          if (data.tipo === "esperando_voz") {
+          if (tipo === "esperando_voz") {
             card.classList.remove("done", "error");
             card.classList.add("waiting");
-            stageEl.textContent = `Esperando tu voz${extraMeta}`;
-            headerStatus.textContent = `Esperando voz · ${pct}%`;
+            setIcon("mic");
+            stageEl.textContent = "Es tu turno: graba tu voz";
+            subEl.textContent = "Lee el guion en voz alta. Puedes escucharte antes de enviar.";
+            headerStatus.textContent = `Esperando tu voz · ${pct}%`;
             if (!voiceSlot.firstChild) {
-              voiceSlot.appendChild(crearGrabadoraVoz(jobId, data, onResume));
+              voiceSlot.appendChild(crearGrabadoraVoz(getJobId(), data, onResume));
             }
-          } else if (data.tipo === "guion_listo") {
-            stageEl.textContent = `Guion listo${extraMeta}`;
+          } else if (tipo === "guion_listo") {
+            stageEl.textContent = "Guion listo";
             if (data.log) {
               logPre.textContent = data.log;
               logDetails.hidden = false;
             }
-          } else if (data.tipo === "completado") {
+          } else if (tipo === "completado") {
+            stopTimer();
             card.classList.remove("waiting", "error");
             card.classList.add("done");
+            setIcon("checkBig");
             voiceSlot.innerHTML = "";
-            stageEl.textContent = "Video listo";
+            errorSlot.innerHTML = "";
             if (data.video_url) {
-              mediaSlot.innerHTML = "";
-              const vid = document.createElement("video");
-              vid.controls = true;
-              vid.src = `${data.video_url}?t=${Date.now()}`;
-              mediaSlot.appendChild(vid);
+              stageEl.textContent = "¡Tu video está listo!";
+              subEl.textContent = "Míralo aquí y descárgalo cuando quieras.";
+              mostrarResultado(data.video_url);
+            } else {
+              stageEl.textContent = "Proceso completado";
+              subEl.textContent = data.mensaje || "Terminó sin generar un MP4 (render desactivado).";
             }
-          } else if (data.tipo === "error") {
+          } else if (tipo === "error") {
+            stopTimer();
             card.classList.remove("waiting", "done");
             card.classList.add("error");
-            stageEl.textContent = "Error en el proceso";
+            setIcon("alert");
+            voiceSlot.innerHTML = "";
+            stageEl.textContent = etapaInfo
+              ? `Algo salió mal en la etapa de ${etapaInfo.label.toLowerCase()}`
+              : "Algo salió mal";
+            subEl.textContent = data.mensaje || "No se pudo completar el proceso.";
+            if (!errorSlot.firstChild && onRetry) {
+              const actions = h("div", "error-actions");
+              const btnRetry = h("button", "btn primary");
+              btnRetry.type = "button";
+              btnRetry.innerHTML = `${ICON.retry}<span>Reintentar</span>`;
+              btnRetry.addEventListener("click", () => {
+                if (btnEnviar.disabled) {
+                  toast("Espera a que termine el video en curso", "warn");
+                  return;
+                }
+                errorSlot.innerHTML = "";
+                onRetry();
+              });
+              actions.appendChild(btnRetry);
+              errorSlot.appendChild(actions);
+            }
           } else if (etapa) {
             card.classList.remove("waiting");
-            stageEl.textContent = `Procesando ${etapa}...`;
+            setIcon("spin");
+            stageEl.textContent = `${etapaInfo ? etapaInfo.activo : `Procesando ${etapa}`}…`;
           }
         },
       };
     }
 
+    /* ---------- Ejemplos ---------- */
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         temaInput.value = chip.dataset.tema;
+        ajustarAltura();
         temaInput.focus();
       });
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const tema = temaInput.value.trim();
-      if (!tema) return;
-
-      const incluirRender = chkRender.checked;
-      const modoVoz = getModoVoz();
+    /* ---------- Crear video ---------- */
+    async function iniciarJob(tema, incluirRender, modoVoz, esReintento = false) {
       btnEnviar.disabled = true;
-      temaInput.value = "";
-      addUserMsg(tema, modoVoz);
+      if (!esReintento) addUserMsg(tema, modoVoz);
 
       progressBar.style.width = "5%";
       setHeaderBusy(true, "Iniciando · 5%");
 
-      let card = null;
+      let jobId = null;
+      const card = crearTarjetaViva(
+        () => jobId,
+        incluirRender,
+        () => setHeaderBusy(true, "Reanudando · voz"),
+        () => iniciarJob(tema, incluirRender, modoVoz, true)
+      );
+      currentCard = card;
 
       try {
         const res = await fetch("/api/jobs", {
@@ -921,39 +1554,62 @@
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const { job_id } = await res.json();
+        const body = await res.json();
+        jobId = body.job_id;
 
-        card = crearTarjetaViva(job_id, incluirRender, () => {
-          setHeaderBusy(true, "Reanudando · voz");
-        });
-
-        const es = new EventSource(`/api/jobs/${job_id}/events`);
+        const es = new EventSource(`/api/jobs/${jobId}/events`);
+        currentES = es;
         es.onmessage = (ev) => {
-          const data = JSON.parse(ev.data);
+          let data;
+          try { data = JSON.parse(ev.data); } catch (_) { return; }
           card.update(data);
 
           if (data.tipo === "completado") {
             es.close();
+            currentES = null;
             btnEnviar.disabled = false;
             setHeaderBusy(false, "Listo");
+            toast("¡Tu video está listo!");
           } else if (data.tipo === "error") {
             es.close();
+            currentES = null;
             btnEnviar.disabled = false;
             setHeaderBusy(false, "Revisar error");
           }
         };
         es.onerror = () => {
           es.close();
+          currentES = null;
+          card.update({
+            tipo: "error",
+            mensaje: "Se perdió la conexión con el estudio. Comprueba que el servidor siga activo e inténtalo de nuevo.",
+          });
           btnEnviar.disabled = false;
           setHeaderBusy(false, "Conexión cerrada");
         };
       } catch (err) {
-        if (card) {
-          card.update({ tipo: "error", etapa: "inicio", progreso: 0, mensaje: err.message });
-        }
+        const sinRed = /Failed to fetch|NetworkError|Load failed/i.test(err.message);
+        card.update({
+          tipo: "error",
+          mensaje: sinRed
+            ? "No pudimos conectar con el servidor. Comprueba que FLUVO esté en ejecución (127.0.0.1:8000)."
+            : `El servidor respondió con un error (${err.message}).`,
+        });
         btnEnviar.disabled = false;
         setHeaderBusy(false, "Revisar error");
       }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tema = temaInput.value.trim();
+      if (!tema || btnEnviar.disabled) return;
+
+      const incluirRender = chkRender.checked;
+      const modoVoz = getModoVoz();
+      temaInput.value = "";
+      ajustarAltura();
+      iniciarJob(tema, incluirRender, modoVoz);
     });
   </script>
 </body>
