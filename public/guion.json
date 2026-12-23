@@ -2,866 +2,1055 @@
   "version": 2,
   "fase": "sincronizado",
   "modoVoz": "ia",
-  "tema": "Agujeros negros",
-  "temaIngles": "science technology",
-  "titulo": "¿Qué son los agujeros negros?",
-  "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": 29.37,
+  "tema": "FLUVO: de idea a video, sin fricción",
+  "temaIngles": "video editor app",
+  "titulo": "FLUVO · De idea a video, sin fricción",
+  "audioArchivo": "assets/narracion_guion_mix.wav",
+  "duracionSeg": 41.3,
   "estimacionPrevia": false,
   "fps": 30,
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "AGUJEROS NEGROS",
+      "etiqueta": "GANCHO",
       "rol": "introducción",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "ritmo": "rapido",
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "blackhole_light",
-      "titulo": "Black Hole Trap",
-      "subtitulo": "Invisible Capture",
-      "consultaPixabay": "black hole cosmos",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "Idea sin editar",
+      "titulo": "Tienes la idea",
+      "subtitulo": "El tiempo es el freno",
+      "consultaPixabay": "creative idea phone",
       "palabrasClave": [
-        "invisible"
+        "idea",
+        "edición",
+        "tiempo"
       ],
       "nodos": [
-        "space",
-        "gravity",
-        "event horizon"
+        "Idea",
+        "Edición",
+        "Tiempo"
       ],
       "metricas": [],
       "inicioSeg": 0.0,
-      "finSeg": 4.73,
+      "finSeg": 5.67,
       "imagenArchivo": "",
-      "texto": "Un agujero negro atrapa hasta la luz. Algo invisible te engulle, sin dejar rastro.",
+      "texto": "¿Tienes la idea, pero te frena la edición? No es falta de creatividad: es tiempo.",
       "subtitulosFrases": [
         {
-          "texto": "Un agujero negro atrapa",
-          "inicioSeg": 0.05,
-          "finSeg": 1.437,
+          "texto": "¿Tienes la idea,",
+          "inicioSeg": 0.0,
+          "finSeg": 1.12,
           "palabras": [
             {
-              "t": "Un",
-              "ini": 0.05,
-              "fin": 0.189
-            },
-            {
-              "t": "agujero",
-              "ini": 0.189,
-              "fin": 0.674
-            },
-            {
-              "t": "negro",
-              "ini": 0.674,
-              "fin": 1.021
-            },
-            {
-              "t": "atrapa",
-              "ini": 1.021,
-              "fin": 1.437
-            }
-          ]
-        },
-        {
-          "texto": "hasta la luz.",
-          "inicioSeg": 1.437,
-          "finSeg": 2.13,
-          "palabras": [
-            {
-              "t": "hasta",
-              "ini": 1.437,
-              "fin": 1.783
+              "t": "¿Tienes",
+              "ini": 0.0,
+              "fin": 0.44
             },
             {
               "t": "la",
-              "ini": 1.783,
-              "fin": 1.922
+              "ini": 0.44,
+              "fin": 0.56
             },
             {
-              "t": "luz.",
-              "ini": 1.922,
-              "fin": 2.13
+              "t": "idea,",
+              "ini": 0.56,
+              "fin": 0.84
             }
           ]
         },
         {
-          "texto": "Algo invisible te engulle,",
-          "inicioSeg": 2.13,
-          "finSeg": 3.719,
+          "texto": "pero te frena",
+          "inicioSeg": 1.12,
+          "finSeg": 1.66,
           "palabras": [
             {
-              "t": "Algo",
-              "ini": 2.13,
-              "fin": 2.419
-            },
-            {
-              "t": "invisible",
-              "ini": 2.419,
-              "fin": 3.069
+              "t": "pero",
+              "ini": 1.12,
+              "fin": 1.26
             },
             {
               "t": "te",
-              "ini": 3.069,
-              "fin": 3.213
+              "ini": 1.26,
+              "fin": 1.42
             },
             {
-              "t": "engulle,",
-              "ini": 3.213,
-              "fin": 3.719
+              "t": "frena",
+              "ini": 1.42,
+              "fin": 1.66
             }
           ]
         },
         {
-          "texto": "sin dejar rastro.",
-          "inicioSeg": 3.719,
-          "finSeg": 4.73,
+          "texto": "la edición?",
+          "inicioSeg": 1.66,
+          "finSeg": 2.31,
           "palabras": [
             {
-              "t": "sin",
-              "ini": 3.719,
-              "fin": 3.936
+              "t": "la",
+              "ini": 1.66,
+              "fin": 1.78
             },
             {
-              "t": "dejar",
-              "ini": 3.936,
-              "fin": 4.297
+              "t": "edición?",
+              "ini": 1.78,
+              "fin": 2.06
+            }
+          ]
+        },
+        {
+          "texto": "No es falta",
+          "inicioSeg": 2.9,
+          "finSeg": 3.48,
+          "palabras": [
+            {
+              "t": "No",
+              "ini": 2.9,
+              "fin": 3.14
             },
             {
-              "t": "rastro.",
-              "ini": 4.297,
-              "fin": 4.73
+              "t": "es",
+              "ini": 3.14,
+              "fin": 3.3
+            },
+            {
+              "t": "falta",
+              "ini": 3.3,
+              "fin": 3.48
+            }
+          ]
+        },
+        {
+          "texto": "de creatividad: es tiempo.",
+          "inicioSeg": 3.48,
+          "finSeg": 5.27,
+          "palabras": [
+            {
+              "t": "de",
+              "ini": 3.48,
+              "fin": 3.68
+            },
+            {
+              "t": "creatividad:",
+              "ini": 3.68,
+              "fin": 4.2
+            },
+            {
+              "t": "es",
+              "ini": 4.54,
+              "fin": 4.72
+            },
+            {
+              "t": "tiempo.",
+              "ini": 4.72,
+              "fin": 5.02
             }
           ]
         }
       ],
       "oraciones": [
         {
-          "texto": "Un agujero negro atrapa hasta la luz.",
+          "texto": "¿Tienes la idea, pero te frena la edición?",
           "inicioSeg": 0.0,
-          "finSeg": 2.03
+          "finSeg": 2.8
         },
         {
-          "texto": "Algo invisible te engulle, sin dejar rastro.",
-          "inicioSeg": 2.03,
-          "finSeg": 4.73
+          "texto": "No es falta de creatividad: es tiempo.",
+          "inicioSeg": 2.8,
+          "finSeg": 5.67
         }
       ]
     },
     {
       "id": 2,
-      "etiqueta": "ATRACCIÓN GRAVITACIONAL",
+      "etiqueta": "EL PROBLEMA",
       "rol": "proceso",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "ritmo": "rapido",
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
+      "varianteLayout": "lista_hitos",
       "iconoClave": "lab",
-      "etiquetaCorta": "time_space",
-      "titulo": "Converging Streams",
-      "subtitulo": "Time and Space Collide",
-      "consultaPixabay": "converging lines time",
-      "palabrasClave": [],
+      "etiquetaCorta": "Editar a mano",
+      "titulo": "Pieza por pieza",
+      "subtitulo": "Así se van las horas",
+      "consultaPixabay": "video editing timeline",
+      "palabrasClave": [
+        "escribir",
+        "grabar",
+        "cortar",
+        "subtitular",
+        "efectos"
+      ],
       "nodos": [
-        "Converging Lines",
-        "Tunnel Effect",
-        "Warp Speed"
+        "Guion",
+        "Edición",
+        "Horas"
       ],
       "metricas": [],
-      "inicioSeg": 4.73,
-      "finSeg": 9.32,
+      "inicioSeg": 5.67,
+      "finSeg": 12.59,
       "imagenArchivo": "",
-      "texto": "Todo se arrastra hacia ese punto. El tiempo y el espacio se contraen.",
+      "texto": "Escribir, grabar, cortar, subtitular y añadir efectos. Así se van las horas.",
       "subtitulosFrases": [
         {
-          "texto": "Todo se arrastra hacia",
-          "inicioSeg": 4.73,
-          "finSeg": 6.507,
+          "texto": "Escribir, grabar, cortar,",
+          "inicioSeg": 6.32,
+          "finSeg": 8.41,
           "palabras": [
             {
-              "t": "Todo",
-              "ini": 4.73,
-              "fin": 5.104
+              "t": "Escribir,",
+              "ini": 6.32,
+              "fin": 6.88
             },
             {
-              "t": "se",
-              "ini": 5.104,
-              "fin": 5.291
+              "t": "grabar,",
+              "ini": 7.24,
+              "fin": 7.62
             },
             {
-              "t": "arrastra",
-              "ini": 5.291,
-              "fin": 6.039
-            },
-            {
-              "t": "hacia",
-              "ini": 6.039,
-              "fin": 6.507
+              "t": "cortar,",
+              "ini": 7.92,
+              "fin": 8.16
             }
           ]
         },
         {
-          "texto": "ese punto.",
-          "inicioSeg": 6.507,
-          "finSeg": 7.255,
+          "texto": "subtitular y añadir efectos.",
+          "inicioSeg": 8.62,
+          "finSeg": 10.41,
           "palabras": [
             {
-              "t": "ese",
-              "ini": 6.507,
-              "fin": 6.787
+              "t": "subtitular",
+              "ini": 8.62,
+              "fin": 9.12
             },
-            {
-              "t": "punto.",
-              "ini": 6.787,
-              "fin": 7.255
-            }
-          ]
-        },
-        {
-          "texto": "El tiempo",
-          "inicioSeg": 7.255,
-          "finSeg": 7.845,
-          "palabras": [
-            {
-              "t": "El",
-              "ini": 7.255,
-              "fin": 7.403
-            },
-            {
-              "t": "tiempo",
-              "ini": 7.403,
-              "fin": 7.845
-            }
-          ]
-        },
-        {
-          "texto": "y el espacio",
-          "inicioSeg": 7.845,
-          "finSeg": 8.583,
-          "palabras": [
             {
               "t": "y",
-              "ini": 7.845,
-              "fin": 7.919
+              "ini": 9.12,
+              "fin": 9.28
             },
             {
-              "t": "el",
-              "ini": 7.919,
-              "fin": 8.066
+              "t": "añadir",
+              "ini": 9.28,
+              "fin": 9.6
             },
             {
-              "t": "espacio",
-              "ini": 8.066,
-              "fin": 8.583
+              "t": "efectos.",
+              "ini": 9.6,
+              "fin": 10.16
             }
           ]
         },
         {
-          "texto": "se contraen.",
-          "inicioSeg": 8.583,
-          "finSeg": 9.32,
+          "texto": "Así se van",
+          "inicioSeg": 10.92,
+          "finSeg": 11.54,
           "palabras": [
             {
-              "t": "se",
-              "ini": 8.583,
-              "fin": 8.73
+              "t": "Así",
+              "ini": 10.92,
+              "fin": 11.2
             },
             {
-              "t": "contraen.",
-              "ini": 8.73,
-              "fin": 9.32
+              "t": "se",
+              "ini": 11.2,
+              "fin": 11.38
+            },
+            {
+              "t": "van",
+              "ini": 11.38,
+              "fin": 11.54
+            }
+          ]
+        },
+        {
+          "texto": "las horas.",
+          "inicioSeg": 11.54,
+          "finSeg": 12.21,
+          "palabras": [
+            {
+              "t": "las",
+              "ini": 11.54,
+              "fin": 11.72
+            },
+            {
+              "t": "horas.",
+              "ini": 11.72,
+              "fin": 11.96
             }
           ]
         }
       ],
       "oraciones": [
         {
-          "texto": "Todo se arrastra hacia ese punto.",
-          "inicioSeg": 4.73,
-          "finSeg": 7.155
+          "texto": "Escribir, grabar, cortar, subtitular y añadir efectos.",
+          "inicioSeg": 5.67,
+          "finSeg": 10.82
         },
         {
-          "texto": "El tiempo y el espacio se contraen.",
-          "inicioSeg": 7.155,
-          "finSeg": 9.32
+          "texto": "Así se van las horas.",
+          "inicioSeg": 10.82,
+          "finSeg": 12.59
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "CURVATURA ESPACIO-TIEMPO",
+      "etiqueta": "QUÉ ES FLUVO",
       "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
+      "varianteLayout": "hero_imagen",
       "iconoClave": "orbita",
-      "etiquetaCorta": "gravity_time_space_loop",
-      "titulo": "Gravity Loop",
-      "subtitulo": "Time & Space Spiral",
-      "consultaPixabay": "black hole orbit",
-      "palabrasClave": [],
+      "etiquetaCorta": "Editor automático",
+      "titulo": "FLUVO",
+      "subtitulo": "Tu video vertical listo",
+      "consultaPixabay": "vertical video phone",
+      "palabrasClave": [
+        "FLUVO",
+        "editor",
+        "video",
+        "Reels",
+        "TikTok",
+        "Shorts"
+      ],
       "nodos": [
-        "space warping",
-        "event horizon",
-        "cosmic loop"
+        "Tema o guion",
+        "Voz y subtítulos",
+        "Video vertical"
       ],
       "metricas": [],
-      "inicioSeg": 9.32,
-      "finSeg": 16.552,
+      "inicioSeg": 12.59,
+      "finSeg": 20.65,
       "imagenArchivo": "",
-      "texto": "El campo gravitatorio es tan fuerte que dobla el tiempo y el espacio. Todo se encierra en una espiral sin retorno.",
+      "texto": "FLUVO es un editor automático de video vertical. Convierte un tema o guion en un video listo para Reels, TikTok y Shorts.",
       "subtitulosFrases": [
         {
-          "texto": "El campo gravitatorio es",
-          "inicioSeg": 9.32,
-          "finSeg": 10.986,
+          "texto": "FLUVO es un editor",
+          "inicioSeg": 13.22,
+          "finSeg": 14.06,
           "palabras": [
             {
-              "t": "El",
-              "ini": 9.32,
-              "fin": 9.479
-            },
-            {
-              "t": "campo",
-              "ini": 9.479,
-              "fin": 9.875
-            },
-            {
-              "t": "gravitatorio",
-              "ini": 9.875,
-              "fin": 10.827
+              "t": "FLUVO",
+              "ini": 13.22,
+              "fin": 13.6
             },
             {
               "t": "es",
-              "ini": 10.827,
-              "fin": 10.986
+              "ini": 13.6,
+              "fin": 13.74
+            },
+            {
+              "t": "un",
+              "ini": 13.74,
+              "fin": 13.88
+            },
+            {
+              "t": "editor",
+              "ini": 13.88,
+              "fin": 14.06
             }
           ]
         },
         {
-          "texto": "tan fuerte que dobla",
-          "inicioSeg": 10.986,
-          "finSeg": 12.335,
+          "texto": "automático de video vertical.",
+          "inicioSeg": 14.06,
+          "finSeg": 15.65,
           "palabras": [
             {
-              "t": "tan",
-              "ini": 10.986,
-              "fin": 11.224
+              "t": "automático",
+              "ini": 14.06,
+              "fin": 14.66
             },
             {
-              "t": "fuerte",
-              "ini": 11.224,
-              "fin": 11.7
+              "t": "de",
+              "ini": 14.66,
+              "fin": 14.84
             },
             {
-              "t": "que",
-              "ini": 11.7,
-              "fin": 11.938
+              "t": "video",
+              "ini": 14.84,
+              "fin": 15.02
             },
             {
-              "t": "dobla",
-              "ini": 11.938,
-              "fin": 12.335
+              "t": "vertical.",
+              "ini": 15.02,
+              "fin": 15.4
             }
           ]
         },
         {
-          "texto": "el tiempo",
-          "inicioSeg": 12.335,
-          "finSeg": 12.969,
+          "texto": "Convierte un tema",
+          "inicioSeg": 16.34,
+          "finSeg": 17.18,
           "palabras": [
             {
-              "t": "el",
-              "ini": 12.335,
-              "fin": 12.493
+              "t": "Convierte",
+              "ini": 16.34,
+              "fin": 16.78
             },
             {
-              "t": "tiempo",
-              "ini": 12.493,
-              "fin": 12.969
+              "t": "un",
+              "ini": 16.78,
+              "fin": 16.98
+            },
+            {
+              "t": "tema",
+              "ini": 16.98,
+              "fin": 17.18
             }
           ]
         },
         {
-          "texto": "y el espacio.",
-          "inicioSeg": 12.969,
-          "finSeg": 13.763,
+          "texto": "o guion",
+          "inicioSeg": 17.18,
+          "finSeg": 17.58,
           "palabras": [
             {
-              "t": "y",
-              "ini": 12.969,
-              "fin": 13.049
+              "t": "o",
+              "ini": 17.18,
+              "fin": 17.42
             },
             {
-              "t": "el",
-              "ini": 13.049,
-              "fin": 13.207
-            },
-            {
-              "t": "espacio.",
-              "ini": 13.207,
-              "fin": 13.763
+              "t": "guion",
+              "ini": 17.42,
+              "fin": 17.58
             }
           ]
         },
         {
-          "texto": "Todo se encierra",
-          "inicioSeg": 13.763,
-          "finSeg": 14.847,
-          "palabras": [
-            {
-              "t": "Todo",
-              "ini": 13.763,
-              "fin": 14.073
-            },
-            {
-              "t": "se",
-              "ini": 14.073,
-              "fin": 14.228
-            },
-            {
-              "t": "encierra",
-              "ini": 14.228,
-              "fin": 14.847
-            }
-          ]
-        },
-        {
-          "texto": "en una espiral",
-          "inicioSeg": 14.847,
-          "finSeg": 15.777,
+          "texto": "en un video listo",
+          "inicioSeg": 17.58,
+          "finSeg": 18.42,
           "palabras": [
             {
               "t": "en",
-              "ini": 14.847,
-              "fin": 15.002
+              "ini": 17.58,
+              "fin": 17.74
             },
             {
-              "t": "una",
-              "ini": 15.002,
-              "fin": 15.235
+              "t": "un",
+              "ini": 17.74,
+              "fin": 17.84
             },
             {
-              "t": "espiral",
-              "ini": 15.235,
-              "fin": 15.777
+              "t": "video",
+              "ini": 17.84,
+              "fin": 18.06
+            },
+            {
+              "t": "listo",
+              "ini": 18.06,
+              "fin": 18.42
             }
           ]
         },
         {
-          "texto": "sin retorno.",
-          "inicioSeg": 15.777,
-          "finSeg": 16.552,
+          "texto": "para Reels,",
+          "inicioSeg": 18.42,
+          "finSeg": 19.32,
           "palabras": [
             {
-              "t": "sin",
-              "ini": 15.777,
-              "fin": 16.01
+              "t": "para",
+              "ini": 18.42,
+              "fin": 18.6
             },
             {
-              "t": "retorno.",
-              "ini": 16.01,
-              "fin": 16.552
+              "t": "Reels,",
+              "ini": 18.6,
+              "fin": 18.96
+            }
+          ]
+        },
+        {
+          "texto": "TikTok y Shorts.",
+          "inicioSeg": 19.32,
+          "finSeg": 20.31,
+          "palabras": [
+            {
+              "t": "TikTok",
+              "ini": 19.32,
+              "fin": 19.5
+            },
+            {
+              "t": "y",
+              "ini": 19.5,
+              "fin": 19.74
+            },
+            {
+              "t": "Shorts.",
+              "ini": 19.74,
+              "fin": 20.06
             }
           ]
         }
       ],
       "oraciones": [
         {
-          "texto": "El campo gravitatorio es tan fuerte que dobla el tiempo y el espacio.",
-          "inicioSeg": 9.32,
-          "finSeg": 13.663
+          "texto": "FLUVO es un editor automático de video vertical.",
+          "inicioSeg": 12.59,
+          "finSeg": 16.24
         },
         {
-          "texto": "Todo se encierra en una espiral sin retorno.",
-          "inicioSeg": 13.663,
-          "finSeg": 16.552
+          "texto": "Convierte un tema o guion en un video listo para Reels, TikTok y Shorts.",
+          "inicioSeg": 16.24,
+          "finSeg": 20.65
         }
       ]
     },
     {
       "id": 4,
-      "etiqueta": "SINGULARIDAD",
-      "rol": "conclusión",
+      "etiqueta": "CÓMO FUNCIONA",
+      "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "lista_hitos",
-      "iconoClave": "lab",
-      "etiquetaCorta": "science tech",
-      "titulo": "Event Horizon",
-      "subtitulo": "No Return Point",
-      "consultaPixabay": "black hole event",
-      "palabrasClave": [],
+      "varianteLayout": "curva_progreso",
+      "iconoClave": "nano",
+      "etiquetaCorta": "Tema o guion",
+      "titulo": "Tú pones la idea",
+      "subtitulo": "FLUVO arma el video",
+      "consultaPixabay": "writing script laptop",
+      "palabrasClave": [
+        "tema",
+        "guion",
+        "voz",
+        "subtítulos",
+        "animaciones"
+      ],
       "nodos": [
-        "black hole",
-        "curvature",
-        "time"
+        "Tema o guion",
+        "Voz y subtítulos",
+        "Animaciones"
       ],
       "metricas": [],
-      "inicioSeg": 16.552,
-      "finSeg": 22.11,
+      "inicioSeg": 20.65,
+      "finSeg": 26.8,
       "imagenArchivo": "",
-      "texto": "El horizonte de sucesos es el punto de no retorno. Dentro, el tiempo se estanca y el espacio se dobla.",
+      "texto": "Escribes el tema o pegas el guion. FLUVO pone voz, subtítulos y animaciones.",
       "subtitulosFrases": [
         {
-          "texto": "El horizonte de sucesos",
-          "inicioSeg": 16.552,
-          "finSeg": 18.101,
+          "texto": "Escribes el tema",
+          "inicioSeg": 21.24,
+          "finSeg": 22.18,
           "palabras": [
             {
-              "t": "El",
-              "ini": 16.552,
-              "fin": 16.707
-            },
-            {
-              "t": "horizonte",
-              "ini": 16.707,
-              "fin": 17.404
-            },
-            {
-              "t": "de",
-              "ini": 17.404,
-              "fin": 17.559
-            },
-            {
-              "t": "sucesos",
-              "ini": 17.559,
-              "fin": 18.101
-            }
-          ]
-        },
-        {
-          "texto": "es el punto",
-          "inicioSeg": 18.101,
-          "finSeg": 18.799,
-          "palabras": [
-            {
-              "t": "es",
-              "ini": 18.101,
-              "fin": 18.256
+              "t": "Escribes",
+              "ini": 21.24,
+              "fin": 21.8
             },
             {
               "t": "el",
-              "ini": 18.256,
-              "fin": 18.411
+              "ini": 21.8,
+              "fin": 21.98
             },
             {
-              "t": "punto",
-              "ini": 18.411,
-              "fin": 18.799
+              "t": "tema",
+              "ini": 21.98,
+              "fin": 22.18
             }
           ]
         },
         {
-          "texto": "de no retorno.",
-          "inicioSeg": 18.799,
-          "finSeg": 19.651,
+          "texto": "o pegas el guion.",
+          "inicioSeg": 22.18,
+          "finSeg": 23.25,
           "palabras": [
             {
-              "t": "de",
-              "ini": 18.799,
-              "fin": 18.954
+              "t": "o",
+              "ini": 22.18,
+              "fin": 22.36
             },
             {
-              "t": "no",
-              "ini": 18.954,
-              "fin": 19.108
-            },
-            {
-              "t": "retorno.",
-              "ini": 19.108,
-              "fin": 19.651
-            }
-          ]
-        },
-        {
-          "texto": "Dentro, el tiempo",
-          "inicioSeg": 19.651,
-          "finSeg": 20.512,
-          "palabras": [
-            {
-              "t": "Dentro,",
-              "ini": 19.651,
-              "fin": 20.02
+              "t": "pegas",
+              "ini": 22.36,
+              "fin": 22.64
             },
             {
               "t": "el",
-              "ini": 20.02,
-              "fin": 20.143
+              "ini": 22.64,
+              "fin": 22.76
             },
             {
-              "t": "tiempo",
-              "ini": 20.143,
-              "fin": 20.512
+              "t": "guion.",
+              "ini": 22.76,
+              "fin": 23.0
             }
           ]
         },
         {
-          "texto": "se estanca",
-          "inicioSeg": 20.512,
-          "finSeg": 21.065,
+          "texto": "FLUVO pone voz,",
+          "inicioSeg": 23.78,
+          "finSeg": 25.14,
           "palabras": [
             {
-              "t": "se",
-              "ini": 20.512,
-              "fin": 20.634
+              "t": "FLUVO",
+              "ini": 23.78,
+              "fin": 24.22
             },
             {
-              "t": "estanca",
-              "ini": 20.634,
-              "fin": 21.065
+              "t": "pone",
+              "ini": 24.22,
+              "fin": 24.48
+            },
+            {
+              "t": "voz,",
+              "ini": 24.48,
+              "fin": 24.78
             }
           ]
         },
         {
-          "texto": "y el espacio",
-          "inicioSeg": 21.065,
-          "finSeg": 21.68,
+          "texto": "subtítulos y animaciones.",
+          "inicioSeg": 25.14,
+          "finSeg": 26.61,
           "palabras": [
+            {
+              "t": "subtítulos",
+              "ini": 25.14,
+              "fin": 25.66
+            },
             {
               "t": "y",
-              "ini": 21.065,
-              "fin": 21.126
+              "ini": 25.66,
+              "fin": 25.84
             },
             {
-              "t": "el",
-              "ini": 21.126,
-              "fin": 21.249
-            },
-            {
-              "t": "espacio",
-              "ini": 21.249,
-              "fin": 21.68
-            }
-          ]
-        },
-        {
-          "texto": "se dobla.",
-          "inicioSeg": 21.68,
-          "finSeg": 22.11,
-          "palabras": [
-            {
-              "t": "se",
-              "ini": 21.68,
-              "fin": 21.803
-            },
-            {
-              "t": "dobla.",
-              "ini": 21.803,
-              "fin": 22.11
+              "t": "animaciones.",
+              "ini": 25.84,
+              "fin": 26.36
             }
           ]
         }
       ],
       "oraciones": [
         {
-          "texto": "El horizonte de sucesos es el punto de no retorno.",
-          "inicioSeg": 16.552,
-          "finSeg": 19.551
+          "texto": "Escribes el tema o pegas el guion.",
+          "inicioSeg": 20.65,
+          "finSeg": 23.68
         },
         {
-          "texto": "Dentro, el tiempo se estanca y el espacio se dobla.",
-          "inicioSeg": 19.551,
-          "finSeg": 22.11
+          "texto": "FLUVO pone voz, subtítulos y animaciones.",
+          "inicioSeg": 23.68,
+          "finSeg": 26.8
         }
       ]
     },
     {
       "id": 5,
-      "etiqueta": "EL CIERRE",
-      "rol": "conclusión",
+      "etiqueta": "AUDIO Y RITMO",
+      "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
-      "iconoClave": "lightning",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Time Paused",
-      "subtitulo": "Space Warps Reality",
-      "consultaPixabay": "clock stop curved",
+      "varianteLayout": "resumen_metricas",
+      "iconoClave": "safety",
+      "etiquetaCorta": "Música y SFX",
+      "titulo": "Ritmo claro",
+      "subtitulo": "Música que baja al hablar",
+      "consultaPixabay": "smartphone audio sound",
       "palabrasClave": [
-        "cosmos"
+        "música",
+        "voz",
+        "efectos",
+        "celular"
       ],
       "nodos": [
-        "paused time",
-        "warped space",
-        "real cosmos"
+        "Música con ducking",
+        "SFX",
+        "Voz clara"
       ],
       "metricas": [],
-      "inicioSeg": 22.11,
-      "finSeg": 29.37,
+      "inicioSeg": 26.8,
+      "finSeg": 33.65,
       "imagenArchivo": "",
-      "texto": "El tiempo se congela, el espacio se curva. Cambiando nuestra comprensión de lo que es real en el cosmos.",
+      "texto": "La música baja cuando habla la voz y los efectos marcan cada cambio. Se entiende bien en el celular.",
       "subtitulosFrases": [
         {
-          "texto": "El tiempo se congela,",
-          "inicioSeg": 22.11,
-          "finSeg": 23.619,
+          "texto": "La música baja cuando",
+          "inicioSeg": 27.24,
+          "finSeg": 28.68,
           "palabras": [
             {
-              "t": "El",
-              "ini": 22.11,
-              "fin": 22.288
+              "t": "La",
+              "ini": 27.24,
+              "fin": 27.86
             },
             {
-              "t": "tiempo",
-              "ini": 22.288,
-              "fin": 22.82
+              "t": "música",
+              "ini": 27.86,
+              "fin": 28.18
             },
             {
-              "t": "se",
-              "ini": 22.82,
-              "fin": 22.998
+              "t": "baja",
+              "ini": 28.18,
+              "fin": 28.48
             },
             {
-              "t": "congela,",
-              "ini": 22.998,
-              "fin": 23.619
+              "t": "cuando",
+              "ini": 28.48,
+              "fin": 28.68
             }
           ]
         },
         {
-          "texto": "el espacio se curva.",
-          "inicioSeg": 23.619,
-          "finSeg": 25.04,
+          "texto": "habla la voz",
+          "inicioSeg": 28.68,
+          "finSeg": 29.3,
           "palabras": [
             {
-              "t": "el",
-              "ini": 23.619,
-              "fin": 23.797
+              "t": "habla",
+              "ini": 28.68,
+              "fin": 28.98
             },
             {
-              "t": "espacio",
-              "ini": 23.797,
-              "fin": 24.418
+              "t": "la",
+              "ini": 28.98,
+              "fin": 29.12
             },
             {
-              "t": "se",
-              "ini": 24.418,
-              "fin": 24.596
-            },
-            {
-              "t": "curva.",
-              "ini": 24.596,
-              "fin": 25.04
+              "t": "voz",
+              "ini": 29.12,
+              "fin": 29.3
             }
           ]
         },
         {
-          "texto": "Cambiando nuestra comprensión",
-          "inicioSeg": 25.04,
-          "finSeg": 27.276,
+          "texto": "y los efectos marcan",
+          "inicioSeg": 29.3,
+          "finSeg": 30.3,
           "palabras": [
             {
-              "t": "Cambiando",
-              "ini": 25.04,
-              "fin": 25.785
+              "t": "y",
+              "ini": 29.3,
+              "fin": 29.44
             },
             {
-              "t": "nuestra",
-              "ini": 25.785,
-              "fin": 26.365
+              "t": "los",
+              "ini": 29.44,
+              "fin": 29.58
             },
             {
-              "t": "comprensión",
-              "ini": 26.365,
-              "fin": 27.276
+              "t": "efectos",
+              "ini": 29.58,
+              "fin": 29.96
+            },
+            {
+              "t": "marcan",
+              "ini": 29.96,
+              "fin": 30.3
             }
           ]
         },
         {
-          "texto": "de lo que es",
-          "inicioSeg": 27.276,
-          "finSeg": 28.021,
+          "texto": "cada cambio.",
+          "inicioSeg": 30.3,
+          "finSeg": 31.11,
           "palabras": [
             {
-              "t": "de",
-              "ini": 27.276,
-              "fin": 27.441
+              "t": "cada",
+              "ini": 30.3,
+              "fin": 30.52
             },
             {
-              "t": "lo",
-              "ini": 27.441,
-              "fin": 27.607
-            },
-            {
-              "t": "que",
-              "ini": 27.607,
-              "fin": 27.855
-            },
-            {
-              "t": "es",
-              "ini": 27.855,
-              "fin": 28.021
+              "t": "cambio.",
+              "ini": 30.52,
+              "fin": 30.86
             }
           ]
         },
         {
-          "texto": "real en el cosmos.",
-          "inicioSeg": 28.021,
-          "finSeg": 29.37,
+          "texto": "Se entiende bien",
+          "inicioSeg": 31.6,
+          "finSeg": 32.42,
           "palabras": [
             {
-              "t": "real",
-              "ini": 28.021,
-              "fin": 28.352
+              "t": "Se",
+              "ini": 31.6,
+              "fin": 31.9
             },
+            {
+              "t": "entiende",
+              "ini": 31.9,
+              "fin": 32.18
+            },
+            {
+              "t": "bien",
+              "ini": 32.18,
+              "fin": 32.42
+            }
+          ]
+        },
+        {
+          "texto": "en el celular.",
+          "inicioSeg": 32.42,
+          "finSeg": 33.33,
+          "palabras": [
             {
               "t": "en",
-              "ini": 28.352,
-              "fin": 28.518
+              "ini": 32.42,
+              "fin": 32.6
             },
             {
               "t": "el",
-              "ini": 28.518,
-              "fin": 28.683
+              "ini": 32.6,
+              "fin": 32.72
             },
             {
-              "t": "cosmos.",
-              "ini": 28.683,
-              "fin": 29.18
+              "t": "celular.",
+              "ini": 32.72,
+              "fin": 33.08
             }
           ]
         }
       ],
       "oraciones": [
         {
-          "texto": "El tiempo se congela, el espacio se curva.",
-          "inicioSeg": 22.11,
-          "finSeg": 24.94
+          "texto": "La música baja cuando habla la voz y los efectos marcan cada cambio.",
+          "inicioSeg": 26.8,
+          "finSeg": 31.5
         },
         {
-          "texto": "Cambiando nuestra comprensión de lo que es real en el cosmos.",
-          "inicioSeg": 24.94,
-          "finSeg": 29.37
+          "texto": "Se entiende bien en el celular.",
+          "inicioSeg": 31.5,
+          "finSeg": 33.65
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "etiqueta": "CIERRE",
+      "rol": "conclusión",
+      "ritmo": "medio",
+      "pausaSeg": 0.3,
+      "tipoVisual": "stock_pix",
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "Sin fricción",
+      "titulo": "De idea a video",
+      "subtitulo": "Prueba FLUVO",
+      "consultaPixabay": "content creator phone",
+      "palabrasClave": [
+        "idea",
+        "video",
+        "fricción",
+        "FLUVO"
+      ],
+      "nodos": [
+        "Revisa",
+        "Ajusta",
+        "Exporta"
+      ],
+      "metricas": [],
+      "inicioSeg": 33.65,
+      "finSeg": 41.3,
+      "imagenArchivo": "",
+      "texto": "Revisa, ajusta y exporta. De idea a video, sin fricción. Prueba FLUVO.",
+      "subtitulosFrases": [
+        {
+          "texto": "Revisa, ajusta y exporta.",
+          "inicioSeg": 34.22,
+          "finSeg": 36.57,
+          "palabras": [
+            {
+              "t": "Revisa,",
+              "ini": 34.22,
+              "fin": 34.84
+            },
+            {
+              "t": "ajusta",
+              "ini": 35.24,
+              "fin": 35.6
+            },
+            {
+              "t": "y",
+              "ini": 35.6,
+              "fin": 35.7
+            },
+            {
+              "t": "exporta.",
+              "ini": 35.7,
+              "fin": 36.32
+            }
+          ]
+        },
+        {
+          "texto": "De idea a video,",
+          "inicioSeg": 37.08,
+          "finSeg": 38.36,
+          "palabras": [
+            {
+              "t": "De",
+              "ini": 37.08,
+              "fin": 37.2
+            },
+            {
+              "t": "idea",
+              "ini": 37.2,
+              "fin": 37.5
+            },
+            {
+              "t": "a",
+              "ini": 37.5,
+              "fin": 37.72
+            },
+            {
+              "t": "video,",
+              "ini": 37.72,
+              "fin": 38.02
+            }
+          ]
+        },
+        {
+          "texto": "sin fricción.",
+          "inicioSeg": 38.36,
+          "finSeg": 39.25,
+          "palabras": [
+            {
+              "t": "sin",
+              "ini": 38.36,
+              "fin": 38.52
+            },
+            {
+              "t": "fricción.",
+              "ini": 38.52,
+              "fin": 39.0
+            }
+          ]
+        },
+        {
+          "texto": "Prueba FLUVO.",
+          "inicioSeg": 39.8,
+          "finSeg": 40.85,
+          "palabras": [
+            {
+              "t": "Prueba",
+              "ini": 39.8,
+              "fin": 40.2
+            },
+            {
+              "t": "FLUVO.",
+              "ini": 40.2,
+              "fin": 40.6
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Revisa, ajusta y exporta.",
+          "inicioSeg": 33.65,
+          "finSeg": 36.98
+        },
+        {
+          "texto": "De idea a video, sin fricción.",
+          "inicioSeg": 36.98,
+          "finSeg": 39.7
+        },
+        {
+          "texto": "Prueba FLUVO.",
+          "inicioSeg": 39.7,
+          "finSeg": 41.3
         }
       ]
     }
   ],
   "sincronia": {
-    "metodo": "energia",
+    "metodo": "whisper",
     "recorteInicioSeg": 0.0,
-    "recorteFinSeg": 0.0
+    "recorteFinSeg": 0.4
   },
   "eventos": [
     {
-      "tSeg": 2.379,
+      "tSeg": 0.52,
       "duracionSeg": 1.6,
       "tipo": "palabra",
-      "texto": "INVISIBLE",
+      "texto": "IDEA",
       "pie": "",
       "escena": 1
     },
     {
-      "tSeg": 28.643,
+      "tSeg": 4.68,
       "duracionSeg": 1.6,
       "tipo": "palabra",
-      "texto": "COSMOS",
+      "texto": "TIEMPO",
+      "pie": "",
+      "escena": 1
+    },
+    {
+      "tSeg": 7.2,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "GRABAR",
+      "pie": "",
+      "escena": 2
+    },
+    {
+      "tSeg": 13.18,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "FLUVO",
+      "pie": "",
+      "escena": 3
+    },
+    {
+      "tSeg": 18.56,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "REELS",
+      "pie": "",
+      "escena": 3
+    },
+    {
+      "tSeg": 21.94,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "TEMA",
+      "pie": "",
+      "escena": 4
+    },
+    {
+      "tSeg": 24.44,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "VOZ",
+      "pie": "",
+      "escena": 4
+    },
+    {
+      "tSeg": 27.82,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "MÚSICA",
       "pie": "",
       "escena": 5
+    },
+    {
+      "tSeg": 32.68,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "CELULAR",
+      "pie": "",
+      "escena": 5
+    },
+    {
+      "tSeg": 37.16,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "IDEA",
+      "pie": "",
+      "escena": 6
+    },
+    {
+      "tSeg": 40.16,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "FLUVO",
+      "pie": "",
+      "escena": 6
     }
   ]
 }

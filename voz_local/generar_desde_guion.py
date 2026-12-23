@@ -14,6 +14,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Sintetiza la narración IA del guion actual.")
     ap.add_argument("--motor", choices=motores_voz.MOTORES, default=motores_voz.motor_por_defecto())
     ap.add_argument("--voz", default="", help="voz Edge, voz Kokoro, voice_id de ElevenLabs o wav de referencia")
+    ap.add_argument("--perfil", default="", help="documental | misterio | energico | neutro")
+    ap.add_argument("--rate", type=int, default=None, help="velocidad Edge en %% (-30..30)")
+    ap.add_argument("--pitch", type=int, default=None, help="tono Edge en Hz (-20..20)")
+    ap.add_argument("--volume", type=int, default=None, help="volumen Edge en %% (-20..20)")
     a = ap.parse_args()
 
     guion_path = base_dir / "public" / "guion.json"
@@ -30,7 +34,16 @@ def main() -> None:
     out_audio = voz_dir / "narracion_ia_actual.wav"
     if out_audio.exists():
         out_audio.unlink()
-    ruta, duracion = motores_voz.sintetizar(frases, motor=a.motor, voz=a.voz, salida=out_audio)
+    ruta, duracion = motores_voz.sintetizar(
+        frases,
+        motor=a.motor,
+        voz=a.voz,
+        salida=out_audio,
+        perfil=a.perfil,
+        rate=a.rate,
+        pitch=a.pitch,
+        volume=a.volume,
+    )
     print(f"Listo [{a.motor}]: {ruta} ({duracion:.2f} segundos)")
 
 

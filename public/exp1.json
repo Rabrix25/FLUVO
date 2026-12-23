@@ -1,728 +1,867 @@
 {
-  "titulo": "¿Qué son los agujeros negros?",
-  "audio": "assets/narracion_guion.wav",
-  "duracionSeg": 29.37,
+  "titulo": "FLUVO · De idea a video, sin fricción",
+  "audio": "assets/narracion_guion_mix.wav",
+  "duracionSeg": 41.3,
   "subtitulos": [
     {
-      "w": "Un",
-      "t": 0.05
-    },
-    {
-      "w": "agujero",
-      "t": 0.189
-    },
-    {
-      "w": "negro",
-      "t": 0.674
-    },
-    {
-      "w": "atrapa",
-      "t": 1.021
-    },
-    {
-      "w": "hasta",
-      "t": 1.437
+      "w": "¿Tienes",
+      "t": 0.0
     },
     {
       "w": "la",
-      "t": 1.783
+      "t": 0.44
     },
     {
-      "w": "luz.",
-      "t": 1.922
+      "w": "idea,",
+      "t": 0.56
     },
     {
-      "w": "Algo",
-      "t": 2.13
-    },
-    {
-      "w": "invisible",
-      "t": 2.419
+      "w": "pero",
+      "t": 1.12
     },
     {
       "w": "te",
-      "t": 3.069
+      "t": 1.26
     },
     {
-      "w": "engulle,",
-      "t": 3.213
+      "w": "frena",
+      "t": 1.42
     },
     {
-      "w": "sin",
-      "t": 3.719
+      "w": "la",
+      "t": 1.66
     },
     {
-      "w": "dejar",
-      "t": 3.936
+      "w": "edición?",
+      "t": 1.78
     },
     {
-      "w": "rastro.",
-      "t": 4.297
-    },
-    {
-      "w": "Todo",
-      "t": 4.73
-    },
-    {
-      "w": "se",
-      "t": 5.104
-    },
-    {
-      "w": "arrastra",
-      "t": 5.291
-    },
-    {
-      "w": "hacia",
-      "t": 6.039
-    },
-    {
-      "w": "ese",
-      "t": 6.507
-    },
-    {
-      "w": "punto.",
-      "t": 6.787
-    },
-    {
-      "w": "El",
-      "t": 7.255
-    },
-    {
-      "w": "tiempo",
-      "t": 7.403
-    },
-    {
-      "w": "y",
-      "t": 7.845
-    },
-    {
-      "w": "el",
-      "t": 7.919
-    },
-    {
-      "w": "espacio",
-      "t": 8.066
-    },
-    {
-      "w": "se",
-      "t": 8.583
-    },
-    {
-      "w": "contraen.",
-      "t": 8.73
-    },
-    {
-      "w": "El",
-      "t": 9.32
-    },
-    {
-      "w": "campo",
-      "t": 9.479
-    },
-    {
-      "w": "gravitatorio",
-      "t": 9.875
+      "w": "No",
+      "t": 2.9
     },
     {
       "w": "es",
-      "t": 10.827
+      "t": 3.14
     },
     {
-      "w": "tan",
-      "t": 10.986
+      "w": "falta",
+      "t": 3.3
     },
     {
-      "w": "fuerte",
-      "t": 11.224
+      "w": "de",
+      "t": 3.48
     },
     {
-      "w": "que",
-      "t": 11.7
+      "w": "creatividad:",
+      "t": 3.68
     },
     {
-      "w": "dobla",
-      "t": 11.938
+      "w": "es",
+      "t": 4.54
     },
     {
-      "w": "el",
-      "t": 12.335
+      "w": "tiempo.",
+      "t": 4.72
     },
     {
-      "w": "tiempo",
-      "t": 12.493
+      "w": "Escribir,",
+      "t": 6.32
+    },
+    {
+      "w": "grabar,",
+      "t": 7.24
+    },
+    {
+      "w": "cortar,",
+      "t": 7.92
+    },
+    {
+      "w": "subtitular",
+      "t": 8.62
     },
     {
       "w": "y",
-      "t": 12.969
+      "t": 9.12
     },
     {
-      "w": "el",
-      "t": 13.049
+      "w": "añadir",
+      "t": 9.28
     },
     {
-      "w": "espacio.",
-      "t": 13.207
+      "w": "efectos.",
+      "t": 9.6
     },
     {
-      "w": "Todo",
-      "t": 13.763
+      "w": "Así",
+      "t": 10.92
     },
     {
       "w": "se",
-      "t": 14.073
+      "t": 11.2
     },
     {
-      "w": "encierra",
-      "t": 14.228
+      "w": "van",
+      "t": 11.38
+    },
+    {
+      "w": "las",
+      "t": 11.54
+    },
+    {
+      "w": "horas.",
+      "t": 11.72
+    },
+    {
+      "w": "FLUVO",
+      "t": 13.22
+    },
+    {
+      "w": "es",
+      "t": 13.6
+    },
+    {
+      "w": "un",
+      "t": 13.74
+    },
+    {
+      "w": "editor",
+      "t": 13.88
+    },
+    {
+      "w": "automático",
+      "t": 14.06
+    },
+    {
+      "w": "de",
+      "t": 14.66
+    },
+    {
+      "w": "video",
+      "t": 14.84
+    },
+    {
+      "w": "vertical.",
+      "t": 15.02
+    },
+    {
+      "w": "Convierte",
+      "t": 16.34
+    },
+    {
+      "w": "un",
+      "t": 16.78
+    },
+    {
+      "w": "tema",
+      "t": 16.98
+    },
+    {
+      "w": "o",
+      "t": 17.18
+    },
+    {
+      "w": "guion",
+      "t": 17.42
     },
     {
       "w": "en",
-      "t": 14.847
+      "t": 17.58
     },
     {
-      "w": "una",
-      "t": 15.002
+      "w": "un",
+      "t": 17.74
     },
     {
-      "w": "espiral",
-      "t": 15.235
+      "w": "video",
+      "t": 17.84
     },
     {
-      "w": "sin",
-      "t": 15.777
+      "w": "listo",
+      "t": 18.06
     },
     {
-      "w": "retorno.",
-      "t": 16.01
+      "w": "para",
+      "t": 18.42
     },
     {
-      "w": "El",
-      "t": 16.552
+      "w": "Reels,",
+      "t": 18.6
     },
     {
-      "w": "horizonte",
-      "t": 16.707
-    },
-    {
-      "w": "de",
-      "t": 17.404
-    },
-    {
-      "w": "sucesos",
-      "t": 17.559
-    },
-    {
-      "w": "es",
-      "t": 18.101
-    },
-    {
-      "w": "el",
-      "t": 18.256
-    },
-    {
-      "w": "punto",
-      "t": 18.411
-    },
-    {
-      "w": "de",
-      "t": 18.799
-    },
-    {
-      "w": "no",
-      "t": 18.954
-    },
-    {
-      "w": "retorno.",
-      "t": 19.108
-    },
-    {
-      "w": "Dentro,",
-      "t": 19.651
-    },
-    {
-      "w": "el",
-      "t": 20.02
-    },
-    {
-      "w": "tiempo",
-      "t": 20.143
-    },
-    {
-      "w": "se",
-      "t": 20.512
-    },
-    {
-      "w": "estanca",
-      "t": 20.634
+      "w": "TikTok",
+      "t": 19.32
     },
     {
       "w": "y",
-      "t": 21.065
+      "t": 19.5
+    },
+    {
+      "w": "Shorts.",
+      "t": 19.74
+    },
+    {
+      "w": "Escribes",
+      "t": 21.24
     },
     {
       "w": "el",
-      "t": 21.126
+      "t": 21.8
     },
     {
-      "w": "espacio",
-      "t": 21.249
+      "w": "tema",
+      "t": 21.98
     },
     {
-      "w": "se",
-      "t": 21.68
+      "w": "o",
+      "t": 22.18
     },
     {
-      "w": "dobla.",
-      "t": 21.803
-    },
-    {
-      "w": "El",
-      "t": 22.11
-    },
-    {
-      "w": "tiempo",
-      "t": 22.288
-    },
-    {
-      "w": "se",
-      "t": 22.82
-    },
-    {
-      "w": "congela,",
-      "t": 22.998
+      "w": "pegas",
+      "t": 22.36
     },
     {
       "w": "el",
-      "t": 23.619
+      "t": 22.64
     },
     {
-      "w": "espacio",
-      "t": 23.797
+      "w": "guion.",
+      "t": 22.76
     },
     {
-      "w": "se",
-      "t": 24.418
+      "w": "FLUVO",
+      "t": 23.78
     },
     {
-      "w": "curva.",
-      "t": 24.596
+      "w": "pone",
+      "t": 24.22
     },
     {
-      "w": "Cambiando",
-      "t": 25.04
+      "w": "voz,",
+      "t": 24.48
     },
     {
-      "w": "nuestra",
-      "t": 25.785
+      "w": "subtítulos",
+      "t": 25.14
     },
     {
-      "w": "comprensión",
-      "t": 26.365
+      "w": "y",
+      "t": 25.66
     },
     {
-      "w": "de",
-      "t": 27.276
+      "w": "animaciones.",
+      "t": 25.84
     },
     {
-      "w": "lo",
-      "t": 27.441
+      "w": "La",
+      "t": 27.24
     },
     {
-      "w": "que",
-      "t": 27.607
+      "w": "música",
+      "t": 27.86
     },
     {
-      "w": "es",
-      "t": 27.855
+      "w": "baja",
+      "t": 28.18
     },
     {
-      "w": "real",
-      "t": 28.021
+      "w": "cuando",
+      "t": 28.48
+    },
+    {
+      "w": "habla",
+      "t": 28.68
+    },
+    {
+      "w": "la",
+      "t": 28.98
+    },
+    {
+      "w": "voz",
+      "t": 29.12
+    },
+    {
+      "w": "y",
+      "t": 29.3
+    },
+    {
+      "w": "los",
+      "t": 29.44
+    },
+    {
+      "w": "efectos",
+      "t": 29.58
+    },
+    {
+      "w": "marcan",
+      "t": 29.96
+    },
+    {
+      "w": "cada",
+      "t": 30.3
+    },
+    {
+      "w": "cambio.",
+      "t": 30.52
+    },
+    {
+      "w": "Se",
+      "t": 31.6
+    },
+    {
+      "w": "entiende",
+      "t": 31.9
+    },
+    {
+      "w": "bien",
+      "t": 32.18
     },
     {
       "w": "en",
-      "t": 28.352
+      "t": 32.42
     },
     {
       "w": "el",
-      "t": 28.518
+      "t": 32.6
     },
     {
-      "w": "cosmos.",
-      "t": 28.683
+      "w": "celular.",
+      "t": 32.72
+    },
+    {
+      "w": "Revisa,",
+      "t": 34.22
+    },
+    {
+      "w": "ajusta",
+      "t": 35.24
+    },
+    {
+      "w": "y",
+      "t": 35.6
+    },
+    {
+      "w": "exporta.",
+      "t": 35.7
+    },
+    {
+      "w": "De",
+      "t": 37.08
+    },
+    {
+      "w": "idea",
+      "t": 37.2
+    },
+    {
+      "w": "a",
+      "t": 37.5
+    },
+    {
+      "w": "video,",
+      "t": 37.72
+    },
+    {
+      "w": "sin",
+      "t": 38.36
+    },
+    {
+      "w": "fricción.",
+      "t": 38.52
+    },
+    {
+      "w": "Prueba",
+      "t": 39.8
+    },
+    {
+      "w": "FLUVO.",
+      "t": 40.2
     }
   ],
   "escenas": [
     {
       "desde": 0.0,
-      "hasta": 2.03,
-      "texto": "Un agujero negro atrapa hasta la luz.",
+      "hasta": 1.12,
+      "texto": "¿Tienes la idea,",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "emoji_pop",
+        "tono": "neon",
         "emojis": [
           "💡",
-          "黑洞",
-          "光线",
-          "引力",
+          "🎬",
           "⏳",
-          "🚀"
+          "📱"
         ],
-        "tono": "oscuro",
         "transicion": "zoom"
       }
     },
     {
-      "desde": 2.03,
-      "hasta": 3.719,
-      "texto": "Algo invisible te engulle,",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "tarjeta",
-        "items": [
-          {
-            "a": "ALGO",
-            "b": "✨"
-          }
-        ],
-        "emojis": [
-          "✨"
-        ],
-        "tono": "oscuro",
-        "transicion": "deslizar"
-      }
-    },
-    {
-      "desde": 3.719,
-      "hasta": 4.73,
-      "texto": "sin dejar rastro.",
+      "desde": 1.12,
+      "hasta": 2.8,
+      "texto": "pero te frena la edición?",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "titulo_cinetico",
+        "tono": "rojo",
         "items": [
           {
-            "a": "DEJAR",
+            "a": "FRENA",
             "b": ""
           },
           {
-            "a": "RASTRO",
+            "a": "EDICIÓN",
             "b": ""
           }
         ],
-        "emojis": [
-          "💡",
-          "🎯",
-          "🔎",
-          "🧩",
-          "🌍",
-          "⏳"
-        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 2.8,
+      "hasta": 4.54,
+      "texto": "No es falta de creatividad:",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
         "tono": "dorado",
-        "transicion": "flash"
-      }
-    },
-    {
-      "desde": 4.73,
-      "hasta": 7.155,
-      "texto": "Todo se arrastra hacia ese punto.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "emoji_pop",
-        "emojis": [
-          "✨",
-          "💡",
-          "🎯",
-          "🔎",
-          "🧩",
-          "🌍"
-        ],
-        "tono": "oscuro",
-        "transicion": "giro"
-      }
-    },
-    {
-      "desde": 7.155,
-      "hasta": 9.32,
-      "texto": "El tiempo y el espacio se contraen.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "tarjeta",
         "items": [
           {
-            "a": "TIEMPO",
-            "b": "⏳"
-          }
-        ],
-        "emojis": [
-          "⏳",
-          "🚀",
-          "💡",
-          "💪",
-          "🔄"
-        ],
-        "tono": "oscuro",
-        "transicion": "zoom"
-      }
-    },
-    {
-      "desde": 9.32,
-      "hasta": 12.335,
-      "texto": "El campo gravitatorio es tan fuerte que dobla",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "iconos",
-        "items": [
-          {
-            "a": "💪",
-            "b": "CAMPO"
-          },
-          {
-            "a": "💡",
-            "b": "GRAVITATORIO"
-          },
-          {
-            "a": "⏳",
-            "b": "FUERTE"
-          },
-          {
-            "a": "🚀",
-            "b": ""
-          }
-        ],
-        "emojis": [
-          "💪",
-          "💡",
-          "⏳",
-          "🚀",
-          "🔄"
-        ],
-        "tono": "frio",
-        "transicion": "deslizar"
-      }
-    },
-    {
-      "desde": 12.335,
-      "hasta": 13.663,
-      "texto": "el tiempo y el espacio.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "titulo_cinetico",
-        "items": [
-          {
-            "a": "TIEMPO",
-            "b": ""
-          },
-          {
-            "a": "ESPACIO",
-            "b": ""
-          }
-        ],
-        "emojis": [
-          "⏳",
-          "🚀",
-          "💡",
-          "💪",
-          "🔄"
-        ],
-        "tono": "oscuro",
-        "transicion": "flash"
-      }
-    },
-    {
-      "desde": 13.663,
-      "hasta": 16.552,
-      "texto": "Todo se encierra en una espiral sin retorno.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "emoji_pop",
-        "emojis": [
-          "✨",
-          "💡",
-          "🎯",
-          "🔎",
-          "🧩",
-          "🌍"
-        ],
-        "tono": "oscuro",
-        "transicion": "giro"
-      }
-    },
-    {
-      "desde": 16.552,
-      "hasta": 18.954,
-      "texto": "El horizonte de sucesos es el punto de",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "tarjeta",
-        "items": [
-          {
-            "a": "HORIZONTE",
+            "a": "CREATIVIDAD",
             "b": "💡"
           }
         ],
         "emojis": [
           "💡"
         ],
-        "tono": "oscuro",
-        "transicion": "zoom"
-      }
-    },
-    {
-      "desde": 18.954,
-      "hasta": 19.551,
-      "texto": "no retorno.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "emoji_pop",
-        "emojis": [
-          "✨",
-          "💡",
-          "🎯",
-          "🔎",
-          "🧩",
-          "🌍"
-        ],
-        "tono": "oscuro",
-        "transicion": "deslizar"
-      }
-    },
-    {
-      "desde": 19.551,
-      "hasta": 22.11,
-      "texto": "Dentro, el tiempo se estanca y el espacio se dobla.",
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "lista",
-        "items": [
-          {
-            "a": "🔹",
-            "b": "Dentro"
-          },
-          {
-            "a": "⏳",
-            "b": "tiempo se estanca"
-          },
-          {
-            "a": "🚀",
-            "b": "espacio se dobla"
-          }
-        ],
-        "emojis": [
-          "⏳",
-          "🚀",
-          "💡",
-          "💪",
-          "🔄"
-        ],
-        "tono": "oscuro",
         "transicion": "flash"
       }
     },
     {
-      "desde": 22.11,
-      "hasta": 23.619,
-      "texto": "El tiempo se congela,",
+      "desde": 4.54,
+      "hasta": 5.67,
+      "texto": "es tiempo.",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
-        "escena": "iconos",
-        "items": [
-          {
-            "a": "⏳",
-            "b": ""
-          },
-          {
-            "a": "⏳",
-            "b": ""
-          }
-        ],
+        "escena": "emoji_pop",
+        "tono": "frio",
         "emojis": [
           "⏳",
-          "⏳"
+          "✨",
+          "💡"
         ],
-        "tono": "frio",
         "transicion": "giro"
       }
     },
     {
-      "desde": 23.619,
-      "hasta": 24.94,
-      "texto": "el espacio se curva.",
+      "desde": 5.67,
+      "hasta": 8.62,
+      "texto": "Escribir, grabar, cortar,",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
-        "escena": "emoji_pop",
-        "emojis": [
-          "🚀",
-          "💡",
-          "⏳",
-          "💪",
-          "🔄"
-        ],
+        "escena": "lista",
         "tono": "oscuro",
+        "items": [
+          {
+            "a": "🔹",
+            "b": "Escribir"
+          },
+          {
+            "a": "🔹",
+            "b": "Grabar"
+          },
+          {
+            "a": "🔹",
+            "b": "Cortar"
+          }
+        ],
         "transicion": "zoom"
       }
     },
     {
-      "desde": 24.94,
-      "hasta": 28.352,
-      "texto": "Cambiando nuestra comprensión de lo que es real",
+      "desde": 8.62,
+      "hasta": 10.82,
+      "texto": "subtitular y añadir efectos.",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
-        "escena": "tarjeta",
+        "escena": "iconos",
+        "tono": "neon",
+        "emojis": [
+          "💬",
+          "✨"
+        ],
         "items": [
           {
-            "a": "CAMBIANDO",
-            "b": "🔄"
+            "a": "💬",
+            "b": "SUBTITULAR"
+          },
+          {
+            "a": "✨",
+            "b": "EFECTOS"
           }
         ],
-        "emojis": [
-          "🔄",
-          "💡",
-          "⏳",
-          "🚀",
-          "💪"
-        ],
-        "tono": "oscuro",
         "transicion": "deslizar"
       }
     },
     {
-      "desde": 28.352,
-      "hasta": 29.37,
-      "texto": "en el cosmos.",
+      "desde": 10.82,
+      "hasta": 12.59,
+      "texto": "Así se van las horas.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "HORAS",
+            "b": "⏳"
+          }
+        ],
+        "emojis": [
+          "⏳"
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 12.59,
+      "hasta": 16.24,
+      "texto": "FLUVO es un editor automático de video vertical.",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "titulo_cinetico",
+        "tono": "oscuro",
         "items": [
           {
-            "a": "COSMOS",
+            "a": "FLUVO",
+            "b": ""
+          },
+          {
+            "a": "AUTOMÁTICO",
+            "b": ""
+          },
+          {
+            "a": "VIDEO VERTICAL",
             "b": ""
           }
         ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 16.24,
+      "hasta": 18.06,
+      "texto": "Convierte un tema o guion en un video",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "frio",
         "emojis": [
-          "✨",
           "💡",
-          "🎯",
-          "🔎",
-          "🧩",
-          "🌍"
+          "📝",
+          "🎬"
         ],
+        "items": [
+          {
+            "a": "💡",
+            "b": "TEMA"
+          },
+          {
+            "a": "📝",
+            "b": "GUION"
+          },
+          {
+            "a": "🎬",
+            "b": "VIDEO"
+          }
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 18.06,
+      "hasta": 19.32,
+      "texto": "listo para Reels,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "verde",
+        "emojis": [
+          "📱",
+          "🎬",
+          "✨",
+          "🚀"
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 19.32,
+      "hasta": 20.65,
+      "texto": "TikTok y Shorts.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
         "tono": "dorado",
+        "items": [
+          {
+            "a": "TIKTOK",
+            "b": ""
+          },
+          {
+            "a": "SHORTS",
+            "b": ""
+          }
+        ],
         "transicion": "flash"
+      }
+    },
+    {
+      "desde": 20.65,
+      "hasta": 23.68,
+      "texto": "Escribes el tema o pegas el guion.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "frio",
+        "items": [
+          {
+            "a": "TEMA O GUION",
+            "b": "📝"
+          }
+        ],
+        "emojis": [
+          "📝"
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 23.68,
+      "hasta": 25.14,
+      "texto": "FLUVO pone voz,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "neon",
+        "emojis": [
+          "🎙️",
+          "🗣️",
+          "🔊",
+          "🎵"
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 25.14,
+      "hasta": 26.8,
+      "texto": "subtítulos y animaciones.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "frio",
+        "emojis": [
+          "💬",
+          "🎬"
+        ],
+        "items": [
+          {
+            "a": "💬",
+            "b": "SUBTÍTULOS"
+          },
+          {
+            "a": "🎬",
+            "b": "ANIMACIONES"
+          }
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 26.8,
+      "hasta": 28.48,
+      "texto": "La música baja",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "oscuro",
+        "emojis": [
+          "🎵",
+          "🔊",
+          "🔉",
+          "🎧"
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 28.48,
+      "hasta": 30.3,
+      "texto": "cuando habla la voz y los efectos marcan",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "neon",
+        "emojis": [
+          "🗣️",
+          "✨"
+        ],
+        "items": [
+          {
+            "a": "🗣️",
+            "b": "VOZ"
+          },
+          {
+            "a": "✨",
+            "b": "EFECTOS"
+          }
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 30.3,
+      "hasta": 31.5,
+      "texto": "cada cambio.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "CAMBIO",
+            "b": "🔄"
+          }
+        ],
+        "emojis": [
+          "🔄"
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 31.5,
+      "hasta": 33.65,
+      "texto": "Se entiende bien en el celular.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "frio",
+        "emojis": [
+          "📱",
+          "🎧",
+          "🔊",
+          "✨"
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 33.65,
+      "hasta": 36.98,
+      "texto": "Revisa, ajusta y exporta.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "lista",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "🔹",
+            "b": "Revisa"
+          },
+          {
+            "a": "🔹",
+            "b": "Ajusta"
+          },
+          {
+            "a": "🔹",
+            "b": "Exporta"
+          }
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 36.98,
+      "hasta": 38.36,
+      "texto": "De idea a video,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
+        "tono": "neon",
+        "items": [
+          {
+            "a": "IDEA",
+            "b": ""
+          },
+          {
+            "a": "VIDEO",
+            "b": ""
+          }
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 38.36,
+      "hasta": 39.7,
+      "texto": "sin fricción.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "SIN FRICCIÓN",
+            "b": "✨"
+          }
+        ],
+        "emojis": [
+          "✨"
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 39.7,
+      "hasta": 41.3,
+      "texto": "Prueba FLUVO.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "PRUEBA",
+            "b": ""
+          },
+          {
+            "a": "FLUVO",
+            "b": ""
+          }
+        ],
+        "transicion": "deslizar"
       }
     }
   ]

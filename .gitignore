@@ -2,6 +2,8 @@
 dist
 .DS_Store
 .env
+.env.*
+!.env.example
 
 # Ignore the output video from Git but not videos you import into src/.
 out
@@ -21,6 +23,10 @@ public/assets/*.wav
 public/assets/*.mp3
 public/assets/media/
 voz_local/*.wav
+voz_local/pruebas/
+*.bak
+*.tmp
+*.log
 
 # Archivos del sistema y configuracion local del editor
 Thumbs.db

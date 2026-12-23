@@ -10,17 +10,22 @@ export const PACKS: Record<string, string[]> = Object.fromEntries(Object.entries
 
 const FONT = "Inter, Segoe UI, system-ui, sans-serif";
 
+// Cámara contenida: nunca deja bordes descubiertos ni empuja el contenido fuera de la zona segura.
 const camaraDe = (k: Camara, t: number, d: number, impactos: number[]) => {
   const u = cl(t / Math.max(0.1, d));
   let z = 1, x = 0;
-  if (k === "push") z = 1.02 + 0.16 * u;
-  if (k === "pull") z = 1.2 - 0.17 * u;
-  if (k === "panDer") { z = 1.14; x = 70 - 140 * u; }
-  if (k === "panIzq") { z = 1.14; x = -70 + 140 * u; }
+  if (k === "push") z = 1.04 + 0.06 * u;
+  if (k === "pull") z = 1.12 - 0.06 * u;
+  if (k === "panDer") { z = 1.09; x = 30 - 60 * u; }
+  if (k === "panIzq") { z = 1.09; x = -30 + 60 * u; }
   let sx = 0, sy = 0;
   for (const ti of impactos) {
     const dt = t - ti;
-    if (dt > 0 && dt < 0.6) { const a = Math.exp(-dt * 7) * 22; sx += Math.sin(dt * 70) * a; sy += Math.cos(dt * 83) * a * 0.7; }
+    if (dt > 0 && dt < 0.6) {
+      const a = Math.exp(-dt * 8) * 9;
+      sx += Math.sin(dt * 70) * a;
+      sy += Math.cos(dt * 83) * a * 0.6;
+    }
   }
   return { z, x: x + sx, y: sy };
 };
@@ -34,19 +39,27 @@ export const Escenario: React.FC<{
   const plano = !!dato && /^\d{4}$/.test(dato) && num >= 1000 && num <= 2100;
   const cam = camaraDe(pl.camara, t, d, pl.impactos ?? []);
   const dc = dato ? eob(seg(t, 0.6, 1.0)) : 0;
+  const datoTxt = String(dato ?? "");
+  const unidadTxt = String(unidad ?? "");
+  const chipW = Math.min(720, Math.max(300, 150 + datoTxt.length * 46 + unidadTxt.length * 22));
+  const chipFs = Math.max(34, Math.min(78, Math.floor((chipW - 64) / Math.max(1, datoTxt.length * 0.62 + unidadTxt.length * 0.34 + 0.3))));
+  const unidadFs = Math.max(22, Math.round(chipFs * 0.5));
   return (
     <svg viewBox="0 0 1080 1920" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block", background: pl.fondo }}>
       <g transform={`translate(540 960) scale(${cam.z}) translate(-540 -960) translate(${cam.x} ${cam.y})`}>
         {pl.mundo({ t, d, num, items, emojis, tono, plano, unidad: unidad ?? "" })}
       </g>
       <defs>
-        <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient>
+        <radialGradient id="vineta" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.5} /></radialGradient>
       </defs>
       <rect width={1080} height={1920} fill="url(#vineta)" />
       {dato && escena !== "numero" ? (
-        <g transform={`translate(540 1700) scale(${dc})`} opacity={cl(dc)}>
-          <rect x={-190} y={-62} width={380} height={124} rx={30} fill="#0b0f1a" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} />
-          <text textAnchor="middle" y={22} fontSize={78} fontWeight={900} fill="#fff" fontFamily={FONT}>{dato}<tspan fontSize={36} fill="#9fb0c8" dx={10}>{unidad ?? ""}</tspan></text>
+        <g transform={`translate(540 1590) scale(${dc})`} opacity={cl(dc)}>
+          <rect x={-chipW / 2} y={-56} width={chipW} height={112} rx={30} fill="#0b0819" stroke="#fff" strokeOpacity={0.22} strokeWidth={3} />
+          <text textAnchor="middle" dominantBaseline="central" y={2} fontSize={chipFs} fontWeight={900} fill="#fff" fontFamily={FONT}>
+            {datoTxt}
+            {unidadTxt ? <tspan fontSize={unidadFs} fill="#c9c2df" dx={10}>{unidadTxt}</tspan> : null}
+          </text>
         </g>
       ) : null}
     </svg>
