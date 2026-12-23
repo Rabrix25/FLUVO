@@ -1,893 +1,867 @@
 {
-  "titulo": "Misterios del Océano Profundo",
-  "audio": "assets/exp1.wav",
-  "duracionSeg": 58.805,
+  "titulo": "FLUVO · De idea a video, sin fricción",
+  "audio": "assets/narracion_guion_mix.wav",
+  "duracionSeg": 41.3,
+  "subtitulos": [
+    {
+      "w": "¿Tienes",
+      "t": 0.0
+    },
+    {
+      "w": "la",
+      "t": 0.44
+    },
+    {
+      "w": "idea,",
+      "t": 0.56
+    },
+    {
+      "w": "pero",
+      "t": 1.12
+    },
+    {
+      "w": "te",
+      "t": 1.26
+    },
+    {
+      "w": "frena",
+      "t": 1.42
+    },
+    {
+      "w": "la",
+      "t": 1.66
+    },
+    {
+      "w": "edición?",
+      "t": 1.78
+    },
+    {
+      "w": "No",
+      "t": 2.9
+    },
+    {
+      "w": "es",
+      "t": 3.14
+    },
+    {
+      "w": "falta",
+      "t": 3.3
+    },
+    {
+      "w": "de",
+      "t": 3.48
+    },
+    {
+      "w": "creatividad:",
+      "t": 3.68
+    },
+    {
+      "w": "es",
+      "t": 4.54
+    },
+    {
+      "w": "tiempo.",
+      "t": 4.72
+    },
+    {
+      "w": "Escribir,",
+      "t": 6.32
+    },
+    {
+      "w": "grabar,",
+      "t": 7.24
+    },
+    {
+      "w": "cortar,",
+      "t": 7.92
+    },
+    {
+      "w": "subtitular",
+      "t": 8.62
+    },
+    {
+      "w": "y",
+      "t": 9.12
+    },
+    {
+      "w": "añadir",
+      "t": 9.28
+    },
+    {
+      "w": "efectos.",
+      "t": 9.6
+    },
+    {
+      "w": "Así",
+      "t": 10.92
+    },
+    {
+      "w": "se",
+      "t": 11.2
+    },
+    {
+      "w": "van",
+      "t": 11.38
+    },
+    {
+      "w": "las",
+      "t": 11.54
+    },
+    {
+      "w": "horas.",
+      "t": 11.72
+    },
+    {
+      "w": "FLUVO",
+      "t": 13.22
+    },
+    {
+      "w": "es",
+      "t": 13.6
+    },
+    {
+      "w": "un",
+      "t": 13.74
+    },
+    {
+      "w": "editor",
+      "t": 13.88
+    },
+    {
+      "w": "automático",
+      "t": 14.06
+    },
+    {
+      "w": "de",
+      "t": 14.66
+    },
+    {
+      "w": "video",
+      "t": 14.84
+    },
+    {
+      "w": "vertical.",
+      "t": 15.02
+    },
+    {
+      "w": "Convierte",
+      "t": 16.34
+    },
+    {
+      "w": "un",
+      "t": 16.78
+    },
+    {
+      "w": "tema",
+      "t": 16.98
+    },
+    {
+      "w": "o",
+      "t": 17.18
+    },
+    {
+      "w": "guion",
+      "t": 17.42
+    },
+    {
+      "w": "en",
+      "t": 17.58
+    },
+    {
+      "w": "un",
+      "t": 17.74
+    },
+    {
+      "w": "video",
+      "t": 17.84
+    },
+    {
+      "w": "listo",
+      "t": 18.06
+    },
+    {
+      "w": "para",
+      "t": 18.42
+    },
+    {
+      "w": "Reels,",
+      "t": 18.6
+    },
+    {
+      "w": "TikTok",
+      "t": 19.32
+    },
+    {
+      "w": "y",
+      "t": 19.5
+    },
+    {
+      "w": "Shorts.",
+      "t": 19.74
+    },
+    {
+      "w": "Escribes",
+      "t": 21.24
+    },
+    {
+      "w": "el",
+      "t": 21.8
+    },
+    {
+      "w": "tema",
+      "t": 21.98
+    },
+    {
+      "w": "o",
+      "t": 22.18
+    },
+    {
+      "w": "pegas",
+      "t": 22.36
+    },
+    {
+      "w": "el",
+      "t": 22.64
+    },
+    {
+      "w": "guion.",
+      "t": 22.76
+    },
+    {
+      "w": "FLUVO",
+      "t": 23.78
+    },
+    {
+      "w": "pone",
+      "t": 24.22
+    },
+    {
+      "w": "voz,",
+      "t": 24.48
+    },
+    {
+      "w": "subtítulos",
+      "t": 25.14
+    },
+    {
+      "w": "y",
+      "t": 25.66
+    },
+    {
+      "w": "animaciones.",
+      "t": 25.84
+    },
+    {
+      "w": "La",
+      "t": 27.24
+    },
+    {
+      "w": "música",
+      "t": 27.86
+    },
+    {
+      "w": "baja",
+      "t": 28.18
+    },
+    {
+      "w": "cuando",
+      "t": 28.48
+    },
+    {
+      "w": "habla",
+      "t": 28.68
+    },
+    {
+      "w": "la",
+      "t": 28.98
+    },
+    {
+      "w": "voz",
+      "t": 29.12
+    },
+    {
+      "w": "y",
+      "t": 29.3
+    },
+    {
+      "w": "los",
+      "t": 29.44
+    },
+    {
+      "w": "efectos",
+      "t": 29.58
+    },
+    {
+      "w": "marcan",
+      "t": 29.96
+    },
+    {
+      "w": "cada",
+      "t": 30.3
+    },
+    {
+      "w": "cambio.",
+      "t": 30.52
+    },
+    {
+      "w": "Se",
+      "t": 31.6
+    },
+    {
+      "w": "entiende",
+      "t": 31.9
+    },
+    {
+      "w": "bien",
+      "t": 32.18
+    },
+    {
+      "w": "en",
+      "t": 32.42
+    },
+    {
+      "w": "el",
+      "t": 32.6
+    },
+    {
+      "w": "celular.",
+      "t": 32.72
+    },
+    {
+      "w": "Revisa,",
+      "t": 34.22
+    },
+    {
+      "w": "ajusta",
+      "t": 35.24
+    },
+    {
+      "w": "y",
+      "t": 35.6
+    },
+    {
+      "w": "exporta.",
+      "t": 35.7
+    },
+    {
+      "w": "De",
+      "t": 37.08
+    },
+    {
+      "w": "idea",
+      "t": 37.2
+    },
+    {
+      "w": "a",
+      "t": 37.5
+    },
+    {
+      "w": "video,",
+      "t": 37.72
+    },
+    {
+      "w": "sin",
+      "t": 38.36
+    },
+    {
+      "w": "fricción.",
+      "t": 38.52
+    },
+    {
+      "w": "Prueba",
+      "t": 39.8
+    },
+    {
+      "w": "FLUVO.",
+      "t": 40.2
+    }
+  ],
   "escenas": [
     {
       "desde": 0.0,
-      "hasta": 4.734,
-      "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos.",
-      "palabras": [
-        {
-          "w": "El",
-          "t": 0.45
-        },
-        {
-          "w": "océano",
-          "t": 0.57
-        },
-        {
-          "w": "cubre",
-          "t": 0.966
-        },
-        {
-          "w": "tres",
-          "t": 1.243
-        },
-        {
-          "w": "cuartas",
-          "t": 1.459
-        },
-        {
-          "w": "partes",
-          "t": 1.868
-        },
-        {
-          "w": "de",
-          "t": 2.144
-        },
-        {
-          "w": "la",
-          "t": 2.228
-        },
-        {
-          "w": "Tierra,",
-          "t": 2.361
-        },
-        {
-          "w": "pero",
-          "t": 2.944
-        },
-        {
-          "w": "apenas",
-          "t": 3.117
-        },
-        {
-          "w": "lo",
-          "t": 3.551
-        },
-        {
-          "w": "conocemos.",
-          "t": 3.678
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "ballenas",
-        "etiqueta": "MISTERIOS DEL OCÉANO",
-        "emojis": [
-          "🌊",
-          "🌍"
-        ],
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 4.734,
-      "hasta": 7.566,
-      "texto": "Misterios sin resolver ahí abajo, incluso hoy.",
-      "palabras": [
-        {
-          "w": "Misterios",
-          "t": 4.734
-        },
-        {
-          "w": "sin",
-          "t": 5.152
-        },
-        {
-          "w": "resolver",
-          "t": 5.344
-        },
-        {
-          "w": "ahí",
-          "t": 5.741
-        },
-        {
-          "w": "abajo,",
-          "t": 5.933
-        },
-        {
-          "w": "incluso",
-          "t": 6.534
-        },
-        {
-          "w": "hoy.",
-          "t": 7.03
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "profundidad",
-        "dato": "2000",
-        "unidad": "m",
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 7.566,
-      "hasta": 9.842,
-      "texto": "Las profundidades ocultan secretos.",
-      "palabras": [
-        {
-          "w": "Las",
-          "t": 7.566
-        },
-        {
-          "w": "profundidades",
-          "t": 7.758
-        },
-        {
-          "w": "ocultan",
-          "t": 8.37
-        },
-        {
-          "w": "secretos.",
-          "t": 8.826
-        }
-      ],
+      "hasta": 1.12,
+      "texto": "¿Tienes la idea,",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "emoji_pop",
+        "tono": "neon",
         "emojis": [
-          "🤫"
+          "💡",
+          "🎬",
+          "⏳",
+          "📱"
         ],
-        "tono": "oscuro"
+        "transicion": "zoom"
       }
     },
     {
-      "desde": 9.842,
-      "hasta": 12.919,
-      "texto": "El océano es un vasto misterio, incluso hoy.",
-      "palabras": [
-        {
-          "w": "El",
-          "t": 9.842
-        },
-        {
-          "w": "océano",
-          "t": 9.964
-        },
-        {
-          "w": "es",
-          "t": 10.331
-        },
-        {
-          "w": "un",
-          "t": 10.453
-        },
-        {
-          "w": "vasto",
-          "t": 10.575
-        },
-        {
-          "w": "misterio,",
-          "t": 10.861
-        },
-        {
-          "w": "incluso",
-          "t": 11.601
-        },
-        {
-          "w": "hoy.",
-          "t": 12.159
-        }
-      ],
+      "desde": 1.12,
+      "hasta": 2.8,
+      "texto": "pero te frena la edición?",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "titulo_cinetico",
+        "tono": "rojo",
         "items": [
           {
-            "a": "MISTERIO",
+            "a": "FRENA",
             "b": ""
           },
           {
-            "a": "INCLUSO",
+            "a": "EDICIÓN",
             "b": ""
           }
         ],
-        "emojis": [
-          "🌊",
-          "🕵️"
-        ],
-        "tono": "oscuro"
+        "transicion": "deslizar"
       }
     },
     {
-      "desde": 12.919,
-      "hasta": 15.497,
-      "texto": "Las presiones y la oscuridad son extremas.",
-      "palabras": [
-        {
-          "w": "Las",
-          "t": 12.919
-        },
-        {
-          "w": "presiones",
-          "t": 13.142
-        },
-        {
-          "w": "y",
-          "t": 13.696
-        },
-        {
-          "w": "la",
-          "t": 13.773
-        },
-        {
-          "w": "oscuridad",
-          "t": 13.838
-        },
-        {
-          "w": "son",
-          "t": 14.263
-        },
-        {
-          "w": "extremas.",
-          "t": 14.456
-        }
-      ],
+      "desde": 2.8,
+      "hasta": 4.54,
+      "texto": "No es falta de creatividad:",
       "visual": {
         "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "cardumen",
-        "tono": "oscuro"
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "CREATIVIDAD",
+            "b": "💡"
+          }
+        ],
+        "emojis": [
+          "💡"
+        ],
+        "transicion": "flash"
       }
     },
     {
-      "desde": 15.497,
-      "hasta": 17.894,
-      "texto": "Vida inesperada se agita en las tinieblas.",
-      "palabras": [
-        {
-          "w": "Vida",
-          "t": 15.497
-        },
-        {
-          "w": "inesperada",
-          "t": 15.741
-        },
-        {
-          "w": "se",
-          "t": 16.269
-        },
-        {
-          "w": "agita",
-          "t": 16.372
-        },
-        {
-          "w": "en",
-          "t": 16.681
-        },
-        {
-          "w": "las",
-          "t": 16.733
-        },
-        {
-          "w": "tinieblas.",
-          "t": 16.913
-        }
-      ],
+      "desde": 4.54,
+      "hasta": 5.67,
+      "texto": "es tiempo.",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
         "escena": "emoji_pop",
+        "tono": "frio",
+        "emojis": [
+          "⏳",
+          "✨",
+          "💡"
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 5.67,
+      "hasta": 8.62,
+      "texto": "Escribir, grabar, cortar,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "lista",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "🔹",
+            "b": "Escribir"
+          },
+          {
+            "a": "🔹",
+            "b": "Grabar"
+          },
+          {
+            "a": "🔹",
+            "b": "Cortar"
+          }
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 8.62,
+      "hasta": 10.82,
+      "texto": "subtitular y añadir efectos.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "neon",
+        "emojis": [
+          "💬",
+          "✨"
+        ],
+        "items": [
+          {
+            "a": "💬",
+            "b": "SUBTITULAR"
+          },
+          {
+            "a": "✨",
+            "b": "EFECTOS"
+          }
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 10.82,
+      "hasta": 12.59,
+      "texto": "Así se van las horas.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "HORAS",
+            "b": "⏳"
+          }
+        ],
+        "emojis": [
+          "⏳"
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 12.59,
+      "hasta": 16.24,
+      "texto": "FLUVO es un editor automático de video vertical.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "FLUVO",
+            "b": ""
+          },
+          {
+            "a": "AUTOMÁTICO",
+            "b": ""
+          },
+          {
+            "a": "VIDEO VERTICAL",
+            "b": ""
+          }
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 16.24,
+      "hasta": 18.06,
+      "texto": "Convierte un tema o guion en un video",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "frio",
+        "emojis": [
+          "💡",
+          "📝",
+          "🎬"
+        ],
+        "items": [
+          {
+            "a": "💡",
+            "b": "TEMA"
+          },
+          {
+            "a": "📝",
+            "b": "GUION"
+          },
+          {
+            "a": "🎬",
+            "b": "VIDEO"
+          }
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 18.06,
+      "hasta": 19.32,
+      "texto": "listo para Reels,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "verde",
+        "emojis": [
+          "📱",
+          "🎬",
+          "✨",
+          "🚀"
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 19.32,
+      "hasta": 20.65,
+      "texto": "TikTok y Shorts.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "TIKTOK",
+            "b": ""
+          },
+          {
+            "a": "SHORTS",
+            "b": ""
+          }
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 20.65,
+      "hasta": 23.68,
+      "texto": "Escribes el tema o pegas el guion.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "frio",
+        "items": [
+          {
+            "a": "TEMA O GUION",
+            "b": "📝"
+          }
+        ],
+        "emojis": [
+          "📝"
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 23.68,
+      "hasta": 25.14,
+      "texto": "FLUVO pone voz,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "neon",
+        "emojis": [
+          "🎙️",
+          "🗣️",
+          "🔊",
+          "🎵"
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 25.14,
+      "hasta": 26.8,
+      "texto": "subtítulos y animaciones.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "frio",
+        "emojis": [
+          "💬",
+          "🎬"
+        ],
+        "items": [
+          {
+            "a": "💬",
+            "b": "SUBTÍTULOS"
+          },
+          {
+            "a": "🎬",
+            "b": "ANIMACIONES"
+          }
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 26.8,
+      "hasta": 28.48,
+      "texto": "La música baja",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "oscuro",
+        "emojis": [
+          "🎵",
+          "🔊",
+          "🔉",
+          "🎧"
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 28.48,
+      "hasta": 30.3,
+      "texto": "cuando habla la voz y los efectos marcan",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "iconos",
+        "tono": "neon",
+        "emojis": [
+          "🗣️",
+          "✨"
+        ],
+        "items": [
+          {
+            "a": "🗣️",
+            "b": "VOZ"
+          },
+          {
+            "a": "✨",
+            "b": "EFECTOS"
+          }
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 30.3,
+      "hasta": 31.5,
+      "texto": "cada cambio.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "CAMBIO",
+            "b": "🔄"
+          }
+        ],
+        "emojis": [
+          "🔄"
+        ],
+        "transicion": "zoom"
+      }
+    },
+    {
+      "desde": 31.5,
+      "hasta": 33.65,
+      "texto": "Se entiende bien en el celular.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "emoji_pop",
+        "tono": "frio",
+        "emojis": [
+          "📱",
+          "🎧",
+          "🔊",
+          "✨"
+        ],
+        "transicion": "deslizar"
+      }
+    },
+    {
+      "desde": 33.65,
+      "hasta": 36.98,
+      "texto": "Revisa, ajusta y exporta.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "lista",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "🔹",
+            "b": "Revisa"
+          },
+          {
+            "a": "🔹",
+            "b": "Ajusta"
+          },
+          {
+            "a": "🔹",
+            "b": "Exporta"
+          }
+        ],
+        "transicion": "flash"
+      }
+    },
+    {
+      "desde": 36.98,
+      "hasta": 38.36,
+      "texto": "De idea a video,",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "titulo_cinetico",
+        "tono": "neon",
+        "items": [
+          {
+            "a": "IDEA",
+            "b": ""
+          },
+          {
+            "a": "VIDEO",
+            "b": ""
+          }
+        ],
+        "transicion": "giro"
+      }
+    },
+    {
+      "desde": 38.36,
+      "hasta": 39.7,
+      "texto": "sin fricción.",
+      "visual": {
+        "tipo": "mundo",
+        "pack": "general",
+        "escena": "tarjeta",
+        "tono": "dorado",
+        "items": [
+          {
+            "a": "SIN FRICCIÓN",
+            "b": "✨"
+          }
+        ],
         "emojis": [
           "✨"
         ],
-        "tono": "oscuro"
+        "transicion": "zoom"
       }
     },
     {
-      "desde": 17.894,
-      "hasta": 21.856,
-      "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables.",
-      "palabras": [
-        {
-          "w": "En",
-          "t": 17.894
-        },
-        {
-          "w": "las",
-          "t": 18.024
-        },
-        {
-          "w": "profundidades,",
-          "t": 18.199
-        },
-        {
-          "w": "la",
-          "t": 19.273
-        },
-        {
-          "w": "oscuridad",
-          "t": 19.356
-        },
-        {
-          "w": "da",
-          "t": 19.794
-        },
-        {
-          "w": "vida",
-          "t": 19.834
-        },
-        {
-          "w": "a",
-          "t": 20.007
-        },
-        {
-          "w": "criaturas",
-          "t": 20.1
-        },
-        {
-          "w": "inimaginables.",
-          "t": 20.659
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "profundidad",
-        "dato": "2000",
-        "unidad": "m",
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 21.856,
-      "hasta": 26.405,
-      "texto": "Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado.",
-      "palabras": [
-        {
-          "w": "Sus",
-          "t": 21.856
-        },
-        {
-          "w": "luces",
-          "t": 22.068
-        },
-        {
-          "w": "parpadeantes",
-          "t": 22.433
-        },
-        {
-          "w": "y",
-          "t": 23.24
-        },
-        {
-          "w": "formas",
-          "t": 23.318
-        },
-        {
-          "w": "extrañas",
-          "t": 23.696
-        },
-        {
-          "w": "parecen",
-          "t": 24.243
-        },
-        {
-          "w": "salidas",
-          "t": 24.581
-        },
-        {
-          "w": "de",
-          "t": 24.985
-        },
-        {
-          "w": "un",
-          "t": 25.063
-        },
-        {
-          "w": "sueño",
-          "t": 25.141
-        },
-        {
-          "w": "perturbado.",
-          "t": 25.493
-        }
-      ],
+      "desde": 39.7,
+      "hasta": 41.3,
+      "texto": "Prueba FLUVO.",
       "visual": {
         "tipo": "mundo",
         "pack": "general",
-        "escena": "emoji_pop",
-        "emojis": [
-          "😴"
+        "escena": "titulo_cinetico",
+        "tono": "oscuro",
+        "items": [
+          {
+            "a": "PRUEBA",
+            "b": ""
+          },
+          {
+            "a": "FLUVO",
+            "b": ""
+          }
         ],
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 26.405,
-      "hasta": 30.334,
-      "texto": "Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
-      "palabras": [
-        {
-          "w": "Las",
-          "t": 26.405
-        },
-        {
-          "w": "sombras",
-          "t": 26.539
-        },
-        {
-          "w": "danzan",
-          "t": 26.952
-        },
-        {
-          "w": "en",
-          "t": 27.277
-        },
-        {
-          "w": "el",
-          "t": 27.377
-        },
-        {
-          "w": "océano,",
-          "t": 27.489
-        },
-        {
-          "w": "ocultando",
-          "t": 28.196
-        },
-        {
-          "w": "verdades",
-          "t": 28.741
-        },
-        {
-          "w": "a",
-          "t": 29.167
-        },
-        {
-          "w": "medio",
-          "t": 29.247
-        },
-        {
-          "w": "descubrir.",
-          "t": 29.513
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "ballenas",
-        "emojis": [
-          "🌊"
-        ],
-        "tono": "frio"
-      }
-    },
-    {
-      "desde": 30.334,
-      "hasta": 35.229,
-      "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas.",
-      "palabras": [
-        {
-          "w": "Flotan",
-          "t": 30.334
-        },
-        {
-          "w": "en",
-          "t": 30.659
-        },
-        {
-          "w": "el",
-          "t": 30.768
-        },
-        {
-          "w": "océano",
-          "t": 30.876
-        },
-        {
-          "w": "cuerpos",
-          "t": 31.26
-        },
-        {
-          "w": "desconocidos,",
-          "t": 31.585
-        },
-        {
-          "w": "sus",
-          "t": 32.611
-        },
-        {
-          "w": "historias",
-          "t": 32.828
-        },
-        {
-          "w": "silenciosas",
-          "t": 33.227
-        },
-        {
-          "w": "y",
-          "t": 33.971
-        },
-        {
-          "w": "misteriosas.",
-          "t": 34.051
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "profundidad",
-        "etiqueta": "OCULTOS_CUERPOS",
-        "dato": "2000",
-        "unidad": "m",
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 35.229,
-      "hasta": 40.024,
-      "texto": "Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
-      "palabras": [
-        {
-          "w": "Cada",
-          "t": 35.229
-        },
-        {
-          "w": "viento",
-          "t": 35.403
-        },
-        {
-          "w": "marino",
-          "t": 35.689
-        },
-        {
-          "w": "los",
-          "t": 35.974
-        },
-        {
-          "w": "lleva",
-          "t": 36.105
-        },
-        {
-          "w": "a",
-          "t": 36.236
-        },
-        {
-          "w": "nuevas",
-          "t": 36.296
-        },
-        {
-          "w": "aguas,",
-          "t": 36.593
-        },
-        {
-          "w": "tejiendo",
-          "t": 37.251
-        },
-        {
-          "w": "tejeretes",
-          "t": 37.628
-        },
-        {
-          "w": "de",
-          "t": 38.1
-        },
-        {
-          "w": "desaparecidos",
-          "t": 38.202
-        },
-        {
-          "w": "y",
-          "t": 38.954
-        },
-        {
-          "w": "secretos.",
-          "t": 39.018
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "ballenas",
-        "emojis": [
-          "🤫"
-        ],
-        "tono": "dorado"
-      }
-    },
-    {
-      "desde": 40.024,
-      "hasta": 42.021,
-      "texto": "Las sombras danzan con propósito.",
-      "palabras": [
-        {
-          "w": "Las",
-          "t": 40.024
-        },
-        {
-          "w": "sombras",
-          "t": 40.154
-        },
-        {
-          "w": "danzan",
-          "t": 40.562
-        },
-        {
-          "w": "con",
-          "t": 40.957
-        },
-        {
-          "w": "propósito.",
-          "t": 41.123
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "emoji_pop",
-        "etiqueta": "SOMBRAS_DANZANTES",
-        "emojis": [
-          "✨"
-        ],
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 42.021,
-      "hasta": 44.195,
-      "texto": "Ritmos ocultos dirigen la vida marina.",
-      "palabras": [
-        {
-          "w": "Ritmos",
-          "t": 42.021
-        },
-        {
-          "w": "ocultos",
-          "t": 42.394
-        },
-        {
-          "w": "dirigen",
-          "t": 42.858
-        },
-        {
-          "w": "la",
-          "t": 43.18
-        },
-        {
-          "w": "vida",
-          "t": 43.27
-        },
-        {
-          "w": "marina.",
-          "t": 43.476
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "ballenas",
-        "emojis": [
-          "🕵️",
-          "🌊",
-          "🌍"
-        ],
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 44.195,
-      "hasta": 47.938,
-      "texto": "Movimientos sincronizados, como si fueran parte de un baile antiguo.",
-      "palabras": [
-        {
-          "w": "Movimientos",
-          "t": 44.195
-        },
-        {
-          "w": "sincronizados,",
-          "t": 44.704
-        },
-        {
-          "w": "como",
-          "t": 45.929
-        },
-        {
-          "w": "si",
-          "t": 46.131
-        },
-        {
-          "w": "fueran",
-          "t": 46.257
-        },
-        {
-          "w": "parte",
-          "t": 46.547
-        },
-        {
-          "w": "de",
-          "t": 46.825
-        },
-        {
-          "w": "un",
-          "t": 46.863
-        },
-        {
-          "w": "baile",
-          "t": 46.989
-        },
-        {
-          "w": "antiguo.",
-          "t": 47.191
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "general",
-        "escena": "emoji_pop",
-        "etiqueta": "BAILE_ANTIGUO",
-        "emojis": [
-          "🏛️"
-        ],
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 47.938,
-      "hasta": 51.681,
-      "texto": "Los secretos del océano tejen historias misteriosas entre las sombras.",
-      "palabras": [
-        {
-          "w": "Los",
-          "t": 47.938
-        },
-        {
-          "w": "secretos",
-          "t": 48.062
-        },
-        {
-          "w": "del",
-          "t": 48.57
-        },
-        {
-          "w": "océano",
-          "t": 48.687
-        },
-        {
-          "w": "tejen",
-          "t": 49.116
-        },
-        {
-          "w": "historias",
-          "t": 49.364
-        },
-        {
-          "w": "misteriosas",
-          "t": 49.807
-        },
-        {
-          "w": "entre",
-          "t": 50.419
-        },
-        {
-          "w": "las",
-          "t": 50.692
-        },
-        {
-          "w": "sombras.",
-          "t": 50.809
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "cardumen",
-        "etiqueta": "SOMBRAS_SECRETOS",
-        "tono": "oscuro"
-      }
-    },
-    {
-      "desde": 51.681,
-      "hasta": 58.805,
-      "texto": "Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
-      "palabras": [
-        {
-          "w": "Descifra",
-          "t": 51.681
-        },
-        {
-          "w": "el",
-          "t": 52.228
-        },
-        {
-          "w": "baile",
-          "t": 52.329
-        },
-        {
-          "w": "oculto",
-          "t": 52.559
-        },
-        {
-          "w": "que",
-          "t": 53.004
-        },
-        {
-          "w": "rige",
-          "t": 53.162
-        },
-        {
-          "w": "la",
-          "t": 53.449
-        },
-        {
-          "w": "vida",
-          "t": 53.55
-        },
-        {
-          "w": "marina",
-          "t": 53.794
-        },
-        {
-          "w": "y",
-          "t": 54.225
-        },
-        {
-          "w": "reescriba",
-          "t": 54.312
-        },
-        {
-          "w": "tu",
-          "t": 54.915
-        },
-        {
-          "w": "comprensión",
-          "t": 55.044
-        },
-        {
-          "w": "del",
-          "t": 55.648
-        },
-        {
-          "w": "vasto",
-          "t": 55.806
-        },
-        {
-          "w": "misterio",
-          "t": 56.122
-        },
-        {
-          "w": "que",
-          "t": 56.639
-        },
-        {
-          "w": "es",
-          "t": 56.74
-        },
-        {
-          "w": "el",
-          "t": 56.84
-        },
-        {
-          "w": "océano.",
-          "t": 56.941
-        }
-      ],
-      "visual": {
-        "tipo": "mundo",
-        "pack": "oceano",
-        "escena": "ballenas",
-        "emojis": [
-          "🕵️",
-          "🌊"
-        ],
-        "tono": "oscuro"
+        "transicion": "deslizar"
       }
     }
   ]

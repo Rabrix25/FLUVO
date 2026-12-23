@@ -13,9 +13,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODELO = "qwen2.5:7b"          # si tu equipo lo aguanta, prueba "qwen2.5:14b"
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE / "voz_local"))
+import llm_cliente  # noqa: E402
+
 SALIDA = BASE / "public" / "guion.json"
 DEBUG_LOG = BASE / "debug_guion.log"
 UA = {"User-Agent": "FLUVO-Studio/1.0"}
@@ -37,10 +38,17 @@ PALABRA_REPETIDA = re.compile(r"\b([a-záéíóúñ]{3,})\s+\1\b", re.I)
 FUNCIONALES = {"de", "del", "la", "las", "el", "los", "un", "una", "unos", "unas", "que", "con",
                "por", "para", "y", "o", "a", "al", "en", "su", "sus", "se", "como", "sin", "e", "u", "ni", "lo"}
 
-SISTEMA = ("Eres guionista de Reels y Shorts en español neutro. Escribes narración para ser DICHA en voz alta "
-           "por una persona, con ritmo y personalidad: frases directas, algún giro inesperado y cero tono de "
-           "enciclopedia. Usas solo los hechos que se te dan. Respondes únicamente con lo que se pide, "
-           "sin títulos, sin viñetas, sin comillas y sin comentarios.")
+SISTEMA = (
+    "Eres guionista de Reels y Shorts en español neutro. Escribes narración para ser DICHA en voz alta, "
+    "con ritmo y personalidad. REGLAS OBLIGATORIAS: 1) La primera frase es un gancho inmediato que plantea "
+    "una pregunta, contraste o dato sorprendente; nunca empieces con definiciones. 2) Usa frases cortas: "
+    "máximo 14 palabras por frase, una idea por frase; alterna frases muy breves de 3-6 palabras. "
+    "3) Cero tono enciclopédico: prohibido 'es importante destacar', 'cabe mencionar', 'en conclusión', "
+    "'a lo largo de la historia', 'en el mundo actual' y similares. 4) No inventes cifras, fechas, unidades "
+    "ni datos que no aparezcan en los HECHOS; si no hay cifras, no escribas números. 5) Cierra con una "
+    "consecuencia o pregunta concreta, nunca con moraleja, resumen ni lista de checks. Usas solo los hechos "
+    "que se te dan. Respondes únicamente con lo pedido, sin títulos, viñetas, comillas ni comentarios."
+)
 
 EJEMPLO_TONO = ('Ejemplo de TONO (de otro tema; no copies su contenido): "Imagina una ciudad entera apagándose '
                 'en segundos. Nadie sabía por qué. Pero en una sala pequeña, un técnico acababa de notar algo '
@@ -160,16 +168,14 @@ def hechos_wikipedia(tema: str) -> str:
 
 
 def llamar(messages, schema=None, temperature=0.7):
-    payload = {"model": MODELO, "messages": messages, "stream": False,
-               "options": {"temperature": temperature, "num_ctx": 8192, "repeat_penalty": 1.1}}
-    if schema is not None:
-        payload["format"] = schema
-    try:
-        r = post_json(OLLAMA_URL, payload)
-    except Exception as ex:
-        raise RuntimeError(f"No pude hablar con Ollama ({ex}). ¿Está abierto? Prueba: ollama list") from ex
-    contenido = r["message"]["content"]
-    return json.loads(contenido) if schema is not None else contenido
+    return llm_cliente.chat(messages, schema=schema, temperature=temperature)
+
+
+def _nums_txt(s: str) -> set[str]:
+    out = set()
+    for m in re.findall(r"\d[\d.,]*", str(s)):
+        out.add(re.sub(r"[.,](?=\d{3}(?:\D|$))", "", m).replace(",", ".").rstrip("."))
+    return out
 
 
 # ---------------- plan ----------------
@@ -356,8 +362,16 @@ def metadatos(esc: dict, i: int, tema_en: str) -> dict:
         if c.lower() not in [x.lower() for x in nodos]:
             nodos.append(c.capitalize())
 
-    metricas = [{"etiqueta": reparar_mojibake(x.get("etiqueta", "")), "valor": reparar_mojibake(x.get("valor", ""))}
-                for x in (m.get("metricas") or []) if isinstance(x, dict) and str(x.get("valor", "")).strip()][:2]
+    nums_texto = _nums_txt(esc["texto"])
+    metricas = []
+    for x in (m.get("metricas") or []):
+        if not isinstance(x, dict):
+            continue
+        valor = reparar_mojibake(x.get("valor", ""))
+        nums_val = _nums_txt(valor)
+        if valor.strip() and nums_val and nums_val <= nums_texto:
+            metricas.append({"etiqueta": reparar_mojibake(x.get("etiqueta", "")), "valor": valor})
+    metricas = metricas[:2]
     if layout == "resumen_metricas" and not metricas:
         layout = "hero_imagen"
     if layout in ("comparativa", "lista_hitos") and len(nodos) < 2:
@@ -429,7 +443,8 @@ def main():
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(guion, ensure_ascii=False, indent=2), encoding="utf-8")
     palabras = sum(len(e["texto"].split()) for e in escenas)
-    print(f"Guion OK ({MODELO}): {len(escenas)} actos | {palabras} palabras | media: {tema_en}")
+    cfg = llm_cliente.config()
+    print(f"Guion OK ({cfg['proveedor']}/{cfg['modelo']}): {len(escenas)} actos | {palabras} palabras | media: {tema_en}")
 
 
 if __name__ == "__main__":

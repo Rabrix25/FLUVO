@@ -1,202 +1,1056 @@
 {
   "version": 2,
-  "fase": "borrador",
-  "modoVoz": "propia",
-  "tema": "los misterios del océano",
-  "temaIngles": "science technology",
-  "titulo": "Misterios del Océano Profundo",
-  "audioArchivo": "assets/narracion_guion.wav",
-  "duracionSeg": null,
-  "estimacionPrevia": true,
+  "fase": "sincronizado",
+  "modoVoz": "ia",
+  "tema": "FLUVO: de idea a video, sin fricción",
+  "temaIngles": "video editor app",
+  "titulo": "FLUVO · De idea a video, sin fricción",
+  "audioArchivo": "assets/narracion_guion_mix.wav",
+  "duracionSeg": 41.3,
+  "estimacionPrevia": false,
   "fps": 30,
   "escenas": [
     {
       "id": 1,
-      "etiqueta": "MISTERIO",
+      "etiqueta": "GANCHO",
       "rol": "introducción",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "ritmo": "rapido",
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Ocean's Secrets",
-      "subtitulo": "Unveiling the Unknown",
-      "consultaPixabay": "deep ocean submarine",
-      "palabrasClave": [],
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "lightning",
+      "etiquetaCorta": "Idea sin editar",
+      "titulo": "Tienes la idea",
+      "subtitulo": "El tiempo es el freno",
+      "consultaPixabay": "creative idea phone",
+      "palabrasClave": [
+        "idea",
+        "edición",
+        "tiempo"
+      ],
       "nodos": [
-        "Misterio"
+        "Idea",
+        "Edición",
+        "Tiempo"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 0.0,
+      "finSeg": 5.67,
       "imagenArchivo": "",
-      "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
+      "texto": "¿Tienes la idea, pero te frena la edición? No es falta de creatividad: es tiempo.",
       "subtitulosFrases": [
         {
-          "texto": "El océano cubre tres cuartas partes de la Tierra, pero apenas lo conocemos. Misterios sin resolver ahí abajo, incluso hoy.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "¿Tienes la idea,",
+          "inicioSeg": 0.0,
+          "finSeg": 1.12,
+          "palabras": [
+            {
+              "t": "¿Tienes",
+              "ini": 0.0,
+              "fin": 0.44
+            },
+            {
+              "t": "la",
+              "ini": 0.44,
+              "fin": 0.56
+            },
+            {
+              "t": "idea,",
+              "ini": 0.56,
+              "fin": 0.84
+            }
+          ]
+        },
+        {
+          "texto": "pero te frena",
+          "inicioSeg": 1.12,
+          "finSeg": 1.66,
+          "palabras": [
+            {
+              "t": "pero",
+              "ini": 1.12,
+              "fin": 1.26
+            },
+            {
+              "t": "te",
+              "ini": 1.26,
+              "fin": 1.42
+            },
+            {
+              "t": "frena",
+              "ini": 1.42,
+              "fin": 1.66
+            }
+          ]
+        },
+        {
+          "texto": "la edición?",
+          "inicioSeg": 1.66,
+          "finSeg": 2.31,
+          "palabras": [
+            {
+              "t": "la",
+              "ini": 1.66,
+              "fin": 1.78
+            },
+            {
+              "t": "edición?",
+              "ini": 1.78,
+              "fin": 2.06
+            }
+          ]
+        },
+        {
+          "texto": "No es falta",
+          "inicioSeg": 2.9,
+          "finSeg": 3.48,
+          "palabras": [
+            {
+              "t": "No",
+              "ini": 2.9,
+              "fin": 3.14
+            },
+            {
+              "t": "es",
+              "ini": 3.14,
+              "fin": 3.3
+            },
+            {
+              "t": "falta",
+              "ini": 3.3,
+              "fin": 3.48
+            }
+          ]
+        },
+        {
+          "texto": "de creatividad: es tiempo.",
+          "inicioSeg": 3.48,
+          "finSeg": 5.27,
+          "palabras": [
+            {
+              "t": "de",
+              "ini": 3.48,
+              "fin": 3.68
+            },
+            {
+              "t": "creatividad:",
+              "ini": 3.68,
+              "fin": 4.2
+            },
+            {
+              "t": "es",
+              "ini": 4.54,
+              "fin": 4.72
+            },
+            {
+              "t": "tiempo.",
+              "ini": 4.72,
+              "fin": 5.02
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "¿Tienes la idea, pero te frena la edición?",
+          "inicioSeg": 0.0,
+          "finSeg": 2.8
+        },
+        {
+          "texto": "No es falta de creatividad: es tiempo.",
+          "inicioSeg": 2.8,
+          "finSeg": 5.67
         }
       ]
     },
     {
       "id": 2,
-      "etiqueta": "DEEP SEA",
+      "etiqueta": "EL PROBLEMA",
       "rol": "proceso",
-      "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "ritmo": "rapido",
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
       "varianteLayout": "lista_hitos",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "SciTech",
-      "titulo": "Ocean's Mysteries",
-      "subtitulo": "Depth Hides Secrets",
-      "consultaPixabay": "deep sea submarine",
-      "palabrasClave": [],
+      "iconoClave": "lab",
+      "etiquetaCorta": "Editar a mano",
+      "titulo": "Pieza por pieza",
+      "subtitulo": "Así se van las horas",
+      "consultaPixabay": "video editing timeline",
+      "palabrasClave": [
+        "escribir",
+        "grabar",
+        "cortar",
+        "subtitular",
+        "efectos"
+      ],
       "nodos": [
-        "ocean depths",
-        "extreme pressure",
-        "mysterious life"
+        "Guion",
+        "Edición",
+        "Horas"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 5.67,
+      "finSeg": 12.59,
       "imagenArchivo": "",
-      "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
+      "texto": "Escribir, grabar, cortar, subtitular y añadir efectos. Así se van las horas.",
       "subtitulosFrases": [
         {
-          "texto": "Las profundidades ocultan secretos. El océano es un vasto misterio, incluso hoy. Las presiones y la oscuridad son extremas. Vida inesperada se agita en las tinieblas.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "Escribir, grabar, cortar,",
+          "inicioSeg": 6.32,
+          "finSeg": 8.41,
+          "palabras": [
+            {
+              "t": "Escribir,",
+              "ini": 6.32,
+              "fin": 6.88
+            },
+            {
+              "t": "grabar,",
+              "ini": 7.24,
+              "fin": 7.62
+            },
+            {
+              "t": "cortar,",
+              "ini": 7.92,
+              "fin": 8.16
+            }
+          ]
+        },
+        {
+          "texto": "subtitular y añadir efectos.",
+          "inicioSeg": 8.62,
+          "finSeg": 10.41,
+          "palabras": [
+            {
+              "t": "subtitular",
+              "ini": 8.62,
+              "fin": 9.12
+            },
+            {
+              "t": "y",
+              "ini": 9.12,
+              "fin": 9.28
+            },
+            {
+              "t": "añadir",
+              "ini": 9.28,
+              "fin": 9.6
+            },
+            {
+              "t": "efectos.",
+              "ini": 9.6,
+              "fin": 10.16
+            }
+          ]
+        },
+        {
+          "texto": "Así se van",
+          "inicioSeg": 10.92,
+          "finSeg": 11.54,
+          "palabras": [
+            {
+              "t": "Así",
+              "ini": 10.92,
+              "fin": 11.2
+            },
+            {
+              "t": "se",
+              "ini": 11.2,
+              "fin": 11.38
+            },
+            {
+              "t": "van",
+              "ini": 11.38,
+              "fin": 11.54
+            }
+          ]
+        },
+        {
+          "texto": "las horas.",
+          "inicioSeg": 11.54,
+          "finSeg": 12.21,
+          "palabras": [
+            {
+              "t": "las",
+              "ini": 11.54,
+              "fin": 11.72
+            },
+            {
+              "t": "horas.",
+              "ini": 11.72,
+              "fin": 11.96
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Escribir, grabar, cortar, subtitular y añadir efectos.",
+          "inicioSeg": 5.67,
+          "finSeg": 10.82
+        },
+        {
+          "texto": "Así se van las horas.",
+          "inicioSeg": 10.82,
+          "finSeg": 12.59
         }
       ]
     },
     {
       "id": 3,
-      "etiqueta": "ANIMALITIES",
+      "etiqueta": "QUÉ ES FLUVO",
       "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "curva_progreso",
-      "iconoClave": "lightning",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Deep Ocean Mysteries",
-      "subtitulo": "Unveiling the Unknown",
-      "consultaPixabay": "flickering lights ocean",
-      "palabrasClave": [],
+      "varianteLayout": "hero_imagen",
+      "iconoClave": "orbita",
+      "etiquetaCorta": "Editor automático",
+      "titulo": "FLUVO",
+      "subtitulo": "Tu video vertical listo",
+      "consultaPixabay": "vertical video phone",
+      "palabrasClave": [
+        "FLUVO",
+        "editor",
+        "video",
+        "Reels",
+        "TikTok",
+        "Shorts"
+      ],
       "nodos": [
-        "bioluminescent creatures",
-        "dancing shadows",
-        "uncovered truths"
+        "Tema o guion",
+        "Voz y subtítulos",
+        "Video vertical"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 12.59,
+      "finSeg": 20.65,
       "imagenArchivo": "",
-      "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
+      "texto": "FLUVO es un editor automático de video vertical. Convierte un tema o guion en un video listo para Reels, TikTok y Shorts.",
       "subtitulosFrases": [
         {
-          "texto": "En las profundidades, la oscuridad da vida a criaturas inimaginables. Sus luces parpadeantes y formas extrañas parecen salidas de un sueño perturbado. Las sombras danzan en el océano, ocultando verdades a medio descubrir.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "FLUVO es un editor",
+          "inicioSeg": 13.22,
+          "finSeg": 14.06,
+          "palabras": [
+            {
+              "t": "FLUVO",
+              "ini": 13.22,
+              "fin": 13.6
+            },
+            {
+              "t": "es",
+              "ini": 13.6,
+              "fin": 13.74
+            },
+            {
+              "t": "un",
+              "ini": 13.74,
+              "fin": 13.88
+            },
+            {
+              "t": "editor",
+              "ini": 13.88,
+              "fin": 14.06
+            }
+          ]
+        },
+        {
+          "texto": "automático de video vertical.",
+          "inicioSeg": 14.06,
+          "finSeg": 15.65,
+          "palabras": [
+            {
+              "t": "automático",
+              "ini": 14.06,
+              "fin": 14.66
+            },
+            {
+              "t": "de",
+              "ini": 14.66,
+              "fin": 14.84
+            },
+            {
+              "t": "video",
+              "ini": 14.84,
+              "fin": 15.02
+            },
+            {
+              "t": "vertical.",
+              "ini": 15.02,
+              "fin": 15.4
+            }
+          ]
+        },
+        {
+          "texto": "Convierte un tema",
+          "inicioSeg": 16.34,
+          "finSeg": 17.18,
+          "palabras": [
+            {
+              "t": "Convierte",
+              "ini": 16.34,
+              "fin": 16.78
+            },
+            {
+              "t": "un",
+              "ini": 16.78,
+              "fin": 16.98
+            },
+            {
+              "t": "tema",
+              "ini": 16.98,
+              "fin": 17.18
+            }
+          ]
+        },
+        {
+          "texto": "o guion",
+          "inicioSeg": 17.18,
+          "finSeg": 17.58,
+          "palabras": [
+            {
+              "t": "o",
+              "ini": 17.18,
+              "fin": 17.42
+            },
+            {
+              "t": "guion",
+              "ini": 17.42,
+              "fin": 17.58
+            }
+          ]
+        },
+        {
+          "texto": "en un video listo",
+          "inicioSeg": 17.58,
+          "finSeg": 18.42,
+          "palabras": [
+            {
+              "t": "en",
+              "ini": 17.58,
+              "fin": 17.74
+            },
+            {
+              "t": "un",
+              "ini": 17.74,
+              "fin": 17.84
+            },
+            {
+              "t": "video",
+              "ini": 17.84,
+              "fin": 18.06
+            },
+            {
+              "t": "listo",
+              "ini": 18.06,
+              "fin": 18.42
+            }
+          ]
+        },
+        {
+          "texto": "para Reels,",
+          "inicioSeg": 18.42,
+          "finSeg": 19.32,
+          "palabras": [
+            {
+              "t": "para",
+              "ini": 18.42,
+              "fin": 18.6
+            },
+            {
+              "t": "Reels,",
+              "ini": 18.6,
+              "fin": 18.96
+            }
+          ]
+        },
+        {
+          "texto": "TikTok y Shorts.",
+          "inicioSeg": 19.32,
+          "finSeg": 20.31,
+          "palabras": [
+            {
+              "t": "TikTok",
+              "ini": 19.32,
+              "fin": 19.5
+            },
+            {
+              "t": "y",
+              "ini": 19.5,
+              "fin": 19.74
+            },
+            {
+              "t": "Shorts.",
+              "ini": 19.74,
+              "fin": 20.06
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "FLUVO es un editor automático de video vertical.",
+          "inicioSeg": 12.59,
+          "finSeg": 16.24
+        },
+        {
+          "texto": "Convierte un tema o guion en un video listo para Reels, TikTok y Shorts.",
+          "inicioSeg": 16.24,
+          "finSeg": 20.65
         }
       ]
     },
     {
       "id": 4,
-      "etiqueta": "MYSTERY",
+      "etiqueta": "CÓMO FUNCIONA",
       "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
       "varianteLayout": "curva_progreso",
-      "iconoClave": "lab",
-      "etiquetaCorta": "tech_sea",
-      "titulo": "Unknown Ocean",
-      "subtitulo": "Mysteries of the Deep",
-      "consultaPixabay": "floating objects deep",
-      "palabrasClave": [],
+      "iconoClave": "nano",
+      "etiquetaCorta": "Tema o guion",
+      "titulo": "Tú pones la idea",
+      "subtitulo": "FLUVO arma el video",
+      "consultaPixabay": "writing script laptop",
+      "palabrasClave": [
+        "tema",
+        "guion",
+        "voz",
+        "subtítulos",
+        "animaciones"
+      ],
       "nodos": [
-        "Ocean",
-        "Secrets",
-        "Technology"
+        "Tema o guion",
+        "Voz y subtítulos",
+        "Animaciones"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 20.65,
+      "finSeg": 26.8,
       "imagenArchivo": "",
-      "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
+      "texto": "Escribes el tema o pegas el guion. FLUVO pone voz, subtítulos y animaciones.",
       "subtitulosFrases": [
         {
-          "texto": "Flotan en el océano cuerpos desconocidos, sus historias silenciosas y misteriosas. Cada viento marino los lleva a nuevas aguas, tejiendo tejeretes de desaparecidos y secretos.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "Escribes el tema",
+          "inicioSeg": 21.24,
+          "finSeg": 22.18,
+          "palabras": [
+            {
+              "t": "Escribes",
+              "ini": 21.24,
+              "fin": 21.8
+            },
+            {
+              "t": "el",
+              "ini": 21.8,
+              "fin": 21.98
+            },
+            {
+              "t": "tema",
+              "ini": 21.98,
+              "fin": 22.18
+            }
+          ]
+        },
+        {
+          "texto": "o pegas el guion.",
+          "inicioSeg": 22.18,
+          "finSeg": 23.25,
+          "palabras": [
+            {
+              "t": "o",
+              "ini": 22.18,
+              "fin": 22.36
+            },
+            {
+              "t": "pegas",
+              "ini": 22.36,
+              "fin": 22.64
+            },
+            {
+              "t": "el",
+              "ini": 22.64,
+              "fin": 22.76
+            },
+            {
+              "t": "guion.",
+              "ini": 22.76,
+              "fin": 23.0
+            }
+          ]
+        },
+        {
+          "texto": "FLUVO pone voz,",
+          "inicioSeg": 23.78,
+          "finSeg": 25.14,
+          "palabras": [
+            {
+              "t": "FLUVO",
+              "ini": 23.78,
+              "fin": 24.22
+            },
+            {
+              "t": "pone",
+              "ini": 24.22,
+              "fin": 24.48
+            },
+            {
+              "t": "voz,",
+              "ini": 24.48,
+              "fin": 24.78
+            }
+          ]
+        },
+        {
+          "texto": "subtítulos y animaciones.",
+          "inicioSeg": 25.14,
+          "finSeg": 26.61,
+          "palabras": [
+            {
+              "t": "subtítulos",
+              "ini": 25.14,
+              "fin": 25.66
+            },
+            {
+              "t": "y",
+              "ini": 25.66,
+              "fin": 25.84
+            },
+            {
+              "t": "animaciones.",
+              "ini": 25.84,
+              "fin": 26.36
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Escribes el tema o pegas el guion.",
+          "inicioSeg": 20.65,
+          "finSeg": 23.68
+        },
+        {
+          "texto": "FLUVO pone voz, subtítulos y animaciones.",
+          "inicioSeg": 23.68,
+          "finSeg": 26.8
         }
       ]
     },
     {
       "id": 5,
-      "etiqueta": "UNSEEN FORCES",
+      "etiqueta": "AUDIO Y RITMO",
       "rol": "proceso",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
-      "varianteLayout": "lista_hitos",
-      "iconoClave": "lab",
-      "etiquetaCorta": "sci_tech",
-      "titulo": "Dancing Shadows",
-      "subtitulo": "Ocean Life Rhythms",
-      "consultaPixabay": "dancing shadows ocean",
-      "palabrasClave": [],
+      "varianteLayout": "resumen_metricas",
+      "iconoClave": "safety",
+      "etiquetaCorta": "Música y SFX",
+      "titulo": "Ritmo claro",
+      "subtitulo": "Música que baja al hablar",
+      "consultaPixabay": "smartphone audio sound",
+      "palabrasClave": [
+        "música",
+        "voz",
+        "efectos",
+        "celular"
+      ],
       "nodos": [
-        "dancing shadows",
-        "ocean life",
-        "hidden rhythms"
+        "Música con ducking",
+        "SFX",
+        "Voz clara"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 26.8,
+      "finSeg": 33.65,
       "imagenArchivo": "",
-      "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
+      "texto": "La música baja cuando habla la voz y los efectos marcan cada cambio. Se entiende bien en el celular.",
       "subtitulosFrases": [
         {
-          "texto": "Las sombras danzan con propósito. Ritmos ocultos dirigen la vida marina. Movimientos sincronizados, como si fueran parte de un baile antiguo.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "La música baja cuando",
+          "inicioSeg": 27.24,
+          "finSeg": 28.68,
+          "palabras": [
+            {
+              "t": "La",
+              "ini": 27.24,
+              "fin": 27.86
+            },
+            {
+              "t": "música",
+              "ini": 27.86,
+              "fin": 28.18
+            },
+            {
+              "t": "baja",
+              "ini": 28.18,
+              "fin": 28.48
+            },
+            {
+              "t": "cuando",
+              "ini": 28.48,
+              "fin": 28.68
+            }
+          ]
+        },
+        {
+          "texto": "habla la voz",
+          "inicioSeg": 28.68,
+          "finSeg": 29.3,
+          "palabras": [
+            {
+              "t": "habla",
+              "ini": 28.68,
+              "fin": 28.98
+            },
+            {
+              "t": "la",
+              "ini": 28.98,
+              "fin": 29.12
+            },
+            {
+              "t": "voz",
+              "ini": 29.12,
+              "fin": 29.3
+            }
+          ]
+        },
+        {
+          "texto": "y los efectos marcan",
+          "inicioSeg": 29.3,
+          "finSeg": 30.3,
+          "palabras": [
+            {
+              "t": "y",
+              "ini": 29.3,
+              "fin": 29.44
+            },
+            {
+              "t": "los",
+              "ini": 29.44,
+              "fin": 29.58
+            },
+            {
+              "t": "efectos",
+              "ini": 29.58,
+              "fin": 29.96
+            },
+            {
+              "t": "marcan",
+              "ini": 29.96,
+              "fin": 30.3
+            }
+          ]
+        },
+        {
+          "texto": "cada cambio.",
+          "inicioSeg": 30.3,
+          "finSeg": 31.11,
+          "palabras": [
+            {
+              "t": "cada",
+              "ini": 30.3,
+              "fin": 30.52
+            },
+            {
+              "t": "cambio.",
+              "ini": 30.52,
+              "fin": 30.86
+            }
+          ]
+        },
+        {
+          "texto": "Se entiende bien",
+          "inicioSeg": 31.6,
+          "finSeg": 32.42,
+          "palabras": [
+            {
+              "t": "Se",
+              "ini": 31.6,
+              "fin": 31.9
+            },
+            {
+              "t": "entiende",
+              "ini": 31.9,
+              "fin": 32.18
+            },
+            {
+              "t": "bien",
+              "ini": 32.18,
+              "fin": 32.42
+            }
+          ]
+        },
+        {
+          "texto": "en el celular.",
+          "inicioSeg": 32.42,
+          "finSeg": 33.33,
+          "palabras": [
+            {
+              "t": "en",
+              "ini": 32.42,
+              "fin": 32.6
+            },
+            {
+              "t": "el",
+              "ini": 32.6,
+              "fin": 32.72
+            },
+            {
+              "t": "celular.",
+              "ini": 32.72,
+              "fin": 33.08
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "La música baja cuando habla la voz y los efectos marcan cada cambio.",
+          "inicioSeg": 26.8,
+          "finSeg": 31.5
+        },
+        {
+          "texto": "Se entiende bien en el celular.",
+          "inicioSeg": 31.5,
+          "finSeg": 33.65
         }
       ]
     },
     {
       "id": 6,
-      "etiqueta": "DISCOVERY",
+      "etiqueta": "CIERRE",
       "rol": "conclusión",
       "ritmo": "medio",
-      "pausaSeg": 0.4,
+      "pausaSeg": 0.3,
       "tipoVisual": "stock_pix",
       "varianteLayout": "hero_imagen",
-      "iconoClave": "orbita",
-      "etiquetaCorta": "Ocean Mysteries",
-      "titulo": "Ocean Secrets",
-      "subtitulo": "Unveiling Marine Dance",
-      "consultaPixabay": "deep sea coral",
-      "palabrasClave": [],
+      "iconoClave": "lightning",
+      "etiquetaCorta": "Sin fricción",
+      "titulo": "De idea a video",
+      "subtitulo": "Prueba FLUVO",
+      "consultaPixabay": "content creator phone",
+      "palabrasClave": [
+        "idea",
+        "video",
+        "fricción",
+        "FLUVO"
+      ],
       "nodos": [
-        "Discovery"
+        "Revisa",
+        "Ajusta",
+        "Exporta"
       ],
       "metricas": [],
-      "inicioSeg": null,
-      "finSeg": null,
+      "inicioSeg": 33.65,
+      "finSeg": 41.3,
       "imagenArchivo": "",
-      "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
+      "texto": "Revisa, ajusta y exporta. De idea a video, sin fricción. Prueba FLUVO.",
       "subtitulosFrases": [
         {
-          "texto": "Los secretos del océano tejen historias misteriosas entre las sombras. Descifra el baile oculto que rige la vida marina y reescriba tu comprensión del vasto misterio que es el océano.",
-          "inicioSeg": null,
-          "finSeg": null
+          "texto": "Revisa, ajusta y exporta.",
+          "inicioSeg": 34.22,
+          "finSeg": 36.57,
+          "palabras": [
+            {
+              "t": "Revisa,",
+              "ini": 34.22,
+              "fin": 34.84
+            },
+            {
+              "t": "ajusta",
+              "ini": 35.24,
+              "fin": 35.6
+            },
+            {
+              "t": "y",
+              "ini": 35.6,
+              "fin": 35.7
+            },
+            {
+              "t": "exporta.",
+              "ini": 35.7,
+              "fin": 36.32
+            }
+          ]
+        },
+        {
+          "texto": "De idea a video,",
+          "inicioSeg": 37.08,
+          "finSeg": 38.36,
+          "palabras": [
+            {
+              "t": "De",
+              "ini": 37.08,
+              "fin": 37.2
+            },
+            {
+              "t": "idea",
+              "ini": 37.2,
+              "fin": 37.5
+            },
+            {
+              "t": "a",
+              "ini": 37.5,
+              "fin": 37.72
+            },
+            {
+              "t": "video,",
+              "ini": 37.72,
+              "fin": 38.02
+            }
+          ]
+        },
+        {
+          "texto": "sin fricción.",
+          "inicioSeg": 38.36,
+          "finSeg": 39.25,
+          "palabras": [
+            {
+              "t": "sin",
+              "ini": 38.36,
+              "fin": 38.52
+            },
+            {
+              "t": "fricción.",
+              "ini": 38.52,
+              "fin": 39.0
+            }
+          ]
+        },
+        {
+          "texto": "Prueba FLUVO.",
+          "inicioSeg": 39.8,
+          "finSeg": 40.85,
+          "palabras": [
+            {
+              "t": "Prueba",
+              "ini": 39.8,
+              "fin": 40.2
+            },
+            {
+              "t": "FLUVO.",
+              "ini": 40.2,
+              "fin": 40.6
+            }
+          ]
+        }
+      ],
+      "oraciones": [
+        {
+          "texto": "Revisa, ajusta y exporta.",
+          "inicioSeg": 33.65,
+          "finSeg": 36.98
+        },
+        {
+          "texto": "De idea a video, sin fricción.",
+          "inicioSeg": 36.98,
+          "finSeg": 39.7
+        },
+        {
+          "texto": "Prueba FLUVO.",
+          "inicioSeg": 39.7,
+          "finSeg": 41.3
         }
       ]
+    }
+  ],
+  "sincronia": {
+    "metodo": "whisper",
+    "recorteInicioSeg": 0.0,
+    "recorteFinSeg": 0.4
+  },
+  "eventos": [
+    {
+      "tSeg": 0.52,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "IDEA",
+      "pie": "",
+      "escena": 1
+    },
+    {
+      "tSeg": 4.68,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "TIEMPO",
+      "pie": "",
+      "escena": 1
+    },
+    {
+      "tSeg": 7.2,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "GRABAR",
+      "pie": "",
+      "escena": 2
+    },
+    {
+      "tSeg": 13.18,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "FLUVO",
+      "pie": "",
+      "escena": 3
+    },
+    {
+      "tSeg": 18.56,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "REELS",
+      "pie": "",
+      "escena": 3
+    },
+    {
+      "tSeg": 21.94,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "TEMA",
+      "pie": "",
+      "escena": 4
+    },
+    {
+      "tSeg": 24.44,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "VOZ",
+      "pie": "",
+      "escena": 4
+    },
+    {
+      "tSeg": 27.82,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "MÚSICA",
+      "pie": "",
+      "escena": 5
+    },
+    {
+      "tSeg": 32.68,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "CELULAR",
+      "pie": "",
+      "escena": 5
+    },
+    {
+      "tSeg": 37.16,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "IDEA",
+      "pie": "",
+      "escena": 6
+    },
+    {
+      "tSeg": 40.16,
+      "duracionSeg": 1.6,
+      "tipo": "palabra",
+      "texto": "FLUVO",
+      "pie": "",
+      "escena": 6
     }
   ]
 }

@@ -1023,6 +1023,31 @@
     .segmented span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-weight: 600; color: var(--muted); transition: all 0.2s ease; }
     .segmented input:checked + span { background: rgba(99, 102, 241, 0.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.6); }
     .segmented input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+    .options select, .options input.opt-input {
+      background: var(--bg-elev); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 0.8rem;
+    }
+    .options input.opt-input { width: 150px; }
+    #studio header select, #studio header input.opt-input {
+      background: var(--bg-elev); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 0.8rem;
+    }
+    #studio header input.opt-input { width: 132px; }
+    #studio header input.opt-input.opt-num { width: 92px; }
+    #studio header .topbar { flex-wrap: wrap; row-gap: 8px; }
+    #studio header select:disabled, #studio header input:disabled { opacity: 0.55; cursor: not-allowed; }
+    .config-alert {
+      max-width: var(--container-w);
+      margin: 10px auto 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .config-alert[hidden] { display: none; }
 
     .switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; position: relative; font-weight: 500; }
     .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -1102,7 +1127,6 @@
 
     /* =====================================================
        ANIMACIONES SUAVES (dinamismo sutil)
-       ===================================================== */
 
     /* 2. Glow que respira y logo con flotación casi imperceptible */
     @keyframes respiraGlow {
@@ -1617,7 +1641,17 @@
           <span class="header-status" id="headerStatus" role="status" aria-live="polite">Studio local</span>
           <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
         </div>
+        <label class="switch"><input type="checkbox" id="chkRender" checked /><span class="track" aria-hidden="true"></span><span>Renderizar MP4 con Remotion</span></label>
+        <select id="selMotorVoz" aria-label="Motor de voz" title="Motor de voz"></select>
+        <select id="selVoz" aria-label="Voz IA" title="Voz IA"></select>
+        <select id="selLLM" aria-label="Proveedor del guion" title="Proveedor del guion"></select>
+        <input id="inpModeloLLM" class="opt-input" type="text" placeholder="Modelo LLM" aria-label="Modelo LLM" />
+        <select id="selPerfilVoz" aria-label="Perfil de voz" title="Perfil de locución"></select>
+        <input id="inpRate" class="opt-input opt-num" type="number" min="-30" max="30" step="1" placeholder="Velocidad %" aria-label="Velocidad de voz (Edge)" title="Velocidad Edge (%) de -30 a 30" />
+        <input id="inpPitch" class="opt-input opt-num" type="number" min="-20" max="20" step="1" placeholder="Tono Hz" aria-label="Tono de voz (Edge)" title="Tono Edge (Hz) de -20 a 20" />
+        <span class="hint" id="jobHint">Enter para crear · Shift+Enter para otra línea</span>
       </div>
+      <div class="config-alert" id="configAlert" role="alert" hidden></div>
       <div class="progress-wrap" id="progressWrap" hidden>
         <div class="progress-bar" id="progressBar"></div>
       </div>
@@ -1680,13 +1714,149 @@
   <script>
     /* ================================================================
        ESTUDIO: lógica original (backend, SSE, grabadora) sin cambios
-       ================================================================ */
+    ================================================================ */
     const chat = document.getElementById("chat");
     const emptyState = document.getElementById("emptyState");
     const form = document.getElementById("form");
     const temaInput = document.getElementById("temaInput");
     const btnEnviar = document.getElementById("btnEnviar");
     const chkRender = document.getElementById("chkRender");
+    const selMotorVoz = document.getElementById("selMotorVoz");
+    const selVoz = document.getElementById("selVoz");
+    const selLLM = document.getElementById("selLLM");
+    const inpModeloLLM = document.getElementById("inpModeloLLM");
+    const selPerfilVoz = document.getElementById("selPerfilVoz");
+    const inpRate = document.getElementById("inpRate");
+    const inpPitch = document.getElementById("inpPitch");
+    const configAlert = document.getElementById("configAlert");
+    const PERFILES_NOMBRE = {
+      documental: "Perfil documental",
+      misterio: "Perfil misterio",
+      energico: "Perfil enérgico",
+      neutro: "Perfil neutro",
+    };
+    let CONFIG = null;
+
+    function mostrarAvisoConfig(msg) {
+      if (!configAlert) return;
+      if (!msg) {
+        configAlert.hidden = true;
+        configAlert.textContent = "";
+        return;
+      }
+      configAlert.textContent = msg;
+      configAlert.hidden = false;
+    }
+
+    function actualizarAvisoProveedor() {
+      if (!CONFIG) return;
+      const prov = selLLM.value || "ollama";
+      if (prov === "openai" && !CONFIG.llm.openai_listo) {
+        mostrarAvisoConfig("API OpenAI-compatible no está configurada: añade FLUVO_LLM_API_KEY a tu archivo .env y reinicia el servidor, o vuelve a elegir Ollama (local).");
+        return;
+      }
+      mostrarAvisoConfig("");
+    }
+
+    function pintarProsodia() {
+      if (!CONFIG) return;
+      const esEdge = selMotorVoz.value === "edge";
+      inpRate.disabled = !esEdge;
+      inpPitch.disabled = !esEdge;
+      inpRate.title = esEdge ? "Velocidad Edge (%) de -30 a 30" : "Solo aplica a Edge TTS";
+      inpPitch.title = esEdge ? "Tono Edge (Hz) de -20 a 20" : "Solo aplica a Edge TTS";
+    }
+
+    function aplicarPerfilVoz() {
+      if (!CONFIG) return;
+      const perfil = selPerfilVoz.value;
+      const cfg = CONFIG.tts?.perfil_ajustes?.[perfil]?.edge;
+      if (selMotorVoz.value === "edge" && Array.isArray(cfg)) {
+        inpRate.value = cfg[0];
+        inpPitch.value = cfg[1];
+      }
+    }
+
+    function aplicarModeloPorProveedor(colocarValor) {
+      if (!CONFIG) return;
+      const prov = selLLM.value || "ollama";
+      const sugerido = CONFIG.llm?.modelos?.[prov] || (prov === "openai" ? "gpt-4o-mini" : "qwen2.5:7b");
+      inpModeloLLM.placeholder = prov === "openai" ? `Ej. ${sugerido} (API)` : `Ej. ${sugerido} (local)`;
+      if (colocarValor) inpModeloLLM.value = sugerido;
+    }
+
+    function pintarVoces() {
+      if (!CONFIG) return;
+      selVoz.innerHTML = "";
+      if (selMotorVoz.value === "edge") {
+        CONFIG.tts.voces.forEach((v) => { const o = h("option", "", v.nombre); o.value = v.id; selVoz.appendChild(o); });
+        selVoz.disabled = false;
+      } else {
+        const motor = selMotorVoz.value;
+        const texto = motor === "elevenlabs"
+          ? "Voz definida en .env (ELEVENLABS_VOICE_ID)"
+          : motor === "chatterbox"
+            ? "Voz del modelo (sin clonación)"
+            : "Voz por defecto / env";
+        const o = h("option", "", texto);
+        o.value = "";
+        selVoz.appendChild(o);
+        selVoz.disabled = true;
+      }
+      pintarProsodia();
+      actualizarAvisoProveedor();
+    }
+
+    async function cargarConfig() {
+      try {
+        const r = await fetch("/api/config");
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        CONFIG = await r.json();
+        selMotorVoz.innerHTML = "";
+        CONFIG.tts.motores.forEach((m) => {
+          const o = h("option", "", `${m.nombre}${m.disponible ? "" : " (no disponible)"}`);
+          o.value = m.id;
+          o.disabled = !m.disponible;
+          selMotorVoz.appendChild(o);
+        });
+        selMotorVoz.value = CONFIG.tts.motor;
+        if (selMotorVoz.selectedOptions[0]?.disabled) {
+          selMotorVoz.value = CONFIG.tts.motores.find((m) => m.disponible)?.id || "edge";
+        }
+        selLLM.innerHTML = "";
+        CONFIG.llm.proveedores.forEach((p) => {
+          const o = h("option", "", p === "ollama" ? "Ollama (local)" : "API OpenAI-compatible");
+          o.value = p;
+          selLLM.appendChild(o);
+        });
+        selLLM.value = CONFIG.llm.proveedor;
+        inpModeloLLM.value = CONFIG.llm.modelo;
+        aplicarModeloPorProveedor(false);
+
+        selPerfilVoz.innerHTML = "";
+        const perfiles = CONFIG.tts.perfiles || [];
+        perfiles.forEach((p) => {
+          const o = h("option", "", PERFILES_NOMBRE[p] || p);
+          o.value = p;
+          selPerfilVoz.appendChild(o);
+        });
+        selPerfilVoz.value = CONFIG.tts.perfil || perfiles[0] || "documental";
+        const edge = CONFIG.tts.edge || {};
+        inpRate.value = edge.rate ?? -4;
+        inpPitch.value = edge.pitch ?? 4;
+        pintarVoces();
+      } catch (_) {
+        mostrarAvisoConfig("No se pudo cargar la configuración del servidor. Comprueba que FLUVO siga en ejecución y recarga la página.");
+      }
+    }
+
+    selMotorVoz.addEventListener("change", pintarVoces);
+    selPerfilVoz.addEventListener("change", aplicarPerfilVoz);
+    selLLM.addEventListener("change", () => {
+      aplicarModeloPorProveedor(true);
+      actualizarAvisoProveedor();
+    });
+    cargarConfig();
 
     const headerStatus = document.getElementById("headerStatus");
     const progressWrap = document.getElementById("progressWrap");
@@ -1808,11 +1978,10 @@
     }
 
     function formatearGuionParaLeer(data) {
-      const limpiarTextoPlano = (texto) =>
-        texto
-          .replace(/```json|```/gi, "")
-          .replace(/^\s*(Escena\s+\d+\s*:|\[.*?\]|\*\*.*?\*\*)\s*/gim, "")
-          .trim();
+      const limpiarTextoPlano = (texto) => {
+        const base = String(texto || "").replace(/```json|```/gi, "");
+        return base.trim();
+      };
 
       const desdeEscenas = extraerNarracionDeEscenas(data.guion?.escenas);
       if (desdeEscenas) return desdeEscenas;
@@ -2243,7 +2412,8 @@
       });
     });
 
-    async function iniciarJob(tema, incluirRender, modoVoz, esReintento = false) {
+    /* ---------- Crear video ---------- */
+    async function iniciarJob(tema, incluirRender, modoVoz, opts, esReintento = false) {
       btnEnviar.disabled = true;
       if (!esReintento) addUserMsg(tema, modoVoz);
 
@@ -2255,7 +2425,7 @@
         () => jobId,
         incluirRender,
         () => setHeaderBusy(true, "Reanudando · voz"),
-        () => iniciarJob(tema, incluirRender, modoVoz, true)
+        () => iniciarJob(tema, incluirRender, modoVoz, opts, true)
       );
       currentCard = card;
 
@@ -2267,9 +2437,26 @@
             tema,
             incluir_render: incluirRender,
             modo_voz: modoVoz,
+            motor_voz: opts.motorVoz,
+            voz_ia: opts.vozIA,
+            tts_perfil: opts.perfilVoz || "",
+            tts_rate: opts.rate,
+            tts_pitch: opts.pitch,
+            llm_proveedor: opts.llmProveedor,
+            llm_modelo: opts.llmModelo,
           }),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          let detalle = "";
+          try {
+            const dataErr = await res.json();
+            if (typeof dataErr?.detail === "string") detalle = dataErr.detail;
+            else if (Array.isArray(dataErr?.detail)) {
+              detalle = dataErr.detail.map((d) => d?.msg || "").filter(Boolean).join(" ");
+            }
+          } catch (_) {}
+          throw new Error(detalle || `El servidor respondió con un error (HTTP ${res.status}).`);
+        }
         const body = await res.json();
         jobId = body.job_id;
 
@@ -2308,8 +2495,8 @@
         card.update({
           tipo: "error",
           mensaje: sinRed
-            ? "No pudimos conectar con el servidor. Comprueba que FLUVO esté en ejecución (127.0.0.1:8000)."
-            : `El servidor respondió con un error (${err.message}).`,
+            ? `No pudimos conectar con el servidor. Comprueba que FLUVO esté en ejecución en ${location.host || "127.0.0.1:8010"}.`
+            : (err.message || "No se pudo iniciar el proceso."),
         });
         btnEnviar.disabled = false;
         setHeaderBusy(false, "Revisar error");
@@ -2323,14 +2510,29 @@
 
       const incluirRender = chkRender.checked;
       const modoVoz = getModoVoz();
+      const esEdge = selMotorVoz.value === "edge";
+      const leerNumero = (el) => {
+        if (!esEdge || el.disabled || el.value.trim() === "") return null;
+        const n = Number(el.value);
+        return Number.isFinite(n) ? Math.round(n) : null;
+      };
+      const opts = {
+        motorVoz: selMotorVoz.value || CONFIG?.tts?.motor || "edge",
+        vozIA: selVoz.disabled ? "" : selVoz.value,
+        perfilVoz: selPerfilVoz.value || "",
+        rate: leerNumero(inpRate),
+        pitch: leerNumero(inpPitch),
+        llmProveedor: selLLM.value || CONFIG?.llm?.proveedor || "ollama",
+        llmModelo: inpModeloLLM.value.trim(),
+      };
       temaInput.value = "";
       ajustarAltura();
-      iniciarJob(tema, incluirRender, modoVoz);
+      iniciarJob(tema, incluirRender, modoVoz, opts);
     });
 
     /* ================================================================
        LANDING: navegación entre vistas (sin recargar la página)
-       ================================================================ */
+    ================================================================ */
     const landing = document.getElementById("landing");
     const studio = document.getElementById("studio");
     const nav = document.getElementById("nav");
@@ -2363,6 +2565,7 @@
       }
       if (enfocar && v === "estudio") temaInput.focus({ preventScroll: true });
     }
+    window.mostrarVista = mostrarVista;
 
     document.querySelectorAll("[data-abrir-estudio]").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -2419,7 +2622,7 @@
 
     /* ================================================================
        ANIMACIONES: aparición al scroll, FAQ fluido y fundido de vistas
-       ================================================================ */
+    ================================================================ */
     function fundirVista(el) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       el.classList.remove("vista-in");
@@ -2539,7 +2742,7 @@
     /* ================================================================
        PARTÍCULAS DE FONDO (canvas): polvo estelar, nodos luminosos,
        constelación tenue y reacción suave al mouse
-       ================================================================ */
+    ================================================================ */
     (function () {
       const canvas = document.getElementById("fluvoParticulas");
       if (!canvas || !canvas.getContext) return;

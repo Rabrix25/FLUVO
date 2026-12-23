@@ -132,16 +132,18 @@ def elegir_estilo(emociones: list) -> str:
     return "ambiental"
 
 
-def mezclar(voz: np.ndarray, musica: np.ndarray, nivel: float = 1.0):
+def mezclar(voz: np.ndarray, musica: np.ndarray, nivel: float = 1.0, sr: int = SR,
+            limitar: bool = True, pausa: float = 0.62, habla: float = 0.26):
     """Música debajo de la voz: baja mientras se habla y sube en las pausas (ducking suave)."""
     n = len(voz)
     m = musica[:n] if len(musica) >= n else np.pad(musica, (0, n - len(musica)))
-    env = _mm(np.abs(voz), 0.12 * SR)
+    env = _mm(np.abs(voz), 0.12 * sr)
     umbral = 0.12 * float(np.percentile(env, 95))
-    activa = _mm((env > umbral).astype(np.float64), 0.45 * SR)
-    ganancia = (0.55 - 0.40 * activa) * nivel      # pausas ≈ 0.55 · hablando ≈ 0.15
+    activa = _mm((env > umbral).astype(np.float64), 0.45 * sr)
+    ganancia = (pausa - (pausa - habla) * activa) * nivel
     out = voz + m * ganancia
-    pico = float(np.max(np.abs(out)))
-    if pico > 0.97:
-        out = out / pico * 0.95
+    if limitar:
+        pico = float(np.max(np.abs(out)))
+        if pico > 0.97:
+            out = out / pico * 0.95
     return out.astype(np.float32)

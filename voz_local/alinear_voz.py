@@ -105,8 +105,9 @@ def palabras_whisper(ruta: Path, pista: str):
         print("faster-whisper no está instalado: uso modo energía (menos preciso).")
         return None
     modelo = WhisperModel(os.environ.get("FLUVO_WHISPER", "small"), device="cpu", compute_type="int8")
+    # Sin initial_prompt con la primera frase: Whisper puede tomarla como contexto y omitirla.
     segs, _ = modelo.transcribe(audio_16k(ruta), language="es", word_timestamps=True, vad_filter=True,
-                                beam_size=5, initial_prompt=pista[:220])
+                                beam_size=5)
     out = []
     for s in segs:
         for w in (s.words or []):
