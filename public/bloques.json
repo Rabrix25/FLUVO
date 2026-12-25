@@ -1,0 +1,944 @@
+{
+  "titulo": "FLUVO · De idea a video, sin fricción",
+  "audio": "assets/narracion_guion_mix.wav",
+  "duracionSeg": 41.3,
+  "subtitulos": [
+    {
+      "w": "¿Tienes",
+      "t": 0.0
+    },
+    {
+      "w": "la",
+      "t": 0.44
+    },
+    {
+      "w": "idea,",
+      "t": 0.56
+    },
+    {
+      "w": "pero",
+      "t": 1.12
+    },
+    {
+      "w": "te",
+      "t": 1.26
+    },
+    {
+      "w": "frena",
+      "t": 1.42
+    },
+    {
+      "w": "la",
+      "t": 1.66
+    },
+    {
+      "w": "edición?",
+      "t": 1.78
+    },
+    {
+      "w": "No",
+      "t": 2.9
+    },
+    {
+      "w": "es",
+      "t": 3.14
+    },
+    {
+      "w": "falta",
+      "t": 3.3
+    },
+    {
+      "w": "de",
+      "t": 3.48
+    },
+    {
+      "w": "creatividad:",
+      "t": 3.68
+    },
+    {
+      "w": "es",
+      "t": 4.54
+    },
+    {
+      "w": "tiempo.",
+      "t": 4.72
+    },
+    {
+      "w": "Escribir,",
+      "t": 6.32
+    },
+    {
+      "w": "grabar,",
+      "t": 7.24
+    },
+    {
+      "w": "cortar,",
+      "t": 7.92
+    },
+    {
+      "w": "subtitular",
+      "t": 8.62
+    },
+    {
+      "w": "y",
+      "t": 9.12
+    },
+    {
+      "w": "añadir",
+      "t": 9.28
+    },
+    {
+      "w": "efectos.",
+      "t": 9.6
+    },
+    {
+      "w": "Así",
+      "t": 10.92
+    },
+    {
+      "w": "se",
+      "t": 11.2
+    },
+    {
+      "w": "van",
+      "t": 11.38
+    },
+    {
+      "w": "las",
+      "t": 11.54
+    },
+    {
+      "w": "horas.",
+      "t": 11.72
+    },
+    {
+      "w": "FLUVO",
+      "t": 13.22
+    },
+    {
+      "w": "es",
+      "t": 13.6
+    },
+    {
+      "w": "un",
+      "t": 13.74
+    },
+    {
+      "w": "editor",
+      "t": 13.88
+    },
+    {
+      "w": "automático",
+      "t": 14.06
+    },
+    {
+      "w": "de",
+      "t": 14.66
+    },
+    {
+      "w": "video",
+      "t": 14.84
+    },
+    {
+      "w": "vertical.",
+      "t": 15.02
+    },
+    {
+      "w": "Convierte",
+      "t": 16.34
+    },
+    {
+      "w": "un",
+      "t": 16.78
+    },
+    {
+      "w": "tema",
+      "t": 16.98
+    },
+    {
+      "w": "o",
+      "t": 17.18
+    },
+    {
+      "w": "guion",
+      "t": 17.42
+    },
+    {
+      "w": "en",
+      "t": 17.58
+    },
+    {
+      "w": "un",
+      "t": 17.74
+    },
+    {
+      "w": "video",
+      "t": 17.84
+    },
+    {
+      "w": "listo",
+      "t": 18.06
+    },
+    {
+      "w": "para",
+      "t": 18.42
+    },
+    {
+      "w": "Reels,",
+      "t": 18.6
+    },
+    {
+      "w": "TikTok",
+      "t": 19.32
+    },
+    {
+      "w": "y",
+      "t": 19.5
+    },
+    {
+      "w": "Shorts.",
+      "t": 19.74
+    },
+    {
+      "w": "Escribes",
+      "t": 21.24
+    },
+    {
+      "w": "el",
+      "t": 21.8
+    },
+    {
+      "w": "tema",
+      "t": 21.98
+    },
+    {
+      "w": "o",
+      "t": 22.18
+    },
+    {
+      "w": "pegas",
+      "t": 22.36
+    },
+    {
+      "w": "el",
+      "t": 22.64
+    },
+    {
+      "w": "guion.",
+      "t": 22.76
+    },
+    {
+      "w": "FLUVO",
+      "t": 23.78
+    },
+    {
+      "w": "pone",
+      "t": 24.22
+    },
+    {
+      "w": "voz,",
+      "t": 24.48
+    },
+    {
+      "w": "subtítulos",
+      "t": 25.14
+    },
+    {
+      "w": "y",
+      "t": 25.66
+    },
+    {
+      "w": "animaciones.",
+      "t": 25.84
+    },
+    {
+      "w": "La",
+      "t": 27.24
+    },
+    {
+      "w": "música",
+      "t": 27.86
+    },
+    {
+      "w": "baja",
+      "t": 28.18
+    },
+    {
+      "w": "cuando",
+      "t": 28.48
+    },
+    {
+      "w": "habla",
+      "t": 28.68
+    },
+    {
+      "w": "la",
+      "t": 28.98
+    },
+    {
+      "w": "voz",
+      "t": 29.12
+    },
+    {
+      "w": "y",
+      "t": 29.3
+    },
+    {
+      "w": "los",
+      "t": 29.44
+    },
+    {
+      "w": "efectos",
+      "t": 29.58
+    },
+    {
+      "w": "marcan",
+      "t": 29.96
+    },
+    {
+      "w": "cada",
+      "t": 30.3
+    },
+    {
+      "w": "cambio.",
+      "t": 30.52
+    },
+    {
+      "w": "Se",
+      "t": 31.6
+    },
+    {
+      "w": "entiende",
+      "t": 31.9
+    },
+    {
+      "w": "bien",
+      "t": 32.18
+    },
+    {
+      "w": "en",
+      "t": 32.42
+    },
+    {
+      "w": "el",
+      "t": 32.6
+    },
+    {
+      "w": "celular.",
+      "t": 32.72
+    },
+    {
+      "w": "Revisa,",
+      "t": 34.22
+    },
+    {
+      "w": "ajusta",
+      "t": 35.24
+    },
+    {
+      "w": "y",
+      "t": 35.6
+    },
+    {
+      "w": "exporta.",
+      "t": 35.7
+    },
+    {
+      "w": "De",
+      "t": 37.08
+    },
+    {
+      "w": "idea",
+      "t": 37.2
+    },
+    {
+      "w": "a",
+      "t": 37.5
+    },
+    {
+      "w": "video,",
+      "t": 37.72
+    },
+    {
+      "w": "sin",
+      "t": 38.36
+    },
+    {
+      "w": "fricción.",
+      "t": 38.52
+    },
+    {
+      "w": "Prueba",
+      "t": 39.8
+    },
+    {
+      "w": "FLUVO.",
+      "t": 40.2
+    }
+  ],
+  "escenas": [
+    {
+      "desde": 0.0,
+      "hasta": 1.12,
+      "texto": "¿Tienes la idea,",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "verde",
+        "emojis": [
+          "💡",
+          "⏳",
+          "🎵",
+          "📱"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 1.12,
+      "hasta": 2.8,
+      "texto": "pero te frena la edición?",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "verde",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [
+          {
+            "emoji": "✨",
+            "texto": "FRENA"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 2.8,
+      "hasta": 4.54,
+      "texto": "No es falta de creatividad:",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "dorado",
+        "emojis": [
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍",
+          "⏳"
+        ],
+        "items": [
+          {
+            "emoji": "",
+            "texto": "FALTA"
+          },
+          {
+            "emoji": "",
+            "texto": "CREATIVIDAD"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 4.54,
+      "hasta": 5.67,
+      "texto": "es tiempo.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "neon",
+        "emojis": [
+          "⏳",
+          "💡",
+          "🎵",
+          "📱"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 5.67,
+      "hasta": 8.62,
+      "texto": "Escribir, grabar, cortar,",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [
+          {
+            "emoji": "🔹",
+            "texto": "Escribir"
+          },
+          {
+            "emoji": "🔹",
+            "texto": "grabar"
+          },
+          {
+            "emoji": "🔹",
+            "texto": "cortar"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 8.62,
+      "hasta": 10.82,
+      "texto": "subtitular y añadir efectos.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍",
+          "⏳"
+        ],
+        "items": [
+          {
+            "emoji": "💡",
+            "texto": "SUBTITULAR"
+          },
+          {
+            "emoji": "🎯",
+            "texto": "AÑADIR"
+          },
+          {
+            "emoji": "🔎",
+            "texto": "EFECTOS"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 10.82,
+      "hasta": 12.59,
+      "texto": "Así se van las horas.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "dorado",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 12.59,
+      "hasta": 16.24,
+      "texto": "FLUVO es un editor automático de video vertical.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "💡"
+        ],
+        "items": [
+          {
+            "emoji": "💡",
+            "texto": "FLUVO"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 16.24,
+      "hasta": 18.06,
+      "texto": "Convierte un tema o guion en un video",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "🎯",
+          "💡",
+          "🔎",
+          "🧩"
+        ],
+        "items": [
+          {
+            "emoji": "🎯",
+            "texto": "TEMA"
+          },
+          {
+            "emoji": "💡",
+            "texto": "CONVIERTE"
+          },
+          {
+            "emoji": "🔎",
+            "texto": "GUION"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 18.06,
+      "hasta": 19.32,
+      "texto": "listo para Reels,",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "frio",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 19.32,
+      "hasta": 20.65,
+      "texto": "TikTok y Shorts.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "dorado",
+        "emojis": [
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍",
+          "⏳"
+        ],
+        "items": [
+          {
+            "emoji": "",
+            "texto": "TIKTOK"
+          },
+          {
+            "emoji": "",
+            "texto": "SHORTS"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 20.65,
+      "hasta": 23.68,
+      "texto": "Escribes el tema o pegas el guion.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "neon",
+        "emojis": [
+          "✨"
+        ],
+        "items": [
+          {
+            "emoji": "✨",
+            "texto": "ESCRIBES"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 23.68,
+      "hasta": 25.14,
+      "texto": "FLUVO pone voz,",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "frio",
+        "emojis": [
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍",
+          "⏳"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 25.14,
+      "hasta": 26.8,
+      "texto": "subtítulos y animaciones.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [
+          {
+            "emoji": "✨",
+            "texto": "SUBTÍTULOS"
+          },
+          {
+            "emoji": "💡",
+            "texto": "ANIMACIONES"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 26.8,
+      "hasta": 28.48,
+      "texto": "La música baja",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "dorado",
+        "emojis": [
+          "🎵",
+          "💡",
+          "⏳",
+          "📱"
+        ],
+        "items": [
+          {
+            "emoji": "",
+            "texto": "MÚSICA"
+          },
+          {
+            "emoji": "",
+            "texto": "BAJA"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 28.48,
+      "hasta": 30.3,
+      "texto": "cuando habla la voz y los efectos marcan",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "neon",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 30.3,
+      "hasta": 31.5,
+      "texto": "cada cambio.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍",
+          "⏳"
+        ],
+        "items": [
+          {
+            "emoji": "💡",
+            "texto": "CADA"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 31.5,
+      "hasta": 33.65,
+      "texto": "Se entiende bien en el celular.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "📱",
+          "💡",
+          "⏳",
+          "🎵"
+        ],
+        "items": [
+          {
+            "emoji": "📱",
+            "texto": "ENTIENDE"
+          },
+          {
+            "emoji": "💡",
+            "texto": "BIEN"
+          },
+          {
+            "emoji": "⏳",
+            "texto": "CELULAR"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 33.65,
+      "hasta": 36.98,
+      "texto": "Revisa, ajusta y exporta.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "dorado",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [
+          {
+            "emoji": "🔹",
+            "texto": "Revisa"
+          },
+          {
+            "emoji": "🔹",
+            "texto": "ajusta"
+          },
+          {
+            "emoji": "🔹",
+            "texto": "exporta"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 36.98,
+      "hasta": 38.36,
+      "texto": "De idea a video,",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "neon",
+        "emojis": [],
+        "items": [
+          {
+            "emoji": "",
+            "texto": "IDEA"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 38.36,
+      "hasta": 39.7,
+      "texto": "sin fricción.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "presentador",
+        "tono": "frio",
+        "emojis": [
+          "✨",
+          "💡",
+          "🎯",
+          "🔎",
+          "🧩",
+          "🌍"
+        ],
+        "items": [],
+        "dato": "",
+        "unidad": ""
+      }
+    },
+    {
+      "desde": 39.7,
+      "hasta": 41.3,
+      "texto": "Prueba FLUVO.",
+      "visual": {
+        "tipo": "bloques",
+        "escena": "cartel",
+        "tono": "frio",
+        "emojis": [
+          "💡"
+        ],
+        "items": [
+          {
+            "emoji": "💡",
+            "texto": "PRUEBA"
+          }
+        ],
+        "dato": "",
+        "unidad": ""
+      }
+    }
+  ],
+  "motor": "bloques",
+  "version": 1
+}

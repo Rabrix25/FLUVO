@@ -34,8 +34,8 @@ def config() -> dict:
     prov = os.environ.get("FLUVO_LLM", "ollama").strip().lower()
     if prov not in ("ollama", "openai"):
         prov = "ollama"
-    modelo = (os.environ.get("FLUVO_LLM_MODELO") or os.environ.get("FLUVO_LLM_MODEL")
-              or modelo_por_defecto(prov))
+    # FLUVO_LLM_PROVIDER / FLUVO_LLM_MODEL son solo del Motor 2 (narrador/proveedores.py)
+    modelo = os.environ.get("FLUVO_LLM_MODELO") or modelo_por_defecto(prov)
     return {
         "proveedor": prov,
         "modelo": modelo,

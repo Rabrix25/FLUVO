@@ -1562,7 +1562,7 @@
             <summary>¿Qué motor de voz utiliza?
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
-            <div class="ans">Usa el motor Exp1 por defecto, con soporte para el modo clásico desde la configuración.</div>
+            <div class="ans">Usa el motor Educativo por defecto. En el estudio puedes elegir otro: Vector2D o BlockAnimation (experimentales), o Classic.</div>
           </details>
           <details class="glass">
             <summary>¿Qué formato de video genera?
@@ -1641,7 +1641,8 @@
           <span class="header-status" id="headerStatus" role="status" aria-live="polite">Studio local</span>
           <button class="btn-ghost" id="btnLimpiar" type="button" hidden>Limpiar</button>
         </div>
-        <label class="switch"><input type="checkbox" id="chkRender" checked /><span class="track" aria-hidden="true"></span><span>Renderizar MP4 con Remotion</span></label>
+        <select id="selMotorVideo" aria-label="Motor de video" title="Motor de video"></select>
+        <select id="selVariante" aria-label="Estilo visual" title="Estilo visual" hidden></select>
         <select id="selMotorVoz" aria-label="Motor de voz" title="Motor de voz"></select>
         <select id="selVoz" aria-label="Voz IA" title="Voz IA"></select>
         <select id="selLLM" aria-label="Proveedor del guion" title="Proveedor del guion"></select>
@@ -1649,7 +1650,6 @@
         <select id="selPerfilVoz" aria-label="Perfil de voz" title="Perfil de locución"></select>
         <input id="inpRate" class="opt-input opt-num" type="number" min="-30" max="30" step="1" placeholder="Velocidad %" aria-label="Velocidad de voz (Edge)" title="Velocidad Edge (%) de -30 a 30" />
         <input id="inpPitch" class="opt-input opt-num" type="number" min="-20" max="20" step="1" placeholder="Tono Hz" aria-label="Tono de voz (Edge)" title="Tono Edge (Hz) de -20 a 20" />
-        <span class="hint" id="jobHint">Enter para crear · Shift+Enter para otra línea</span>
       </div>
       <div class="config-alert" id="configAlert" role="alert" hidden></div>
       <div class="progress-wrap" id="progressWrap" hidden>
@@ -1721,6 +1721,8 @@
     const temaInput = document.getElementById("temaInput");
     const btnEnviar = document.getElementById("btnEnviar");
     const chkRender = document.getElementById("chkRender");
+    const selMotorVideo = document.getElementById("selMotorVideo");
+    const selVariante = document.getElementById("selVariante");
     const selMotorVoz = document.getElementById("selMotorVoz");
     const selVoz = document.getElementById("selVoz");
     const selLLM = document.getElementById("selLLM");
@@ -1751,7 +1753,7 @@
     function actualizarAvisoProveedor() {
       if (!CONFIG) return;
       const prov = selLLM.value || "ollama";
-      if (prov === "openai" && !CONFIG.llm.openai_listo) {
+      if (prov === "openai" && !CONFIG.llm.openai_listo && !selLLM.hidden) {
         mostrarAvisoConfig("API OpenAI-compatible no está configurada: añade FLUVO_LLM_API_KEY a tu archivo .env y reinicia el servidor, o vuelve a elegir Ollama (local).");
         return;
       }
@@ -1812,6 +1814,15 @@
         const r = await fetch("/api/config");
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         CONFIG = await r.json();
+        selMotorVideo.innerHTML = "";
+        (CONFIG.motores || []).forEach((m) => {
+          const o = h("option", "", `Motor: ${m.nombre}${m.estado === "experimental" ? " (experimental)" : ""}`);
+          o.value = m.id;
+          o.title = m.descripcion;
+          selMotorVideo.appendChild(o);
+        });
+        selMotorVideo.value = CONFIG.motor;
+        pintarMotorVideo();
         selMotorVoz.innerHTML = "";
         CONFIG.tts.motores.forEach((m) => {
           const o = h("option", "", `${m.nombre}${m.disponible ? "" : " (no disponible)"}`);
@@ -1850,6 +1861,30 @@
       }
     }
 
+    // Los motores autónomos (BlockAnimation, Vector2D) traen su propio LLM y todavía no aceptan voz propia
+    const PLACEHOLDER_TEMA = temaInput.placeholder;
+    function pintarMotorVideo() {
+      const motor = (CONFIG?.motores || []).find((m) => m.id === selMotorVideo.value);
+      const auto = !!motor?.autonomo;
+      const variantes = motor?.variantes || [];
+      selVariante.innerHTML = "";
+      variantes.forEach((v) => {
+        const o = h("option", "", `Estilo: ${v.nombre}`);
+        o.value = v.id;
+        selVariante.appendChild(o);
+      });
+      selVariante.hidden = !variantes.length;
+      selLLM.hidden = auto;
+      inpModeloLLM.hidden = auto;
+      const propia = document.querySelector('input[name="modoVoz"][value="propia"]');
+      propia.disabled = auto;
+      propia.closest("label").style.opacity = auto ? "0.4" : "";
+      propia.closest("label").title = auto ? "Este motor solo admite voz IA por ahora" : "";
+      if (auto) document.querySelector('input[name="modoVoz"][value="ia"]').checked = true;
+      temaInput.placeholder = auto ? "Escribe un tema o una premisa: ¿qué pasaría si…?" : PLACEHOLDER_TEMA;
+      actualizarAvisoProveedor();
+    }
+    selMotorVideo.addEventListener("change", pintarMotorVideo);
     selMotorVoz.addEventListener("change", pintarVoces);
     selPerfilVoz.addEventListener("change", aplicarPerfilVoz);
     selLLM.addEventListener("change", () => {
@@ -2437,6 +2472,8 @@
             tema,
             incluir_render: incluirRender,
             modo_voz: modoVoz,
+            motor_video: opts.motorVideo,
+            variante: opts.variante,
             motor_voz: opts.motorVoz,
             voz_ia: opts.vozIA,
             tts_perfil: opts.perfilVoz || "",
@@ -2517,6 +2554,8 @@
         return Number.isFinite(n) ? Math.round(n) : null;
       };
       const opts = {
+        motorVideo: selMotorVideo.value || "",
+        variante: selVariante.value || "",
         motorVoz: selMotorVoz.value || CONFIG?.tts?.motor || "edge",
         vozIA: selVoz.disabled ? "" : selVoz.value,
         perfilVoz: selPerfilVoz.value || "",

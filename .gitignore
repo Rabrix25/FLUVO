@@ -21,12 +21,18 @@ __pycache__/
 renders/
 public/assets/*.wav
 public/assets/*.mp3
+public/assets/*.m4a
 public/assets/media/
 voz_local/*.wav
+voz_local/*.mp3
+voz_local/raw_*
 voz_local/pruebas/
 *.bak
 *.tmp
 *.log
+Claude outputs/
+hf_prueba/.hyperframes/preview/
+hf_prueba/.thumbnails/
 
 # Archivos del sistema y configuracion local del editor
 Thumbs.db
@@ -34,3 +40,9 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Renders, medios y pruebas sueltas en cualquier carpeta
+*.mp4
+*.webm
+informe.md
+.venv*/

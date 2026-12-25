@@ -1,0 +1,19 @@
+{
+  "escenas": {
+    "presentador": "Personaje que habla junto a un cubo con el emoji de la idea",
+    "cartel": "Letrero grande con 1 a 4 palabras o ítems de la frase",
+    "cifra": "Torres que crecen y un letrero con el número",
+    "duelo": "Dos personajes frente a frente, uno por cada opción"
+  },
+  "desdeExp1": {
+    "tarjeta": "cartel",
+    "iconos": "cartel",
+    "lista": "cartel",
+    "titulo_cinetico": "cartel",
+    "linea_tiempo": "cartel",
+    "numero": "cifra",
+    "profundidad": "cifra",
+    "versus": "duelo"
+  },
+  "porDefecto": "presentador"
+}

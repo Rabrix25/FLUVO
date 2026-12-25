@@ -1,0 +1,10 @@
+{
+  "name": "fluvo-prueba-3d",
+  "private": true,
+  "description": "Fase 3a: mide three.js en este PC sin tocar las dependencias de FLUVO",
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/three": "4.0.550",
+    "three": "0.188.0"
+  }
+}

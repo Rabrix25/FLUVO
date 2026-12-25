@@ -1,0 +1,642 @@
+{
+ "premisa": "¿Qué pasaría si las palomas exigieran impuestos en pan de bono y montaran un puesto de control en cada semáforo?",
+ "autor": "ejemplo escrito por Claude, no por Gemini",
+ "biblia": {
+  "titulo": "Peaje de palomas",
+  "tono": "Comedia burocrática absurda",
+  "regla_principal": "Nadie cruza un semáforo sin pagarle a las palomas un pan de bono.",
+  "reglas_mundo": [
+   "Cada vez que pagas, el siguiente semáforo cobra el doble.",
+   "Las palomas nunca se comen el impuesto: lo decomisan y se lo llevan volando."
+  ],
+  "elenco": [
+   {
+    "id": "nico",
+    "nombre": "Nico",
+    "rol": "Oficinista que llega tarde",
+    "especie": "humano",
+    "apariencia": "Joven de pelo rizado, camisa violeta, corbata torcida y mochila naranja",
+    "gesto_tipico": "Se agarra la cabeza",
+    "color_piel": "#d9a27a",
+    "peinado": "rizado",
+    "color_pelo": "#2b1b17",
+    "color_ropa_superior": "#8b5cf6",
+    "color_ropa_inferior": "#2c2f56",
+    "accesorios": [
+     "corbata",
+     "mochila"
+    ]
+   },
+   {
+    "id": "capitana",
+    "nombre": "Capitana Plumas",
+    "rol": "Jefa del puesto de control",
+    "especie": "paloma",
+    "apariencia": "Paloma gris robusta con gorra oficial y chaleco reflectivo",
+    "gesto_tipico": "Levanta un ala para ordenar alto",
+    "color_piel": "#8f9bb3",
+    "peinado": "calvo",
+    "color_pelo": "#333333",
+    "color_ropa_superior": "#1f2f5c",
+    "color_ropa_inferior": "#1f2f5c",
+    "accesorios": [
+     "gorra_oficial",
+     "chaleco"
+    ]
+   },
+   {
+    "id": "agentes",
+    "nombre": "Agentes",
+    "rol": "Escuadrón",
+    "especie": "paloma",
+    "apariencia": "Palomas flacas con gorra",
+    "gesto_tipico": "Cabecean a la vez",
+    "color_piel": "#a7b0c4",
+    "peinado": "calvo",
+    "color_pelo": "#333333",
+    "color_ropa_superior": "#e63946",
+    "color_ropa_inferior": "#1f2f5c",
+    "accesorios": [
+     "gorra"
+    ]
+   }
+  ],
+  "lugares": [
+   {
+    "id": "cruce",
+    "base": "cruce",
+    "descripcion": "Cruce peatonal con semáforos en rojo"
+   },
+   {
+    "id": "azotea",
+    "base": "azotea",
+    "descripcion": "Azotea donde las palomas guardan lo decomisado"
+   },
+   {
+    "id": "panaderia",
+    "base": "local",
+    "descripcion": "Panadería con un ala blanca en el letrero"
+   }
+  ],
+  "escalada": [
+   "Un pan",
+   "Dos",
+   "Cuatro",
+   "Una montaña"
+  ],
+  "siembra": {
+   "que": "El saco de pan de Nico lleva un ala blanca estampada",
+   "objeto": "saco",
+   "como_se_ve": "El saco con el ala está a su lado desde la primera toma"
+  },
+  "giro_final": "La panadería que le vende el pan a Nico es de las palomas: le revenden su propio impuesto.",
+  "por_que_no_contradice": "Siguen cobrando un pan por cruce y nunca se lo comen: lo revenden."
+ },
+ "tomas": [
+  {
+   "funcion": "gancho",
+   "narracion": "Una paloma te pide papeles.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Levanta el ala: alto",
+     "pose": "detener",
+     "expresion": "enfado",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    },
+    {
+     "id": "nico",
+     "accion": "Frena en seco",
+     "pose": "asustado",
+     "expresion": "sorpresa",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "saco",
+     "nombre": "saco",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "izquierda",
+     "receta": []
+    }
+   ],
+   "plano": "medio",
+   "camara": "temblor",
+   "efecto": "impacto",
+   "siembra": true,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "regla",
+   "narracion": "¿Quieres cruzar? Un pan de bono.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Extiende el ala",
+     "pose": "hablar",
+     "expresion": "picaro",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "letrero",
+     "nombre": "letrero",
+     "texto": "1 PAN",
+     "cantidad": 1,
+     "posicion": "izquierda",
+     "receta": []
+    }
+   ],
+   "plano": "primer_plano",
+   "camara": "acercar",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "gag",
+   "narracion": "Nico paga.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Entrega el pan",
+     "pose": "cargar",
+     "expresion": "cansancio",
+     "sostiene": "pan_de_bono",
+     "cantidad": 1
+    },
+    {
+     "id": "capitana",
+     "accion": "Anota en la libreta",
+     "pose": "escribir",
+     "expresion": "neutral",
+     "sostiene": "libreta",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "barrera",
+     "nombre": "barrera",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "fondo",
+     "receta": []
+    },
+    {
+     "tipo": "saco",
+     "nombre": "saco",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "izquierda",
+     "receta": []
+    }
+   ],
+   "plano": "medio",
+   "camara": "fija",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "escalada",
+   "narracion": "Siguiente semáforo: dos panes.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "agentes",
+     "accion": "Bloquean el paso",
+     "pose": "detener",
+     "expresion": "enfado",
+     "sostiene": "ninguno",
+     "cantidad": 7
+    },
+    {
+     "id": "nico",
+     "accion": "Suplica",
+     "pose": "suplicar",
+     "expresion": "miedo",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "letrero",
+     "nombre": "letrero",
+     "texto": "2 PANES",
+     "cantidad": 1,
+     "posicion": "derecha",
+     "receta": []
+    }
+   ],
+   "plano": "general",
+   "camara": "paneo",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "escalada",
+   "narracion": "Siguiente: cuatro.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Grita al cielo",
+     "pose": "asustado",
+     "expresion": "miedo",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [],
+   "plano": "primer_plano",
+   "camara": "acercar",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "gag",
+   "narracion": "Hay fila, recibo y sello.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Sella el recibo",
+     "pose": "escribir",
+     "expresion": "neutral",
+     "sostiene": "sello",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "mesa",
+     "nombre": "mesa",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "delante",
+     "receta": []
+    },
+    {
+     "tipo": "libreta",
+     "nombre": "libreta",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "delante",
+     "receta": []
+    }
+   ],
+   "plano": "detalle",
+   "camara": "acercar",
+   "efecto": "chispas",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "consecuencia",
+   "narracion": "El tráfico no se mueve.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "agentes",
+     "accion": "Patrullan sobre la cebra",
+     "pose": "caminar",
+     "expresion": "enfado",
+     "sostiene": "ninguno",
+     "cantidad": 13
+    },
+    {
+     "id": "nico",
+     "accion": "Cruza los brazos",
+     "pose": "quieto",
+     "expresion": "cansancio",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "cono",
+     "nombre": "cono",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "izquierda",
+     "receta": []
+    },
+    {
+     "tipo": "cono",
+     "nombre": "cono",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "derecha",
+     "receta": []
+    }
+   ],
+   "plano": "cenital",
+   "camara": "alejar",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "consecuencia",
+   "narracion": "Nadie las ve comer.",
+   "lugar": "cruce",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Despega con el pan",
+     "pose": "volar",
+     "expresion": "picaro",
+     "sostiene": "pan_de_bono",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [],
+   "plano": "contrapicado",
+   "camara": "seguimiento",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "crisis",
+   "narracion": "Nico las sigue a la azotea.",
+   "lugar": "azotea",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Se asoma jadeando",
+     "pose": "correr",
+     "expresion": "enfado",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "maceta",
+     "nombre": "maceta",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "izquierda",
+     "receta": []
+    }
+   ],
+   "plano": "medio",
+   "camara": "seguimiento",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "crisis",
+   "narracion": "Montañas de pan. Intactas.",
+   "lugar": "azotea",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Se queda helado",
+     "pose": "asustado",
+     "expresion": "sorpresa",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "montana_de_pan",
+     "nombre": "montana_de_pan",
+     "texto": "",
+     "cantidad": 300,
+     "posicion": "fondo",
+     "receta": []
+    },
+    {
+     "tipo": "montana_de_pan",
+     "nombre": "montana_de_pan",
+     "texto": "",
+     "cantidad": 120,
+     "posicion": "derecha",
+     "receta": []
+    }
+   ],
+   "plano": "general",
+   "camara": "alejar",
+   "efecto": "brillo",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "gag",
+   "narracion": "Las pesan. Las empacan.",
+   "lugar": "azotea",
+   "personajes": [
+    {
+     "id": "agentes",
+     "accion": "Pesan panes",
+     "pose": "cargar",
+     "expresion": "neutral",
+     "sostiene": "pan_de_bono",
+     "cantidad": 3
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "otro",
+     "nombre": "balanza de dos platos",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "derecha",
+     "receta": [
+      {
+       "forma": "caja",
+       "x": 0,
+       "y": 0.1,
+       "z": 0,
+       "ancho": 3,
+       "alto": 0.2,
+       "fondo": 2,
+       "color": "#7a4b2a"
+      },
+      {
+       "forma": "cilindro",
+       "x": 0,
+       "y": 1.2,
+       "z": 0,
+       "ancho": 0.25,
+       "alto": 2.2,
+       "fondo": 0.25,
+       "color": "#ffd23f"
+      },
+      {
+       "forma": "caja",
+       "x": 0,
+       "y": 2.3,
+       "z": 0,
+       "ancho": 2.8,
+       "alto": 0.15,
+       "fondo": 0.3,
+       "color": "#ffd23f"
+      },
+      {
+       "forma": "cono",
+       "x": -1.2,
+       "y": 1.5,
+       "z": 0,
+       "ancho": 1,
+       "alto": 0.5,
+       "fondo": 1,
+       "color": "#c4c9d4"
+      },
+      {
+       "forma": "cono",
+       "x": 1.2,
+       "y": 1.1,
+       "z": 0,
+       "ancho": 1,
+       "alto": 0.5,
+       "fondo": 1,
+       "color": "#c4c9d4"
+      }
+     ]
+    }
+   ],
+   "plano": "medio",
+   "camara": "paneo",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "giro",
+   "narracion": "En sacos con un ala blanca.",
+   "lugar": "azotea",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Mira el saco",
+     "pose": "quieto",
+     "expresion": "sorpresa",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "saco",
+     "nombre": "saco",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "delante",
+     "receta": []
+    }
+   ],
+   "plano": "detalle",
+   "camara": "acercar",
+   "efecto": "brillo",
+   "siembra": false,
+   "paga_siembra": true
+  },
+  {
+   "funcion": "giro",
+   "narracion": "La panadería es de ellas.",
+   "lugar": "panaderia",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Atiende el mostrador",
+     "pose": "saludar",
+     "expresion": "feliz",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    },
+    {
+     "id": "nico",
+     "accion": "Señala el letrero",
+     "pose": "senalar",
+     "expresion": "sorpresa",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [],
+   "plano": "general",
+   "camara": "alejar",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": true
+  },
+  {
+   "funcion": "remate",
+   "narracion": "Te venden tu propio impuesto.",
+   "lugar": "panaderia",
+   "personajes": [
+    {
+     "id": "nico",
+     "accion": "Recibe otro pan",
+     "pose": "cargar",
+     "expresion": "cansancio",
+     "sostiene": "pan_de_bono",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [],
+   "plano": "primer_plano",
+   "camara": "acercar",
+   "efecto": "ninguno",
+   "siembra": false,
+   "paga_siembra": false
+  },
+  {
+   "funcion": "remate",
+   "narracion": "Y sí: cobran la salida.",
+   "lugar": "panaderia",
+   "personajes": [
+    {
+     "id": "capitana",
+     "accion": "Bloquea la puerta",
+     "pose": "detener",
+     "expresion": "picaro",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    },
+    {
+     "id": "nico",
+     "accion": "Se desploma",
+     "pose": "suplicar",
+     "expresion": "cansancio",
+     "sostiene": "ninguno",
+     "cantidad": 1
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "barrera",
+     "nombre": "barrera",
+     "texto": "",
+     "cantidad": 1,
+     "posicion": "delante",
+     "receta": []
+    }
+   ],
+   "plano": "medio",
+   "camara": "temblor",
+   "efecto": "impacto",
+   "siembra": false,
+   "paga_siembra": false
+  }
+ ]
+}

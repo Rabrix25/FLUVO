@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,6 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent
 VOZ_DIR = BASE_DIR / "voz_local"
 sys.path.insert(0, str(VOZ_DIR))
 import llm_cliente  # noqa: E402
+import motores_video  # noqa: E402
 import motores_voz  # noqa: E402
 llm_cliente.cargar_env()
 
@@ -26,6 +28,8 @@ GUION_PATH = BASE_DIR / "public" / "guion.json"
 OUT_DIR = BASE_DIR / "out"
 RENDERS_DIR = BASE_DIR / "renders"
 UI_PATH = BASE_DIR / "fluvo_ui.html"
+
+LIMITE_AUTONOMO = 30 * 60  # segundos; un proceso colgado no debe bloquear la cola
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\[\d{1,3}m")
 
@@ -46,6 +50,8 @@ class JobState:
     tema: str
     incluir_render: bool = True
     modo_voz: str = "ia"  # "ia" | "propia"
+    motor_video: str = motores_video.POR_DEFECTO
+    variante: str = ""  # estilo del motor, si tiene varios
     motor_voz: str = "chatterbox"
     voz_ia: str = ""
     tts_perfil: str = ""
@@ -72,6 +78,8 @@ class CreateJobRequest(BaseModel):
     tema: str
     incluir_render: bool = True
     modo_voz: str = "ia"
+    motor_video: str = ""  # vacío = FLUVO_MOTOR o exp1
+    variante: str = ""  # vacío = la primera del motor
     motor_voz: str = ""
     voz_ia: str = ""
     tts_perfil: str = ""
@@ -143,6 +151,37 @@ def run_cmd(args: list[str], cwd: Path = BASE_DIR, env_extra: dict[str, str] | N
     )
     salida = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
     return proc.returncode, limpiar_ansi(salida)
+
+
+def matar_arbol(proc: subprocess.Popen) -> None:
+    """Cierra el proceso y sus hijos (node, navegador, ffmpeg)."""
+    if proc.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        proc.kill()
+
+
+def run_por_lineas(args: list[str], env_extra: dict[str, str], al_leer, limite: float) -> tuple[int, str]:
+    """Como run_cmd, pero entrega cada línea a `al_leer` mientras el proceso trabaja y lo corta tras `limite`."""
+    env = {**os.environ, **env_extra, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "NO_COLOR": "1"}
+    proc = subprocess.Popen(args, cwd=str(BASE_DIR), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, encoding="utf-8", errors="replace")
+    vencido = threading.Event()
+    reloj = threading.Timer(limite, lambda: (vencido.set(), matar_arbol(proc)))
+    reloj.start()
+    lineas: list[str] = []
+    try:
+        for linea in proc.stdout:
+            if not al_leer(linea.rstrip()):
+                lineas.append(linea)
+        codigo = proc.wait()
+    finally:
+        reloj.cancel()
+    if vencido.is_set():
+        return 1, f"Error: se superó el límite de {limite / 60:.0f} minutos y se canceló."
+    return codigo, limpiar_ansi("".join(lineas))
 
 
 def leer_resumen_guion() -> dict[str, Any]:
@@ -230,31 +269,6 @@ def localizar_video_final() -> Path | None:
     return candidatos[0]
 
 
-def motor_seleccionado() -> str:
-    motor = os.environ.get("FLUVO_MOTOR", "exp1").strip().lower()
-    return "clasico" if motor == "clasico" else "exp1"
-
-
-def validar_salida_exp1() -> None:
-    ruta_json = BASE_DIR / "public" / "exp1.json"
-    if not ruta_json.is_file():
-        raise RuntimeError("No se generó public/exp1.json.")
-    try:
-        data = json.loads(ruta_json.read_text(encoding="utf-8-sig"))
-    except Exception as exc:
-        raise RuntimeError(f"public/exp1.json no es un JSON válido: {exc}") from exc
-    escenas = data.get("escenas")
-    if not isinstance(escenas, list) or not escenas:
-        raise RuntimeError("public/exp1.json no contiene escenas.")
-    audio_rel = str(data.get("audio") or "").strip().replace("\\", "/").lstrip("/")
-    if not audio_rel:
-        raise RuntimeError("public/exp1.json no indica archivo de audio.")
-    public_dir = (BASE_DIR / "public").resolve()
-    audio_abs = (public_dir / audio_rel).resolve()
-    if public_dir not in audio_abs.parents or not audio_abs.is_file():
-        raise RuntimeError(f"Audio de Exp1 no encontrado en public/{audio_rel}")
-
-
 def normalizar_audio_voz(origen: Path) -> Path:
     VOZ_DIR.mkdir(parents=True, exist_ok=True)
     destino_wav = VOZ_DIR / "narracion_usuario.wav"
@@ -283,13 +297,53 @@ def normalizar_audio_voz(origen: Path) -> Path:
     return destino_mp3
 
 
+async def ejecutar_autonomo(job: JobState, motor: motores_video.MotorVideo, python_exe: str) -> None:
+    """Motores que hacen todo el video con su propio script. No usan guion.json ni los audios compartidos."""
+    bucle = asyncio.get_running_loop()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    salida_mp4 = OUT_DIR / f"fluvo_{job.job_id[:8]}.mp4"
+    trabajo = OUT_DIR / motor.id / job.job_id[:8]
+    job.etapa_actual, job.progreso = "guion", 5
+    await emitir(job, "etapa", f"Iniciando {motor.nombre}...", {"etapa": "guion"})
+
+    def al_leer(linea: str) -> bool:
+        if not linea.startswith("@@"):
+            return False
+        ev = json.loads(linea[2:])
+        job.etapa_actual, job.progreso = ev["etapa"], ev["progreso"]
+        asyncio.run_coroutine_threadsafe(
+            emitir(job, ev["tipo"], ev["mensaje"], {"etapa": ev["etapa"], **ev.get("extra", {})}), bucle
+        ).result()
+        return True
+
+    cmd = motores_video.comando_autonomo(motor, python_exe, job.tema, trabajo, salida_mp4, job.incluir_render, job.variante)
+    code, log = await asyncio.to_thread(run_por_lineas, cmd, entorno_job(job), al_leer, LIMITE_AUTONOMO)
+    if trabajo.is_dir():
+        (trabajo / "proceso.log").write_text(log, encoding="utf-8")
+    if code != 0:
+        raise RuntimeError(resumir_error(log, motor.nombre))
+    job.progreso, job.estado = 100, "completado"
+    if not job.incluir_render:
+        await emitir(job, "completado", "Guion y voz listos (render omitido).", {"etapa": "sync"})
+        return
+    if not salida_mp4.is_file():
+        raise RuntimeError(f"{motor.nombre} terminó sin crear {salida_mp4.name}.")
+    job.video_path = salida_mp4
+    job.video_url = f"/api/jobs/{job.job_id}/video"
+    await emitir(job, "completado", f"Video listo: out/{salida_mp4.name}", {"etapa": "render", "video_url": job.video_url})
+
+
 async def ejecutar_pipeline(job: JobState) -> None:
     async with render_lock:
         job.estado = "ejecutando"
         python_exe = sys.executable
-        motor = motor_seleccionado()
+        motor = motores_video.MOTORES[job.motor_video]
 
         try:
+            if motor.autonomo:
+                await ejecutar_autonomo(job, motor, python_exe)
+                return
+
             if job.modo_voz == "ia":
                 limpiar_voz_usuario_previa()
                 limpiar_audio_ia_previo()
@@ -355,10 +409,10 @@ async def ejecutar_pipeline(job: JobState) -> None:
                     {"etapa": "voz"},
                 )
 
-            # 3. Medios en Pixabay (solo motor clásico; Exp1 usa animaciones procedurales)
+            # 3. Medios en Pixabay (solo los motores que usan imágenes; el resto dibuja por código)
             job.etapa_actual = "media"
             job.progreso = 55
-            if motor == "clasico":
+            if motor.usa_medios:
                 await emitir(job, "etapa", "Descargando recursos visuales de Pixabay...", {"etapa": "media"})
 
                 code, log = await asyncio.to_thread(
@@ -372,7 +426,7 @@ async def ejecutar_pipeline(job: JobState) -> None:
             else:
                 await emitir(job, "etapa", "Preparando animaciones procedurales (sin descarga de medios)...", {"etapa": "media"})
                 job.progreso = 68
-                await emitir(job, "media_lista", "Medios omitidos: el motor Exp1 usa animaciones procedurales.", {"etapa": "media"})
+                await emitir(job, "media_lista", f"Medios omitidos: el motor {motor.nombre} usa animaciones procedurales.", {"etapa": "media"})
 
             # 4. Voz IA (solo cuando no se grabó voz propia)
             if job.modo_voz != "propia":
@@ -430,48 +484,22 @@ async def ejecutar_pipeline(job: JobState) -> None:
                 OUT_DIR.mkdir(parents=True, exist_ok=True)
                 salida_mp4 = OUT_DIR / f"fluvo_{job.job_id[:8]}.mp4"
                 npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
-                if motor == "exp1":
-                    await emitir(job, "etapa", "Preparando escenas animadas (Exp1)...", {"etapa": "render"})
+                if motor.constructor:
+                    await emitir(job, "etapa", f"Preparando escenas animadas ({motor.nombre})...", {"etapa": "render"})
                     code, log = await asyncio.to_thread(
-                        run_cmd, [python_exe, "voz_local/construir_exp1.py"], BASE_DIR, entorno_job(job)
+                        run_cmd, [python_exe, motor.constructor], BASE_DIR, entorno_job(job)
                     )
                     if code != 0:
-                        raise RuntimeError(resumir_error(log, "construir_exp1.py"))
-                    await emitir(job, "etapa", "Mezclando música de fondo y efectos de sonido...", {"etapa": "render"})
-                    code, log = await asyncio.to_thread(
-                        run_cmd, [python_exe, "voz_local/mezclar_audio.py"], BASE_DIR, entorno_job(job)
-                    )
-                    if code != 0:
-                        raise RuntimeError(resumir_error(log, "mezclar_audio.py"))
-                    validar_salida_exp1()
-                    comando_render = [
-                        npm_cmd,
-                        "exec",
-                        "--",
-                        "remotion",
-                        "render",
-                        "src/entry-exp1.ts",
-                        "Exp1",
-                        str(salida_mp4),
-                    ]
-                    mensaje_render = "Renderizando video animado con Remotion (Exp1)..."
-                else:
-                    await emitir(job, "etapa", "Mezclando música de fondo y efectos de sonido...", {"etapa": "render"})
-                    code, log = await asyncio.to_thread(
-                        run_cmd, [python_exe, "voz_local/mezclar_audio.py"], BASE_DIR, entorno_job(job)
-                    )
-                    if code != 0:
-                        raise RuntimeError(resumir_error(log, "mezclar_audio.py"))
-                    comando_render = [
-                        npm_cmd,
-                        "exec",
-                        "--",
-                        "remotion",
-                        "render",
-                        "VideoVerticalAutomatizado",
-                        str(salida_mp4),
-                    ]
-                    mensaje_render = "Renderizando video con Remotion..."
+                        raise RuntimeError(resumir_error(log, Path(motor.constructor).name))
+                await emitir(job, "etapa", "Mezclando música de fondo y efectos de sonido...", {"etapa": "render"})
+                code, log = await asyncio.to_thread(
+                    run_cmd, motores_video.comando_mezcla(motor, python_exe), BASE_DIR, entorno_job(job)
+                )
+                if code != 0:
+                    raise RuntimeError(resumir_error(log, "mezclar_audio.py"))
+                motores_video.validar_datos(motor)
+                comando_render = motores_video.comando_render(motor, npm_cmd, salida_mp4)
+                mensaje_render = f"Renderizando video con Remotion ({motor.nombre})..."
                 await emitir(job, "etapa", mensaje_render, {"etapa": "render"})
                 code, log = await asyncio.to_thread(run_cmd, comando_render)
                 if code != 0:
@@ -516,7 +544,8 @@ def obtener_config() -> dict[str, Any]:
     key_el = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     vid_el = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
     return {
-        "motor": motor_seleccionado(),
+        "motor": motores_video.por_defecto(),
+        "motores": motores_video.listar(),
         "llm": {
             "proveedor": cfg["proveedor"],
             "modelo": cfg["modelo"],
@@ -551,6 +580,22 @@ async def crear_job(req: CreateJobRequest) -> dict[str, str]:
     if not tema:
         raise HTTPException(status_code=400, detail="El tema no puede estar vacío.")
     modo_voz = req.modo_voz if req.modo_voz in ("ia", "propia") else "ia"
+    motor_video = req.motor_video.strip().lower() or motores_video.por_defecto()
+    if motor_video not in motores_video.MOTORES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Motor de video desconocido: {motor_video}. Usa: {', '.join(motores_video.MOTORES)}.",
+        )
+    variantes = [i for i, _ in motores_video.MOTORES[motor_video].variantes]
+    variante = req.variante.strip().lower() if variantes else ""
+    if variante and variante not in variantes:
+        raise HTTPException(status_code=400, detail=f"Estilo desconocido: {variante}. Usa: {', '.join(variantes)}.")
+    autonomo = bool(motores_video.MOTORES[motor_video].autonomo)
+    if autonomo and modo_voz == "propia":
+        raise HTTPException(
+            status_code=400,
+            detail=f"{motores_video.MOTORES[motor_video].nombre} aún no admite voz propia. Elige voz IA.",
+        )
     motor_voz = req.motor_voz if req.motor_voz in motores_voz.MOTORES else motores_voz.motor_por_defecto()
     cfg_llm = llm_cliente.config()
     llm_proveedor = req.llm_proveedor if req.llm_proveedor in ("ollama", "openai") else cfg_llm["proveedor"]
@@ -562,7 +607,7 @@ async def crear_job(req: CreateJobRequest) -> dict[str, str]:
     else:
         llm_modelo = llm_cliente.modelo_por_defecto(llm_proveedor)
     ok_llm, motivo_llm = llm_cliente.validar_proveedor(llm_proveedor, llm_modelo)
-    if not ok_llm:
+    if not ok_llm and not autonomo:  # los autónomos usan su propio LLM (narrador/proveedores.py)
         raise HTTPException(status_code=400, detail=motivo_llm)
 
     voz_ia = req.voz_ia.strip()
@@ -590,6 +635,8 @@ async def crear_job(req: CreateJobRequest) -> dict[str, str]:
         tema=tema,
         incluir_render=req.incluir_render,
         modo_voz=modo_voz,
+        motor_video=motor_video,
+        variante=variante,
         motor_voz=motor_voz,
         voz_ia=voz_ia,
         tts_perfil=perfil,

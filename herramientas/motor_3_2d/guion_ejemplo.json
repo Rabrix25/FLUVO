@@ -1,0 +1,391 @@
+{
+ "tema": "¿Por qué los gatos se frotan con sus dueños?",
+ "titulo": "¿Por qué se frota tu gato?",
+ "estilo": "editorial",
+ "puesta": "macro",
+ "personajes": [
+  {
+   "id": "michi",
+   "nombre": "Michi",
+   "especie": "gato",
+   "emoji": "",
+   "piel": "#e8924a",
+   "peinado": "corto",
+   "color_pelo": "#b8622a",
+   "barba": false,
+   "gafas": false,
+   "prenda": "sueter",
+   "color_prenda": "#e0405a",
+   "color_pantalon": "#34344f",
+   "color_zapatos": "#2a2233"
+  },
+  {
+   "id": "ana",
+   "nombre": "Ana",
+   "especie": "persona",
+   "emoji": "",
+   "piel": "#f0b48c",
+   "peinado": "mono",
+   "color_pelo": "#4a2a1c",
+   "barba": false,
+   "gafas": false,
+   "prenda": "sueter",
+   "color_prenda": "#3fa796",
+   "color_pantalon": "#3b3358",
+   "color_zapatos": "#2a2233"
+  }
+ ],
+ "escenas": [
+  {
+   "escenario": "sala",
+   "momento_dia": "atardecer",
+   "luz": "calida",
+   "transicion": "deslizar",
+   "props": [
+    {
+     "tipo": "planta",
+     "nombre": "planta",
+     "emoji": "",
+     "posicion": "izquierda"
+    }
+   ],
+   "momentos": [
+    {
+     "narracion": "Tu gato no te está haciendo cariño.",
+     "palabra_clave": "cariño.",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "frotar",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "icono",
+       "texto": "",
+       "iconos": [
+        "pregunta"
+       ],
+       "de": "ana",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "violeta",
+       "cuando": "gato"
+      }
+     ]
+    },
+    {
+     "narracion": "Tampoco pide comida cuando frota su cara contra tu pierna.",
+     "palabra_clave": "comida",
+     "plano": "general",
+     "encuadre": "tercio_izquierdo",
+     "movimiento": "paneo",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "sentado",
+       "expresion": "neutro",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "agachado",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "pensamiento",
+       "texto": "",
+       "iconos": [
+        "comida"
+       ],
+       "de": "michi",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "violeta",
+       "cuando": "comida"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "escenario": "abstracto",
+   "momento_dia": "noche",
+   "luz": "neutra",
+   "transicion": "circulo",
+   "props": [],
+   "momentos": [
+    {
+     "narracion": "Un gato tiene glándulas aromáticas escondidas en",
+     "palabra_clave": "glándulas",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "alejar",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "neutro",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "particulas",
+       "texto": "",
+       "iconos": [],
+       "de": "michi",
+       "zona": "mejilla",
+       "hacia": "",
+       "valor": 0,
+       "color": "amarillo",
+       "cuando": "aromaticas"
+      }
+     ]
+    },
+    {
+     "narracion": "las mejillas, el mentón y la frente.",
+     "palabra_clave": "mejillas,",
+     "plano": "detalle",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "neutro",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "resalte",
+       "texto": "Glándulas",
+       "iconos": [],
+       "de": "michi",
+       "zona": "mejilla",
+       "hacia": "",
+       "valor": 0,
+       "color": "coral",
+       "cuando": "mejillas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "escenario": "dormitorio",
+   "momento_dia": "atardecer",
+   "luz": "calida",
+   "transicion": "bandas",
+   "props": [
+    {
+     "tipo": "ovillo",
+     "nombre": "ovillo",
+     "emoji": "",
+     "posicion": "izquierda"
+    }
+   ],
+   "momentos": [
+    {
+     "narracion": "Al restregarse, deja en ti feromonas que tú no hueles",
+     "palabra_clave": "feromonas",
+     "plano": "primer_plano",
+     "encuadre": "tercio_izquierdo",
+     "movimiento": "paneo",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "frotar",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "agachado",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "rastro",
+       "texto": "",
+       "iconos": [],
+       "de": "michi",
+       "zona": "mejilla",
+       "hacia": "ana",
+       "valor": 0,
+       "color": "violeta",
+       "cuando": "feromonas"
+      }
+     ]
+    },
+    {
+     "narracion": "y que para él significan lugar seguro.",
+     "palabra_clave": "seguro",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "alejar",
+     "foco": "ana",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "frotar",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "aura",
+       "texto": "",
+       "iconos": [],
+       "de": "ana",
+       "zona": "pecho",
+       "hacia": "",
+       "valor": 0,
+       "color": "verde",
+       "cuando": "seguro"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "escenario": "parque",
+   "momento_dia": "atardecer",
+   "luz": "calida",
+   "transicion": "subir",
+   "props": [
+    {
+     "tipo": "banca",
+     "nombre": "banca",
+     "emoji": "",
+     "posicion": "derecha"
+    }
+   ],
+   "momentos": [
+    {
+     "narracion": "Así que cada vez que llegas a casa y se te acerca,",
+     "palabra_clave": "casa",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "seguir",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "caminar",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "caminar",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": []
+    },
+    {
+     "narracion": "te está poniendo su firma. ¿A quién ha marcado más el tuyo?",
+     "palabra_clave": "firma.",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "michi",
+     "personajes": [
+      {
+       "id": "michi",
+       "posicion": "centro",
+       "mira": "derecha",
+       "pose": "sentado",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      },
+      {
+       "id": "ana",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "agachado",
+       "expresion": "feliz",
+       "sostiene": "ninguno"
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "icono",
+       "texto": "",
+       "iconos": [
+        "corazon"
+       ],
+       "de": "michi",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "violeta",
+       "cuando": "firma"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cierre": {
+  "tipo": "pregunta",
+  "pantalla": "¿A quién ha marcado más tu gato?"
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "lugares": {
+    "cruce": ["semaforo", "cruce", "calle", "avenida", "peatonal", "esquina", "carretera", "acera"],
+    "azotea": ["azotea", "balcon", "terraza", "tejado", "cornisa"],
+    "local": ["panaderia", "tienda", "sala", "casa", "cocina", "oficina", "interior", "cuarto", "local", "aula"],
+    "plaza": ["plaza", "parque", "mercado", "pueblo", "jardin"]
+  },
+  "poses": {
+    "quieto": ["mira", "observa", "espera", "contempla"],
+    "hablar": ["habla", "dice", "explica", "grita", "ofrece", "muestra", "anuncia"],
+    "senalar": ["senala", "apunta", "indica"],
+    "detener": ["detiene", "bloquea", "alto", "frena", "impide", "resiste"],
+    "saludar": ["saluda", "despide"],
+    "caminar": ["camina", "avanza", "entra", "cruza", "patrulla", "marcha"],
+    "correr": ["corre", "huye", "escapa", "persigue", "salta"],
+    "celebrar": ["celebra", "festeja", "euforia", "levanta los brazos"],
+    "suplicar": ["suplica", "ruega", "implora", "arrodilla"],
+    "cargar": ["carga", "sostiene", "agarra", "atrapa", "entrega", "empuja", "arrastra", "apila", "abraza"],
+    "sentado": ["sentado", "sienta", "descansa"],
+    "asustado": ["asusta", "tiembla", "panico", "cubre", "retrocede", "grita de miedo"],
+    "escribir": ["escribe", "anota", "firma", "sella", "revisa", "cuenta"],
+    "comer": ["come", "muerde", "mastica", "picotea", "devora"],
+    "volar": ["vuela", "aterriza", "planea", "aletea"]
+  },
+  "objetos": {
+    "pan_de_bono": ["pan de bono", "pandebono", "pan", "panes", "rosca"],
+    "montana_de_pan": ["montana de pan", "pila de pan", "montana de panes", "torre de pan"],
+    "saco": ["saco", "bolsa", "costal", "talego"],
+    "semaforo": ["semaforo"],
+    "barrera": ["barrera", "talanquera", "valla", "reten"],
+    "cono": ["cono"],
+    "mesa": ["mesa", "escritorio", "mostrador", "puesto"],
+    "letrero": ["letrero", "cartel", "pancarta", "aviso", "senal"],
+    "libreta": ["libreta", "cuaderno", "recibo", "factura", "talonario", "papel"],
+    "sello": ["sello", "timbre"],
+    "megafono": ["megafono", "altavoz"],
+    "carro": ["carro", "auto", "taxi", "coche", "vehiculo"],
+    "billetes": ["billete", "billetes", "dinero", "dolares", "fajo"],
+    "telefono": ["telefono", "celular"],
+    "canasta": ["canasta", "cesta", "canasto"],
+    "caja": ["caja", "caja registradora", "paquete"],
+    "silla": ["silla", "sofa", "sillon", "banco"],
+    "maceta": ["maceta", "planta", "arbusto"],
+    "corona": ["corona"]
+  },
+  "accesorios": ["ninguno", "gorra", "gorra_oficial", "gafas", "corbata", "chaleco", "bufanda", "mochila", "delantal"],
+  "peinados": ["corto", "largo", "rizado", "mono", "calvo"],
+  "especies": ["humano", "paloma"],
+  "posiciones": ["izquierda", "derecha", "delante", "fondo"]
+}
