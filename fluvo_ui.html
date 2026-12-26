@@ -1643,6 +1643,7 @@
         </div>
         <select id="selMotorVideo" aria-label="Motor de video" title="Motor de video"></select>
         <select id="selVariante" aria-label="Estilo visual" title="Estilo visual" hidden></select>
+        <select id="selDuracion" aria-label="Duración del video" title="Duración del video" hidden></select>
         <select id="selMotorVoz" aria-label="Motor de voz" title="Motor de voz"></select>
         <select id="selVoz" aria-label="Voz IA" title="Voz IA"></select>
         <select id="selLLM" aria-label="Proveedor del guion" title="Proveedor del guion"></select>
@@ -1723,6 +1724,7 @@
     const chkRender = document.getElementById("chkRender");
     const selMotorVideo = document.getElementById("selMotorVideo");
     const selVariante = document.getElementById("selVariante");
+    const selDuracion = document.getElementById("selDuracion");
     const selMotorVoz = document.getElementById("selMotorVoz");
     const selVoz = document.getElementById("selVoz");
     const selLLM = document.getElementById("selLLM");
@@ -1866,14 +1868,16 @@
     function pintarMotorVideo() {
       const motor = (CONFIG?.motores || []).find((m) => m.id === selMotorVideo.value);
       const auto = !!motor?.autonomo;
-      const variantes = motor?.variantes || [];
-      selVariante.innerHTML = "";
-      variantes.forEach((v) => {
-        const o = h("option", "", `Estilo: ${v.nombre}`);
-        o.value = v.id;
-        selVariante.appendChild(o);
+      // opciones propias de cada motor: solo se ven si las tiene
+      [[selVariante, motor?.variantes, "Estilo"], [selDuracion, motor?.duraciones, "Duración"]].forEach(([sel, lista, titulo]) => {
+        sel.innerHTML = "";
+        (lista || []).forEach((v) => {
+          const o = h("option", "", `${titulo}: ${v.nombre}`);
+          o.value = v.id;
+          sel.appendChild(o);
+        });
+        sel.hidden = !lista?.length;
       });
-      selVariante.hidden = !variantes.length;
       selLLM.hidden = auto;
       inpModeloLLM.hidden = auto;
       const propia = document.querySelector('input[name="modoVoz"][value="propia"]');
@@ -2474,6 +2478,7 @@
             modo_voz: modoVoz,
             motor_video: opts.motorVideo,
             variante: opts.variante,
+            duracion: opts.duracion,
             motor_voz: opts.motorVoz,
             voz_ia: opts.vozIA,
             tts_perfil: opts.perfilVoz || "",
@@ -2556,6 +2561,7 @@
       const opts = {
         motorVideo: selMotorVideo.value || "",
         variante: selVariante.value || "",
+        duracion: selDuracion.value || "",
         motorVoz: selMotorVoz.value || CONFIG?.tts?.motor || "edge",
         vozIA: selVoz.disabled ? "" : selVoz.value,
         perfilVoz: selPerfilVoz.value || "",

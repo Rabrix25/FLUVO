@@ -7,6 +7,7 @@ export const COLOR_ICONO = {
   corazon: "#ff5d73", corazon_roto: "#ff5d73", pregunta: "#8b5cf6", exclamacion: "#ff8a3d", reloj: "#4a4470", calendario: "#ef5b5b", idea: "#f5b820", dinero: "#36a865", musica: "#8b5cf6", rayo: "#f5b820",
   nube: "#8fa3c4", gota: "#4aa8f0", estrella: "#f5b820", check: "#2fb866", equis: "#ef5b5b", cerebro: "#f08cb0", libro: "#4a7fe0", fuego: "#ff7a2f", casa: "#d9714a", telefono: "#3b3a5c", comida: "#e0913a", pesa: "#4a4470",
   luna: "#8b7cf6", sol: "#f5b820", engranaje: "#7b86a3", sube: "#2fb866", baja: "#ef5b5b", mensaje: "#4a7fe0", candado: "#d9a02e", trofeo: "#e8a820",
+  video: "#ef5b7a", play: "#7c5cf0", camara: "#4a4470", microfono: "#ef5b5b", campana: "#f5b820", usuario: "#4a7fe0", compartir: "#2fb866", chispas: "#f5b820", ojo: "#4a7fe0", grafica: "#7c5cf0", lupa: "#4a4470", escudo: "#2fb866",
 };
 const D = {
   corazon: (c) => <path d={CORAZON} fill={c} />,
@@ -37,6 +38,18 @@ const D = {
   sube: (c) => <><path d="M-38,26 L-12,2 L6,16 L34,-18" {...T(c, 11)} /><path d="M12,-24 H38 V2" {...T(c, 11)} /></>,
   baja: (c) => <><path d="M-38,-26 L-12,-2 L6,-16 L34,18" {...T(c, 11)} /><path d="M12,24 H38 V-2" {...T(c, 11)} /></>,
   mensaje: (c) => <><path d="M-40,-30 H40 V20 H-6 L-24,38 V20 H-40 Z" fill={c} strokeLinejoin="round" stroke={c} strokeWidth={6} />{[-18, 0, 18].map((x) => <circle key={x} cx={x} cy={-5} r={6} fill={c === "#ffffff" ? "#7c5cf0" : "#fff"} />)}</>,
+  video: (c) => <><rect x={-42} y={-28} width={60} height={56} rx={12} fill={c} /><path d="M22,-8 L42,-22 V22 L22,8 Z" fill={c} /></>,
+  play: (c) => <><circle r={40} fill={c} /><path d="M-12,-19 L22,0 L-12,19 Z" fill={c === "#ffffff" ? "#7c5cf0" : "#fff"} stroke={c === "#ffffff" ? "#7c5cf0" : "#fff"} strokeWidth={5} strokeLinejoin="round" /></>,
+  camara: (c) => <><path d="M-42,-18 H-20 L-12,-30 H12 L20,-18 H42 V30 H-42 Z" fill={c} stroke={c} strokeWidth={5} strokeLinejoin="round" /><circle cy={5} r={18} fill="#fff" /><circle cy={5} r={10} fill={c} /></>,
+  microfono: (c) => <><rect x={-14} y={-42} width={28} height={50} rx={14} fill={c} /><path d="M-26,-6 C-26,28 26,28 26,-6 M0,20 V38 M-14,38 H14" {...T("#4a4470", 7)} /></>,
+  campana: (c) => <><path d="M-30,20 C-20,8 -24,-34 0,-34 C24,-34 20,8 30,20 Z" fill={c} stroke={c} strokeWidth={6} strokeLinejoin="round" /><circle cy={32} r={8} fill={c} /></>,
+  usuario: (c) => <><circle cy={-18} r={19} fill={c} /><path d="M-36,38 C-36,0 36,0 36,38 Z" fill={c} /></>,
+  compartir: (c) => <path d="M-36,30 C-34,0 -14,-10 6,-10 V-32 L40,2 L6,34 V12 C-12,12 -26,18 -36,30 Z" fill={c} stroke={c} strokeWidth={4} strokeLinejoin="round" />,
+  chispas: (c) => <><path d="M-8,-36 C-4,-8 0,-4 26,2 C0,8 -4,12 -8,38 C-12,12 -16,8 -42,2 C-16,-4 -12,-8 -8,-36 Z" fill={c} /><path d="M28,-40 C30,-28 32,-26 44,-24 C32,-22 30,-20 28,-8 C26,-20 24,-22 12,-24 C24,-26 26,-28 28,-40 Z" fill={c} /></>,
+  ojo: (c) => <><path d="M-44,0 Q0,-44 44,0 Q0,44 -44,0 Z" fill="#fff" stroke={c} strokeWidth={8} strokeLinejoin="round" /><circle r={14} fill={c} /></>,
+  grafica: (c) => <>{[[-34, 24], [-12, 42], [10, 34], [32, 66]].map(([x, h]) => <rect key={x} x={x - 9} y={34 - h} width={17} height={h} rx={5} fill={c} />)}</>,
+  lupa: (c) => <><circle cx={-8} cy={-8} r={24} fill="#dff1ff" stroke={c} strokeWidth={9} /><path d="M12,12 L34,34" {...T(c, 13)} /></>,
+  escudo: (c) => <><path d="M0,-42 L36,-28 V0 C36,24 14,38 0,44 C-14,38 -36,24 -36,0 V-28 Z" fill={c} /><path d="M-15,0 L-4,12 L17,-12" {...T("#fff", 9)} /></>,
   candado: (c) => <><path d="M-18,-8 V-20 A18,18 0 0 1 18,-20 V-8" {...T("#7b86a3", 9)} /><rect x={-30} y={-8} width={60} height={46} rx={9} fill={c} /><circle cy={12} r={6} fill="#fff" /><path d="M0,14 V24" {...T("#fff", 6)} /></>,
   trofeo: (c) => <><path d="M-24,-36 H24 V-12 A24,24 0 0 1 -24,-12 Z" fill={c} /><path d="M-24,-28 H-40 C-40,-6 -28,-4 -22,-4 M24,-28 H40 C40,-6 28,-4 22,-4" {...T(c, 7)} /><path d="M0,10 V26" {...T(c, 9)} /><rect x={-20} y={26} width={40} height={11} rx={4} fill="#7b5a3a" /></>,
 };

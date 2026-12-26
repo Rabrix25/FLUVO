@@ -23,14 +23,69 @@ Video vertical 2D plano, dibujado en SVG. El estilo se elige en la página (`Est
 
 - **Puesta en escena:** 8 enfoques en `catalogo.json` → `puestas`. Al LLM solo se le ofrecen los 4 que llevan más tiempo sin usarse.
 - **Historial:** `out/vector2d/historial.json` guarda los últimos 12 videos. El prompt pide no repetir los 3 últimos; el código cambia colores de fondo, primera transición y pose final respecto al anterior.
-- **Dentro de un video:** transiciones distintas, al menos 3 planos, nunca dos momentos seguidos con el mismo plano y encuadre.
+- **Efectos con medida:** partículas, ondas, auras, corazones y destellos solo si la narración los nombra, o uno suelto cada siete momentos. Van detrás de los personajes, nunca sobre la cara.
+- **Acción:** si dos momentos seguidos repiten pose, el segundo cambia (`SEGUNDA` en `contrato.py`).
+- **Dentro de un video:** transiciones que no se repiten en seis escenas, al menos 3 planos, nunca dos momentos seguidos con el mismo plano y encuadre.
 - **Semilla:** cada video sale distinto. El informe la anota y `--semilla N` la repite. Borrar el historial es seguro.
 
 ## Retención
 
 - **Gancho:** 4 a 10 palabras, con golpe de cámara y subtítulo desde el primer fotograma. Las fórmulas gastadas («¿Alguna vez te has preguntado…?») se rechazan.
-- **Cierre:** conclusión o pregunta. Tras la última palabra quedan 2,2 s con la tarjeta final y la música bajando.
-- Un momento de más de 11 palabras se parte en dos planos.
+- **Cierre hablado:** la última frase la dice la voz y le habla a quien mira. `cierre.frase` debe coincidir con ella; si el LLM la deja fuera de la narración, se le pide corregirlo y, si insiste, el motor la añade a la voz. No hay tarjeta final.
+- **Cierre actuado:** el personaje acompaña la frase con un gesto (corazón, saludo, brazos abiertos, encogerse…) distinto al del video anterior. Quedan 1,3 s de gesto y música bajando.
+- `cierre.tipo`: `conclusion`, `reflexion`, `pregunta` o `invitacion`. Si el tema pide seguir, comentar o dar me gusta, es `invitacion`, sin fórmulas como «dale like» o «sígueme».
+- Un momento de más de 9 palabras se parte en dos planos.
+
+## Duración
+
+| `--duracion` | Total | Palabras | Escenas | Overlays | Desarrollo |
+|---|---|---|---|---|---|
+| `corto` o `20-30` | 20–30 s | ~70 | 2–3 | 0–1 | una idea con su ejemplo |
+| `medio` o `50-70` | 50–70 s | ~165 | 4–6 | 1–3 | contexto, 2 o 3 ideas y un giro |
+| `largo` o `90-120` | 90–120 s | ~295 | 6–9 | 3–5 | tres bloques, segundo gancho a la mitad, giro y síntesis |
+
+Se cumple en tres pasos: el prompt pide las palabras, `revisar()` rechaza un guion corto, largo o con frases repetidas (una corrección), y la voz de Edge se regraba algo más rápida o lenta si aún queda fuera. Si no basta, el informe lo dice. Los valores están en `DURACIONES` (`contrato.py`).
+
+## Diálogos
+
+- `momentos[].habla` = id de quien dice esa narración; vacío = voz en off. Pueden mezclarse.
+- `personajes[].voz` = `mujer` u `hombre`. Cada quien recibe una voz de Edge distinta (hay seis en español); también vale escribir el id de una voz concreta.
+- Los turnos se graban por separado, se igualan de volumen y se unen con una pausa corta.
+- Quien habla mueve la boca (cómico), acompaña con la cabeza y gesticula; quien escucha lo mira. El subtítulo lleva el nombre y el color de quien habla.
+- `entra: true` = llega por la puerta: se añade una si falta, se abre antes de que hable y camina hasta su sitio.
+- `insignia` (opcional, solo en guiones escritos a mano) = un icono en el pecho.
+- **Encuadre:** quien sale en cuadro sale entero; si no cabe, no sale. En un plano cercano queda solo el protagonista (y quien lo toca), y al cambiar quién sale se corta de plano en vez de deslizar la cámara.
+- **Cierre:** nadie acaba con un teléfono en la mano, el aro de luz no queda entre dos personas y, si ya hubo un corazón en la mano, no salen más.
+- Ejemplo completo: `guion_dialogo.json`. Con `--tema`, basta con pedir un diálogo; las frases entre comillas se respetan.
+
+## Informe: real o simulado
+
+`informe.md` abre con `Modo:` y se basa en el código que se ejecutó, no en lo configurado.
+
+- `ejecución real`: edge-tts (u otro motor de voz) y faster-whisper de verdad. Lista la voz usada en cada turno, su tiempo y cuántas palabras se sincronizaron.
+- `ejecución real con sincronía estimada`: la voz es real, pero Whisper no corrió.
+- `simulación local`: la voz la puso un sustituto. No aparece ninguna voz de producción.
+- `--exigir-real` se detiene antes del render si el modo no es `ejecución real`.
+- `--segundos 25-35` (solo con `--guion`) ajusta el ritmo de la voz para entrar en ese rango.
+
+## Overlays
+
+Ejemplos animados sobre la escena. Van en `momentos[].overlays` (uno por momento) y aparecen en la palabra `cuando`.
+
+| Tipo | Qué muestra | Items |
+|---|---|---|
+| `telefono` | un celular con videos cortos: mini-escenas reales del motor | 1–4: `escenario`, `pose`, `especie`, `texto` |
+| `ventana` | ventana flotante con mini-escenas | 1–3, igual |
+| `interfaz` | app simulada: se escribe, se pulsa y salen resultados | lo escrito, el botón y hasta 3 resultados |
+| `comparacion` | dos tarjetas enfrentadas | 2: `texto`, `icono` |
+| `pasos` | flujo numerado | 2–4: `texto`, `icono` |
+| `grafica` | barras | 2–5: `texto`, `valor` |
+| `chat` | conversación | 2–4: `texto` |
+
+- El personaje se aparta solo: a la izquierda si el overlay es vertical, debajo si es ancho. Los demás rótulos esperan.
+- Cada tipo tiene un tiempo mínimo en pantalla (`OVERLAY_MIN` en `motor3.py`); si no cabe, se omite y queda en el informe.
+- Si la voz habla de videos o de una app y el guion no trae ninguno, el motor añade uno.
+- Uno nuevo: `overlays` en `catalogo.json`, dibujo en `TIPOS` (`Overlays.jsx`) y su mínimo de items en `Traductor.overlay`.
 
 ## Zonas en pantalla (1080×1920)
 
@@ -68,7 +123,7 @@ La cámara mueve el decorado y los personajes. Los elementos y subtítulos no se
 | Alguien duerme, se sienta o teclea sin mueble | se añade cama, asiento o escritorio |
 | Dos personajes en el mismo sitio | uno se mueve al sitio libre |
 | Elemento sin texto ni iconos | se omite |
-| Guion corto, telegráfico o con personajes sin definir | se pide una corrección al LLM (una sola) |
+| Guion fuera de duración, telegráfico, repetitivo, sin cierre hablado o con personajes sin definir | se pide una corrección al LLM (una sola) |
 | Falla la voz | error; nunca un video mudo |
 
 Todo queda anotado en `informe.md`.
@@ -88,6 +143,9 @@ Todo queda anotado en `informe.md`.
   "narracion": "Abre el documento y escribe una sola frase, aunque sea mala.",
   "palabra_clave": "frase", "plano": "medio", "encuadre": "centrado", "movimiento": "acercar", "foco": "leo",
   "personajes": [{ "id": "leo", "posicion": "derecha", "mira": "izquierda", "pose": "sostener", "expresion": "neutro", "sostiene": "papeles" }],
-  "elementos": [{ "tipo": "checklist", "texto": "", "iconos": ["libro", "reloj", "estrella"], "de": "", "zona": "cabeza", "hacia": "", "valor": 1, "color": "verde", "cuando": "frase" }]
+  "elementos": [{ "tipo": "checklist", "texto": "", "iconos": ["libro", "reloj", "estrella"], "de": "", "zona": "cabeza", "hacia": "", "valor": 1, "color": "verde", "cuando": "frase" }],
+  "overlays": [{ "tipo": "comparacion", "titulo": "", "cuando": "sola", "items": [
+    { "texto": "Esperar inspiración", "icono": "reloj", "valor": 0, "escenario": "", "pose": "", "especie": "" },
+    { "texto": "Una frase mala", "icono": "check", "valor": 0, "escenario": "", "pose": "", "especie": "" }] }]
 }
 ```

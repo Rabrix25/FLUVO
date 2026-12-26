@@ -17,7 +17,8 @@
    "prenda": "sueter",
    "color_prenda": "#e0405a",
    "color_pantalon": "#34344f",
-   "color_zapatos": "#2a2233"
+   "color_zapatos": "#2a2233",
+   "voz": "mujer"
   },
   {
    "id": "ana",
@@ -32,7 +33,8 @@
    "prenda": "sueter",
    "color_prenda": "#3fa796",
    "color_pantalon": "#3b3358",
-   "color_zapatos": "#2a2233"
+   "color_zapatos": "#2a2233",
+   "voz": "mujer"
   }
  ],
  "escenas": [
@@ -64,7 +66,8 @@
        "mira": "derecha",
        "pose": "frotar",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -72,7 +75,8 @@
        "mira": "derecha",
        "pose": "de_pie",
        "expresion": "sorprendido",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -89,7 +93,9 @@
        "color": "violeta",
        "cuando": "gato"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     },
     {
      "narracion": "Tampoco pide comida cuando frota su cara contra tu pierna.",
@@ -105,7 +111,8 @@
        "mira": "derecha",
        "pose": "sentado",
        "expresion": "neutro",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -113,7 +120,8 @@
        "mira": "izquierda",
        "pose": "agachado",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -130,7 +138,33 @@
        "color": "violeta",
        "cuando": "comida"
       }
-     ]
+     ],
+     "overlays": [
+      {
+       "tipo": "telefono",
+       "titulo": "",
+       "cuando": "cuando",
+       "items": [
+        {
+         "texto": "Quiere comida",
+         "icono": "",
+         "valor": 0,
+         "escenario": "cocina",
+         "pose": "consumir",
+         "especie": "gato"
+        },
+        {
+         "texto": "¿O quiere otra cosa?",
+         "icono": "",
+         "valor": 0,
+         "escenario": "sala",
+         "pose": "frotar",
+         "especie": "gato"
+        }
+       ]
+      }
+     ],
+     "habla": ""
     }
    ]
   },
@@ -155,7 +189,8 @@
        "mira": "derecha",
        "pose": "de_pie",
        "expresion": "neutro",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -170,7 +205,9 @@
        "color": "amarillo",
        "cuando": "aromaticas"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     },
     {
      "narracion": "las mejillas, el mentón y la frente.",
@@ -186,7 +223,8 @@
        "mira": "derecha",
        "pose": "de_pie",
        "expresion": "neutro",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -201,7 +239,9 @@
        "color": "coral",
        "cuando": "mejillas"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     }
    ]
   },
@@ -233,7 +273,8 @@
        "mira": "derecha",
        "pose": "frotar",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -241,7 +282,8 @@
        "mira": "izquierda",
        "pose": "agachado",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -256,7 +298,9 @@
        "color": "violeta",
        "cuando": "feromonas"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     },
     {
      "narracion": "y que para él significan lugar seguro.",
@@ -272,7 +316,8 @@
        "mira": "derecha",
        "pose": "frotar",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -280,7 +325,8 @@
        "mira": "izquierda",
        "pose": "de_pie",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -295,7 +341,9 @@
        "color": "verde",
        "cuando": "seguro"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     }
    ]
   },
@@ -327,7 +375,8 @@
        "mira": "derecha",
        "pose": "caminar",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -335,10 +384,13 @@
        "mira": "derecha",
        "pose": "caminar",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
-     "elementos": []
+     "elementos": [],
+     "overlays": [],
+     "habla": ""
     },
     {
      "narracion": "te está poniendo su firma. ¿A quién ha marcado más el tuyo?",
@@ -354,7 +406,8 @@
        "mira": "derecha",
        "pose": "sentado",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       },
       {
        "id": "ana",
@@ -362,7 +415,8 @@
        "mira": "izquierda",
        "pose": "agachado",
        "expresion": "feliz",
-       "sostiene": "ninguno"
+       "sostiene": "ninguno",
+       "entra": false
       }
      ],
      "elementos": [
@@ -379,13 +433,15 @@
        "color": "violeta",
        "cuando": "firma"
       }
-     ]
+     ],
+     "overlays": [],
+     "habla": ""
     }
    ]
   }
  ],
  "cierre": {
   "tipo": "pregunta",
-  "pantalla": "¿A quién ha marcado más tu gato?"
+  "frase": "¿A quién ha marcado más el tuyo?"
  }
 }

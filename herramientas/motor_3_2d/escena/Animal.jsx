@@ -33,7 +33,7 @@ export const poseAnimal = (especie, nombre, t) => {
     q.d1y = -Math.max(0, S(t * v + 1.6)) * a * 0.5; q.d2y = -Math.max(0, -S(t * v + 1.6)) * a * 0.5;
     q.t1y = -Math.max(0, -S(t * v + 1.6)) * a * 0.5; q.t2y = -Math.max(0, S(t * v + 1.6)) * a * 0.5;
   };
-  const p = { teclear: "sentado", sostener: "sentado", meditar: "sentado", abrazar: "frotar", celebrar: "saltar", brazos_arriba: "saltar", ejercitar: "saltar", caido: "acostado" }[nombre] ?? nombre;
+  const p = { teclear: "sentado", sostener: "sentado", meditar: "sentado", abrazar: "frotar", celebrar: "saltar", brazos_arriba: "saltar", ejercitar: "saltar", caido: "acostado", saludar: "hablar", invitar: "hablar", aplaudir: "saltar", bailar: "saltar", grabar: "sentado", leer: "sentado", escuchar: "pensar", empujar: "frotar", estirarse: "olfatear", encogerse: "pensar" }[nombre] ?? nombre;
   if (especie === "pajaro" || especie === "pez" || especie === "otro") {
     const vuela = ["caminar", "correr", "saltar"].includes(p);
     if (especie === "pez") { q.alza = 260 + S(t * 2) * 22; q.co = S(t * (vuela ? 14 : 6)) * 24; q.ca = S(t * 2) * 4; }
@@ -81,7 +81,7 @@ const Boca = ({ x, y, abre }) => <><path d={`M${x - 0.15},${y} q0.075,0.11 0.15,
 const Cabeza = ({ especie, f, ap, expr, boca, editorial, t }) => {
   const c = f.piel, o = f.pelo, cl2 = claro(c, 0.55), guino = t % 3.4 > 3.28 ? 0 : 1;
   const ojos = <Ojos xs={[0.08, 0.58]} y={-0.06} ap={ap * guino} expr={expr} editorial={editorial} />;
-  const abre = expr === "hablando" ? boca : 0;
+  const abre = boca;
   if (especie === "gato") return (
     <g>
       <path d="M-0.86,-0.42 L-0.74,-1.36 L-0.12,-0.9 Z" fill={c} /><path d="M-0.72,-0.62 L-0.66,-1.12 L-0.32,-0.86 Z" fill="#f2a3a8" opacity={0.75} />
@@ -171,18 +171,20 @@ const Pez = ({ f, q, expr, boca, editorial, id }) => (
     <path d="M-78,0 L-142,-52 Q-122,0 -142,52 Z" fill={f.pelo} transform={`skewY(${q.co})`} /><path d="M-30,-48 Q0,-104 44,-46 Z" fill={f.pelo} />
     <clipPath id={`pz-${id}`}><path d="M-92,0 C-60,-76 60,-76 104,0 C60,76 -60,76 -92,0 Z" /></clipPath>
     <g clipPath={`url(#pz-${id})`}><rect x={-100} y={-80} width={210} height={160} fill={f.piel} /><ellipse cx={20} cy={52} rx={90} ry={34} fill={claro(f.piel, 0.55)} />{[-44, -4].map((x) => <path key={x} d={`M${x},-80 q18,80 0,160`} stroke={f.pelo} strokeWidth={16} fill="none" />)}</g>
-    <g transform="translate(40,-8) scale(54)"><Ojos xs={[0.42]} y={-0.1} ap={q.ojo} expr={expr} editorial={editorial} r={0.2} /><path d="M0.84,0.3 q-0.12,0.14 -0.28,0.08" stroke="#5b2230" strokeWidth={0.06} fill="none" strokeLinecap="round" />{expr === "hablando" && boca > 0.2 && <ellipse cx={0.92} cy={0.24} rx={0.08} ry={0.1} fill="#5b2230" />}</g>
+    <g transform="translate(40,-8) scale(54)"><Ojos xs={[0.42]} y={-0.1} ap={q.ojo} expr={expr} editorial={editorial} r={0.2} /><path d="M0.84,0.3 q-0.12,0.14 -0.28,0.08" stroke="#5b2230" strokeWidth={0.06} fill="none" strokeLinecap="round" />{boca > 0.2 && <ellipse cx={0.92} cy={0.24} rx={0.08} ry={0.1} fill="#5b2230" />}</g>
     <path d="M0,10 q-14,34 -40,30 q8,-22 10,-40 Z" fill={f.pelo} transform={`rotate(${q.co * 0.6})`} />
   </g>
 );
 export const Animal = (p) => {
+  // los animales tienen menos gestos: cada expresión nueva cae en la más cercana
+  const expr = { risa: "feliz", enamorado: "feliz", picaro: "feliz", asustado: "sorprendido", confundido: "neutro", asqueado: "triste" }[p.expr] ?? p.expr;
   const { f, q, lado, estilo, id } = p, k = medidaAnimal(f.especie).k;
-  const r = { ...p, editorial: estilo === "editorial", id };
+  const r = { ...p, boca: p.habla || expr === "hablando" ? p.boca : 0, expr, editorial: estilo === "editorial", id };
   return (
     <g transform={`scale(${lado * k},${k})`}>
       {f.especie === "pajaro" ? <Pajaro {...r} /> : f.especie === "pez" ? <Pez {...r} /> : f.especie !== "otro" ? <Cuadrupedo {...r} /> : (
         // Sujeto sin dibujo propio: su emoji, grande y animado
-        <g transform={`translate(${q.gx},${-q.alza}) rotate(${q.ca})`}>{f.emoji ? <text y={-92} fontSize={176} textAnchor="middle" dominantBaseline="central" fontFamily={'"Segoe UI Emoji","Noto Color Emoji",sans-serif'} transform={`scale(${-1},1)`}>{f.emoji}</text> : <><ellipse cy={-90} rx={84} ry={88} fill={f.piel} /><g transform="translate(0,-96) scale(80)"><Ojos xs={[0.05, 0.5]} y={-0.1} ap={q.ojo} expr={p.expr} editorial={r.editorial} /></g></>}</g>
+        <g transform={`translate(${q.gx},${-q.alza}) rotate(${q.ca})`}>{f.emoji ? <text y={-92} fontSize={176} textAnchor="middle" dominantBaseline="central" fontFamily={'"Segoe UI Emoji","Noto Color Emoji",sans-serif'} transform={`scale(${-1},1)`}>{f.emoji}</text> : <><ellipse cy={-90} rx={84} ry={88} fill={f.piel} /><g transform="translate(0,-96) scale(80)"><Ojos xs={[0.05, 0.5]} y={-0.1} ap={q.ojo} expr={expr} editorial={r.editorial} /></g></>}</g>
       )}
     </g>
   );

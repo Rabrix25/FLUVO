@@ -37,7 +37,8 @@ herramientas/motor_3_2d/
   contrato.py          esquema JSON, prompt, validación y fallbacks
   catalogo.json        lo único que el LLM puede elegir
   guion_ejemplo.json   guion de prueba, sin LLM
-  escena/              Remotion + SVG: Personaje, Animal, Escenarios, Props, Iconos, Elementos, Subtitulos, Video
+  guion_dialogo.json   prueba de diálogo: 2 personajes, 2 voces y entrada por la puerta
+  escena/              Remotion + SVG: Personaje, Animal, Escenarios, Props, Overlays, Iconos, Elementos, Subtitulos, Video
 ```
 
 ```powershell
@@ -46,8 +47,8 @@ herramientas/motor_3_2d/
 ```
 
 - Una llamada al LLM por video y una de corrección si el guion no cumple. Misma cadena que BlockAnimation.
-- Opciones: `--segundos` (28), `--estilo editorial|comico` (por defecto `editorial`) y `--semilla` (repite la dirección visual).
-- El selector `Estilo:` de la página sale de `variantes` en `motores_video.py` y llega como `variante` en `POST /api/jobs`. Los motores sin variantes no lo muestran.
+- Opciones: `--duracion corto|medio|largo` (20–30, 50–70 y 90–120 s; por defecto `corto`), `--estilo editorial|comico` (por defecto `editorial`) y `--semilla` (repite la dirección visual).
+- Los selectores `Estilo:` y `Duración:` salen de `variantes` y `duraciones` en `motores_video.py` y llegan como `variante` y `duracion` en `POST /api/jobs`. Los motores que no los declaran no los muestran.
 - Comparte solo `narrador/proveedores.py`, la voz, `alinear_voz`, la música y los efectos. Un cambio ahí le afecta.
 - Estilo, zonas seguras y cómo añadir piezas: `docs/MOTOR3_ESTILO.md`.
 

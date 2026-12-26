@@ -52,6 +52,7 @@ class JobState:
     modo_voz: str = "ia"  # "ia" | "propia"
     motor_video: str = motores_video.POR_DEFECTO
     variante: str = ""  # estilo del motor, si tiene varios
+    duracion: str = ""  # duración objetivo, si el motor la admite
     motor_voz: str = "chatterbox"
     voz_ia: str = ""
     tts_perfil: str = ""
@@ -80,6 +81,7 @@ class CreateJobRequest(BaseModel):
     modo_voz: str = "ia"
     motor_video: str = ""  # vacío = FLUVO_MOTOR o exp1
     variante: str = ""  # vacío = la primera del motor
+    duracion: str = ""  # corto | medio | largo; vacío = la primera del motor
     motor_voz: str = ""
     voz_ia: str = ""
     tts_perfil: str = ""
@@ -316,7 +318,7 @@ async def ejecutar_autonomo(job: JobState, motor: motores_video.MotorVideo, pyth
         ).result()
         return True
 
-    cmd = motores_video.comando_autonomo(motor, python_exe, job.tema, trabajo, salida_mp4, job.incluir_render, job.variante)
+    cmd = motores_video.comando_autonomo(motor, python_exe, job.tema, trabajo, salida_mp4, job.incluir_render, job.variante, job.duracion)
     code, log = await asyncio.to_thread(run_por_lineas, cmd, entorno_job(job), al_leer, LIMITE_AUTONOMO)
     if trabajo.is_dir():
         (trabajo / "proceso.log").write_text(log, encoding="utf-8")
@@ -590,6 +592,10 @@ async def crear_job(req: CreateJobRequest) -> dict[str, str]:
     variante = req.variante.strip().lower() if variantes else ""
     if variante and variante not in variantes:
         raise HTTPException(status_code=400, detail=f"Estilo desconocido: {variante}. Usa: {', '.join(variantes)}.")
+    duraciones = [i for i, _ in motores_video.MOTORES[motor_video].duraciones]
+    duracion = req.duracion.strip().lower() if duraciones else ""
+    if duracion and duracion not in duraciones:
+        raise HTTPException(status_code=400, detail=f"Duración desconocida: {duracion}. Usa: {', '.join(duraciones)}.")
     autonomo = bool(motores_video.MOTORES[motor_video].autonomo)
     if autonomo and modo_voz == "propia":
         raise HTTPException(
@@ -637,6 +643,7 @@ async def crear_job(req: CreateJobRequest) -> dict[str, str]:
         modo_voz=modo_voz,
         motor_video=motor_video,
         variante=variante,
+        duracion=duracion,
         motor_voz=motor_voz,
         voz_ia=voz_ia,
         tts_perfil=perfil,

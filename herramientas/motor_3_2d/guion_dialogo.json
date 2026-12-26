@@ -1,0 +1,562 @@
+{
+ "tema": "Diálogo entre un creador frustrado y FLUVO, un generador de videos que está en desarrollo",
+ "titulo": "El que tocó la puerta",
+ "estilo": "comico",
+ "puesta": "duo",
+ "personajes": [
+  {
+   "id": "nico",
+   "nombre": "Nico",
+   "voz": "hombre",
+   "especie": "persona",
+   "emoji": "",
+   "piel": "#e8a87c",
+   "peinado": "rizado",
+   "color_pelo": "#3a241c",
+   "barba": false,
+   "gafas": true,
+   "prenda": "sueter",
+   "color_prenda": "#f2784b",
+   "color_pantalon": "#2f3e6b",
+   "color_zapatos": "#2a2233"
+  },
+  {
+   "id": "fluvo",
+   "nombre": "FLUVO",
+   "voz": "mujer",
+   "insignia": "play",
+   "especie": "persona",
+   "emoji": "",
+   "piel": "#f3c6a5",
+   "peinado": "cola",
+   "color_pelo": "#2b2350",
+   "barba": false,
+   "gafas": false,
+   "prenda": "chaqueta",
+   "color_prenda": "#7c5cf0",
+   "color_pantalon": "#2a2450",
+   "color_zapatos": "#f2f4fb"
+  }
+ ],
+ "escenas": [
+  {
+   "escenario": "dormitorio",
+   "momento_dia": "noche",
+   "luz": "calida",
+   "transicion": "deslizar",
+   "props": [
+    {
+     "tipo": "escritorio",
+     "nombre": "escritorio",
+     "emoji": "",
+     "posicion": "izquierda"
+    },
+    {
+     "tipo": "laptop",
+     "nombre": "laptop",
+     "emoji": "",
+     "posicion": "izquierda"
+    },
+    {
+     "tipo": "lampara_mesa",
+     "nombre": "lampara_mesa",
+     "emoji": "",
+     "posicion": "izquierda"
+    }
+   ],
+   "momentos": [
+    {
+     "habla": "nico",
+     "narracion": "Quiero aprender a hacer videos con IA,",
+     "palabra_clave": "aprender",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "nico",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "teclear",
+       "expresion": "cansado",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "nico",
+     "narracion": "pero nadie me dice cómo",
+     "palabra_clave": "nadie",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "fijo",
+     "foco": "nico",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "agobiado",
+       "expresion": "estresado",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "nico",
+     "narracion": "y los videos que me aparecen me piden comprar absurdos cursos",
+     "palabra_clave": "cursos",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "nico",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "senalar",
+       "expresion": "enojado",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": [
+      {
+       "tipo": "telefono",
+       "titulo": "",
+       "cuando": "videos",
+       "items": [
+        {
+         "texto": "¡Compra mi curso!",
+         "icono": "",
+         "valor": 0,
+         "escenario": "estudio_creador",
+         "pose": "grabar",
+         "especie": "persona"
+        },
+        {
+         "texto": "¡Inscríbete ya!",
+         "icono": "",
+         "valor": 0,
+         "escenario": "escenario",
+         "pose": "saludar",
+         "especie": "persona"
+        },
+        {
+         "texto": "Solo hoy: 997 USD",
+         "icono": "",
+         "valor": 0,
+         "escenario": "oficina",
+         "pose": "invitar",
+         "especie": "persona"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "habla": "nico",
+     "narracion": "que no me puedo permitir.",
+     "palabra_clave": "permitir.",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "nico",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "abatido",
+       "expresion": "triste",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "Yo puedo ayudarte con eso...",
+     "palabra_clave": "ayudarte",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "alejar",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "saludar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": true
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "nico",
+     "narracion": "¿Tú quién eres?",
+     "palabra_clave": "quién",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "nico",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "encogerse",
+       "expresion": "asustado",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "Soy FLUVO, un generador de videos.",
+     "palabra_clave": "FLUVO,",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "invitar",
+       "expresion": "risa",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "Tú me das una idea, la que sea,",
+     "palabra_clave": "idea,",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "fijo",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "pensar",
+       "expresion": "confundido",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "hablar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "y yo la convierto en un video animado, con voz, subtítulos y ejemplos en pantalla.",
+     "palabra_clave": "convierto",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "escuchar",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "invitar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": [
+      {
+       "tipo": "interfaz",
+       "titulo": "FLUVO",
+       "cuando": "convierto",
+       "items": [
+        {
+         "texto": "¿Por qué bostezamos?",
+         "icono": "",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Crear video",
+         "icono": "",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Voz",
+         "icono": "microfono",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Subtítulos",
+         "icono": "mensaje",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Video listo",
+         "icono": "video",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "Sin complicaciones y sin pagar cursos caros.",
+     "palabra_clave": "caros.",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "celebrar",
+       "expresion": "risa",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "encogerse",
+       "expresion": "picaro",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    }
+   ]
+  },
+  {
+   "escenario": "estudio_creador",
+   "momento_dia": "noche",
+   "luz": "neutra",
+   "transicion": "puertas",
+   "props": [],
+   "momentos": [
+    {
+     "habla": "fluvo",
+     "narracion": "Todavía estoy en desarrollo, pero falta muy poco para abrir cupos.",
+     "palabra_clave": "cupos.",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "alejar",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "escuchar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "hablar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "Si quieres ser uno de los primeros en probarlo,",
+     "palabra_clave": "primeros",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "fijo",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "escuchar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "invitar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "deja tu like, comenta y sigue la página para",
+     "palabra_clave": "comenta",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "celebrar",
+       "expresion": "risa",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "sostener",
+       "expresion": "feliz",
+       "sostiene": "corazon",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "fluvo",
+     "narracion": "que te avise el día que abra la puerta.",
+     "palabra_clave": "puerta.",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "fluvo",
+     "personajes": [
+      {
+       "id": "nico",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "aplaudir",
+       "expresion": "risa",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "fluvo",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "saludar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    }
+   ]
+  }
+ ],
+ "cierre": {
+  "tipo": "invitacion",
+  "frase": "Si quieres ser uno de los primeros en probarlo, deja tu like, comenta y sigue la página para que te avise el día que abra la puerta."
+ }
+}

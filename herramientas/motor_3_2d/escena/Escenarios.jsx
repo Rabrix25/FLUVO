@@ -14,12 +14,26 @@ const TONOS = {
     sala: [["#8fd0c5", "#c48a5a", "#f2b84b"], ["#f3cf86", "#a8623f", "#4fa3a5"], ["#f2a59a", "#8f6b5a", "#5d79c9"]],
     oficina: [["#a9c1ee", "#8f7a6c", "#5d79c9"], ["#b9d9b0", "#7b6a58", "#e88a5f"], ["#e6c9a8", "#6d6f86", "#8b7cf6"]],
     cocina: [["#ffe0a3", "#c96f4a", "#6fb7a8"], ["#bfe3e8", "#d9a066", "#ef7f6d"], ["#f6b9b0", "#7f8aa8", "#fff0d6"]],
+    aula: [["#cfe3b4", "#b98a5e", "#f2b84b"], ["#ffd9a0", "#8f7a6c", "#5d79c9"], ["#b8d8ee", "#a9784f", "#ff8f7a"]],
+    gimnasio: [["#8fa2c8", "#4a4f6b", "#ff6b57"], ["#f0a06a", "#5a4f55", "#3f7ff0"], ["#9fc9b4", "#4d5a66", "#ffc93c"]],
+    cafeteria: [["#e2b48a", "#8a5a3c", "#5f9a78"], ["#c9d6b8", "#7d5a44", "#d9714a"], ["#f0c6b4", "#6b4a4a", "#7f93bd"]],
+    tienda: [["#ffe3b8", "#c9b8a8", "#ef7f6d"], ["#c9e6e0", "#b0a89e", "#7c5cf0"], ["#f6cfd6", "#b8b0c4", "#2fb866"]],
+    hospital: [["#d6ecf0", "#b8cdd6", "#4fb0a8"], ["#e6e9f6", "#bcc3da", "#5d8fe0"], ["#e3f1e3", "#bfd0c4", "#ef8f8f"]],
+    estudio_creador: [["#5a4b9a", "#3a3160", "#ff6bb0"], ["#2f5f78", "#2a3f55", "#ffc93c"], ["#7a3f6e", "#42284a", "#5de0d0"]],
+    escenario: [["#8a2f4a", "#7a4b2f", "#ffc93c"], ["#3f3a8a", "#5a3a3a", "#ff8f7a"], ["#2f6b5f", "#6b452c", "#ffe27a"]],
   },
   editorial: {
     dormitorio: [["#8a7bc0", "#5c4a86", "#c98aa8"], ["#6f93a8", "#3f5570", "#e0a880"], ["#c08a86", "#6b4452", "#8fa0d8"]],
     sala: [["#b98fb0", "#6e4f78", "#e0a880"], ["#7fa89c", "#405f5c", "#e3b27a"], ["#d3a37c", "#7a4d40", "#7f93bd"]],
     oficina: [["#7f93bd", "#4f5680", "#a795d6"], ["#a89a8c", "#5a4f55", "#7fb0a8"], ["#8f86b8", "#3f3d66", "#e39a86"]],
     cocina: [["#d9b48a", "#7d5146", "#7fa89c"], ["#8fb0b8", "#4a5f74", "#e8b07e"], ["#b79ac0", "#5f4872", "#f0cfa0"]],
+    aula: [["#8fa88f", "#5f5148", "#e3b27a"], ["#b8a58a", "#564a52", "#7f93bd"], ["#8298b0", "#4c4a60", "#d98f78"]],
+    gimnasio: [["#66718f", "#33364d", "#e07a5f"], ["#8f6f68", "#3d3340", "#7fa8d8"], ["#6a8a82", "#33424a", "#e3b27a"]],
+    cafeteria: [["#a8846c", "#54392f", "#8fb09a"], ["#7f8a72", "#47392f", "#d99a70"], ["#9a7480", "#453040", "#c9b8e0"]],
+    tienda: [["#c4a98f", "#6b5a58", "#c98a78"], ["#8fb0ac", "#54606a", "#a795d6"], ["#b894a4", "#5a4a60", "#8fbf9f"]],
+    hospital: [["#a9c0c8", "#6a7f8c", "#6fb0a8"], ["#b0b6cf", "#666d8c", "#8fa8e0"], ["#abc0b0", "#66786e", "#d99a9a"]],
+    estudio_creador: [["#4a3f80", "#282244", "#c77fb0"], ["#33566a", "#22303f", "#e0b870"], ["#5f3a5a", "#30203a", "#7fc9c0"]],
+    escenario: [["#6b2f46", "#4a3028", "#e3b27a"], ["#38356e", "#3a2a38", "#d98f78"], ["#2f574f", "#443028", "#e0c98a"]],
   },
 };
 const NOCHE = { dia: 0, atardecer: 0.22, noche: 0.5 };
@@ -72,11 +86,12 @@ const Pared = ({ patron, c }) => {
 const Interior = ({ tipo, momento, estilo, id, t, ventana, variante }) => {
   const n = NOCHE[momento];
   const tonos = TONOS[estilo][tipo], [pared, suelo, alfombra] = tonos[variante % tonos.length].map((c) => oscuro(c, n));
-  const patron = tipo === "cocina" ? 5 : Math.floor(variante / 3) % 5, redonda = Math.floor(variante / 5) % 3 === 1, tapete = Math.floor(variante / 2) % 3;
+  const patron = tipo === "cocina" || DECORADO[tipo] ? 5 : Math.floor(variante / 3) % 5, redonda = Math.floor(variante / 5) % 3 === 1, tapete = Math.floor(variante / 2) % 3;
   return (
     <>
       <rect x={X0} y={-300} width={AN} height={ZOCALO + 300} fill={pared} />
       {patron < 5 && <Pared patron={patron} c={pared} />}
+      {DECORADO[tipo] && DECORADO[tipo]({ pared, suelo, acento: alfombra, t, variante, noche: momento === "noche" })}
       {ventana && (redonda ? redondo(XS[ventana], momento, id, t) : <Ventana x={XS[ventana]} momento={momento} id={id} t={t} />)}
       {tipo === "cocina" && (
         <>
@@ -89,10 +104,60 @@ const Interior = ({ tipo, momento, estilo, id, t, ventana, variante }) => {
       <rect x={X0} y={ZOCALO} width={AN} height={H - ZOCALO + 400} fill={suelo} />
       {tipo === "cocina" ? Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${540 + (i - 7.5) * 130},${ZOCALO} L${540 + (i - 7.5) * 420},${H + 400}`} stroke={claro(suelo, 0.18)} strokeWidth={5} opacity={0.7} />) : null}
       {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${X0},${ZOCALO + 44 + i * i * 26 + i * 36} H${X0 + AN}`} stroke={tipo === "cocina" ? claro(suelo, 0.18) : oscuro(suelo, 0.18)} strokeWidth={4 + i} opacity={0.5} />)}
-      {tipo !== "cocina" && tapete === 0 && <><ellipse cx={540} cy={PISO + 22} rx={500} ry={74} fill={alfombra} /><ellipse cx={540} cy={PISO + 22} rx={440} ry={56} fill="none" stroke={claro(alfombra, 0.3)} strokeWidth={6} /></>}
-      {tipo !== "cocina" && tapete === 1 && <><path d={`M130,${PISO - 34} H950 L1040,${PISO + 84} H40 Z`} fill={alfombra} /><path d={`M176,${PISO - 18} H904 L968,${PISO + 66} H112 Z`} fill="none" stroke={claro(alfombra, 0.35)} strokeWidth={7} /></>}
+      {tipo !== "cocina" && !DECORADO[tipo] && tapete === 0 && <><ellipse cx={540} cy={PISO + 22} rx={500} ry={74} fill={alfombra} /><ellipse cx={540} cy={PISO + 22} rx={440} ry={56} fill="none" stroke={claro(alfombra, 0.3)} strokeWidth={6} /></>}
+      {tipo !== "cocina" && !DECORADO[tipo] && tapete === 1 && <><path d={`M130,${PISO - 34} H950 L1040,${PISO + 84} H40 Z`} fill={alfombra} /><path d={`M176,${PISO - 18} H904 L968,${PISO + 66} H112 Z`} fill="none" stroke={claro(alfombra, 0.35)} strokeWidth={7} /></>}
       <rect x={X0} y={ZOCALO - 30} width={AN} height={32} fill={claro(pared, 0.35)} />
     </>
+  );
+};
+// Lo que distingue a cada interior: se pinta sobre la pared, detrás de muebles y personajes
+const DECORADO = {
+  aula: ({ pared, t }) => (
+    <><rect x={150} y={620} width={780} height={400} rx={12} fill="#a8703f" /><rect x={172} y={642} width={736} height={356} fill="#2f6b57" />
+      <path d="M230,720 H470 M230,770 H400 M230,820 H440 M600,900 L680,740 L760,860 L840,700" stroke="#e8f5ee" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.85} /><circle cx={560} cy={760} r={46} fill="none" stroke="#ffe27a" strokeWidth={7} strokeDasharray="290" strokeDashoffset={290 * Math.max(0, 1 - t % 6)} />
+      {[-330, -40, 940, 1230].map((x) => <g key={x}><rect x={x} y={1130} width={210} height={18} rx={6} fill={oscuro(pared, 0.35)} /><path d={`M${x + 20},1148 V1290 M${x + 190},1148 V1290`} stroke={oscuro(pared, 0.35)} strokeWidth={12} /></g>)}</>
+  ),
+  gimnasio: ({ pared, acento }) => (
+    <>{[-360, 40, 440, 840].map((x) => <g key={x}><rect x={x} y={560} width={360} height={560} rx={10} fill={claro(pared, 0.35)} /><path d={`M${x + 60},1080 L${x + 240},600 M${x + 130},1080 L${x + 300},640`} stroke="#fff" strokeWidth={16} opacity={0.28} /></g>)}<rect x={X0} y={1130} width={AN} height={20} fill={acento} />
+      {[-300, 20, 700, 1080].map((x, i) => <g key={x} transform={`translate(${x},1240)`}><rect x={-10} y={26} width={250} height={16} rx={6} fill="#33324a" />{[0, 1, 2].map((k) => <g key={k} transform={`translate(${36 + k * 78},4)`}><rect x={-26} y={-5} width={52} height={10} fill="#8b90a8" /><rect x={-32} y={-20} width={15} height={40} rx={5} fill={(i + k) % 2 ? acento : "#26243d"} /><rect x={17} y={-20} width={15} height={40} rx={5} fill={(i + k) % 2 ? acento : "#26243d"} /></g>)}</g>)}</>
+  ),
+  cafeteria: ({ pared, acento, t }) => (
+    <><rect x={X0} y={1060} width={AN} height={ZOCALO - 1060} fill={oscuro(pared, 0.3)} />{Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${X0 + i * 80},1060 V${ZOCALO}`} stroke={oscuro(pared, 0.42)} strokeWidth={5} />)}<rect x={X0} y={1046} width={AN} height={20} fill={claro(pared, 0.35)} />
+      {[70, 540, 1010].map((x, i) => <g key={x} transform={`rotate(${S(t * 0.9 + i) * 1.4},${x},-100)`}><path d={`M${x},-100 V500`} stroke="#33284a" strokeWidth={6} /><path d={`M${x - 74},570 C${x - 60},500 ${x + 60},500 ${x + 74},570 Z`} fill={acento} /><ellipse cx={x} cy={574} rx={34} ry={14} fill="#ffe9b0" /><circle cx={x} cy={600} r={150} fill="#ffe2a0" opacity={0.14} /></g>)}</>
+  ),
+  tienda: ({ pared, acento, variante }) => (
+    <>{[-380, 20, 420, 820].map((x, i) => <g key={x}><rect x={x} y={640} width={360} height={650} rx={8} fill={claro(pared, 0.3)} />{[0, 1, 2, 3].map((r) => <g key={r}>{Array.from({ length: 6 }, (_, k) => { const q = i * 31 + r * 7 + k + variante; return <rect key={k} x={x + 18 + k * 56} y={776 + r * 148 - 60 - rnd(q) * 34} width={42} height={60 + rnd(q) * 34} rx={rnd(q + 3) > 0.5 ? 16 : 5} fill={["#ef5b5b", "#4a7fe0", "#f5b820", "#5dbb6d", "#8b7cf6", acento][q % 6]} />; })}<rect x={x} y={776 + r * 148} width={360} height={14} fill={oscuro(pared, 0.25)} /></g>)}</g>)}<path d={`M${X0},560 H${X0 + AN} V600 ${Array.from({ length: 18 }, (_, i) => `q-50,60 -104,0`).join(" ")} Z`} fill={acento} /></>
+  ),
+  hospital: ({ pared, acento, t }) => (
+    <><rect x={X0} y={1020} width={AN} height={ZOCALO - 1020} fill={claro(acento, 0.35)} /><rect x={X0} y={1010} width={AN} height={14} fill={acento} />
+      <g transform="translate(200,800)"><rect x={-130} y={-100} width={260} height={190} rx={16} fill="#33405a" /><rect x={-114} y={-84} width={228} height={158} rx={8} fill="#13263a" /><path d="M-110,0 H-50 L-34,-50 L-12,54 L6,-16 L18,0 H110" stroke="#5de0a0" strokeWidth={7} fill="none" strokeDasharray="420" strokeDashoffset={420 - ((t * 260) % 840)} /></g>
+      <path d="M900,420 H1500 M930,420 V1240 M1010,420 V1240 M1090,420 V1240" stroke={oscuro(pared, 0.12)} strokeWidth={10} /><rect x={900} y={426} width={600} height={800} fill={claro(acento, 0.55)} opacity={0.75} /></>
+  ),
+  estudio_creador: ({ pared, acento, t }) => (
+    <>{Array.from({ length: 7 }, (_, i) => Array.from({ length: 4 }, (_, j) => <g key={`${i}${j}`} transform={`translate(${X0 + 40 + i * 260},${420 + j * 210})`}><rect width={180} height={180} rx={10} fill={oscuro(pared, 0.22)} />{[36, 76, 116].map((y) => <path key={y} d={`M16,${y + 14} H164`} stroke={claro(pared, 0.1)} strokeWidth={10} opacity={0.6} />)}</g>))}
+      <path d="M250,600 H830 a40,40 0 0 1 40,40 V900 a40,40 0 0 1 -40,40 H250 a40,40 0 0 1 -40,-40 V640 a40,40 0 0 1 40,-40 Z" fill="none" stroke={acento} strokeWidth={13} opacity={0.75 + S(t * 3) * 0.2} /><path d="M250,600 H830 a40,40 0 0 1 40,40 V900 a40,40 0 0 1 -40,40 H250 a40,40 0 0 1 -40,-40 V640 a40,40 0 0 1 40,-40 Z" fill={acento} fillOpacity={0.07} stroke={acento} strokeWidth={44} opacity={0.2} /></>
+  ),
+  escenario: ({ pared, acento, t }) => (
+    <><rect x={X0} y={-300} width={AN} height={ZOCALO + 300} fill={oscuro(pared, 0.55)} />{[0, 1, 2].map((i) => <path key={i} d="M0,0 L-170,1250 H170 Z" fill={acento} opacity={0.16} transform={`translate(${200 + i * 340},120) rotate(${S(t * 0.9 + i * 2) * 16})`} />)}
+      {[-1, 1].map((d) => <g key={d} transform={`translate(${d < 0 ? -20 : 1100},0) scale(${d},1)`}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${-i * 84 + 60},-300 C${-i * 84 + 130 + S(t + i) * 8},400 ${-i * 84 + 20},900 ${-i * 84 + 90},${ZOCALO} H${-i * 84 - 30} V-300 Z`} fill={i % 2 ? pared : claro(pared, 0.1)} />)}</g>)}<path d={`M${X0},300 H${X0 + AN} V470 ${Array.from({ length: 12 }, () => "q-78,90 -157,0").join(" ")} Z`} fill={claro(pared, 0.06)} /></>
+  ),
+};
+const Playa = ({ momento, t }) => {
+  const n = NOCHE[momento], v = (c) => oscuro(c, n);
+  return (
+    <>{momento === "noche" && <Estrellas n={40} h={760} t={t} />}<Astro momento={momento} x={800} y={640} r={76} />{momento !== "noche" && [0, 1].map((i) => <Nube key={i} x={((i * 820 + t * 13) % (AN + 300)) + X0 - 150} y={520 + i * 100} k={0.8 + i * 0.2} o={0.85} />)}
+      <rect x={X0} y={960} width={AN} height={400} fill={v("#2f9fc8")} />{[0, 1, 2].map((i) => <path key={i} d={`M${X0 - 100 + S(t * 0.9 + i) * 40},${1010 + i * 84} ${Array.from({ length: 12 }, () => "q45,-26 90,0 t90,0").join(" ")}`} stroke="#ffffff" strokeWidth={8} fill="none" opacity={0.5} />)}
+      <path d={`M${X0},${ZOCALO - 30 + S(t) * 8} Q200,${ZOCALO - 90} 640,${ZOCALO - 20} T${X0 + AN},${ZOCALO - 50} V2300 H${X0} Z`} fill={v("#fff3d6")} /><path d={`M${X0},${ZOCALO + 4} Q200,${ZOCALO - 56} 640,${ZOCALO + 14} T${X0 + AN},${ZOCALO - 16} V2300 H${X0} Z`} fill={v("#f0d49a")} />
+      {[-60, 1130].map((x, i) => <g key={x} transform={`translate(${x},${ZOCALO + 30}) scale(${i ? -1 : 1},1)`}><path d="M0,0 C20,-200 50,-380 120,-520" stroke={v("#9a6a3f")} strokeWidth={38} fill="none" strokeLinecap="round" />{[-150, -105, -50, 5, 45].map((a, k) => <path key={a} d="M0,0 C70,-60 170,-50 230,30 C150,-4 70,0 0,0 Z" fill={v(k % 2 ? "#4f9d5d" : "#5fb06c")} transform={`translate(120,-520) rotate(${a + S(t * 1.2 + k) * 3})`} />)}</g>)}</>
+  );
+};
+const Montana = ({ momento, t }) => {
+  const n = NOCHE[momento], v = (c) => oscuro(c, n);
+  return (
+    <>{momento === "noche" && <Estrellas n={60} h={760} t={t} />}<Astro momento={momento} x={240} y={560} r={62} />{[0, 1].map((i) => <Nube key={i} x={((i * 760 + t * 10) % (AN + 300)) + X0 - 150} y={700 + i * 90} k={0.9} o={momento === "noche" ? 0.25 : 0.8} />)}
+      {[[-140, 1.0, "#8f9cc4"], [560, 1.35, "#7a88b5"], [1160, 1.05, "#8f9cc4"]].map(([x, k, c]) => <g key={x} transform={`translate(${x},${ZOCALO}) scale(${k})`}><path d="M-420,0 L-60,-500 L60,-420 L420,0 Z" fill={v(c)} /><path d="M-60,-500 L60,-420 L116,-354 L60,-320 L16,-372 L-40,-300 L-90,-376 L-140,-388 Z" fill={v("#ffffff")} /><path d="M-60,-500 L60,-420 L420,0 H90 Z" fill="#1a1030" opacity={0.13} /></g>)}
+      <rect x={X0} y={ZOCALO - 8} width={AN} height={1100} fill={v("#7fae8c")} /><path d={`M300,2300 Q420,1700 520,${PISO + 60} T560,${ZOCALO} H620 Q640,${PISO} 700,${PISO + 90} T980,2300 Z`} fill={v("#d9c49a")} />
+      {[-240, -90, 930, 1080, 1280].map((x, i) => <g key={x} transform={`translate(${x},${ZOCALO + 26}) scale(${0.85 + rnd(i) * 0.4})`}><rect x={-10} y={-40} width={20} height={44} fill={v("#7d5537")} />{[0, 1, 2].map((k) => <path key={k} d={`M${-84 + k * 18},${-34 - k * 66} L0,${-160 - k * 62} L${84 - k * 18},${-34 - k * 66} Z`} fill={v(k % 2 ? "#3f8f6a" : "#357d5c")} />)}</g>)}</>
   );
 };
 const Colinas = ({ y, c, a, f }) => <path d={`M${X0},${y} ${Array.from({ length: 8 }, (_, i) => `Q${X0 + 118 + i * 236},${y - a * (0.5 + rnd(i + f))} ${X0 + 236 + i * 236},${y}`).join(" ")} V2300 H${X0} Z`} fill={c} />;
@@ -142,7 +207,7 @@ const Abstracto = ({ momento, estilo, t, variante, id }) => {
 // Objeto desenfocado muy cerca de la cámara: da profundidad y cambia la composición
 export const PrimerTermino = ({ tipo, lado, t, noche }) => {
   const c = noche ? "#120c2e" : "#2a2150";
-  const hojas = ["parque", "sala", "dormitorio", "cielo"].includes(tipo);
+  const hojas = ["parque", "sala", "dormitorio", "cielo", "cafeteria", "playa", "montana"].includes(tipo);
   return (
     <g transform={`translate(${lado > 0 ? W + 20 : -20},${H + 20}) scale(${-lado},1)`} fill={c} opacity={0.5}>
       {hojas ? [-6, 18, 42, 68].map((a, i) => <path key={a} d="M0,0 C-70,-150 -56,-330 0,-440 C56,-330 70,-150 0,0 Z" transform={`rotate(${a + S(t * 1.1 + i) * 1.8}) scale(${0.8 + (i % 2) * 0.2})`} />) : tipo === "mar" ? [0, 70, 150].map((x, i) => <path key={x} d={`M${x},0 C${x - 50},-150 ${x + 80 + S(t * 1.4 + i) * 26},-260 ${x + S(t * 1.4 + i) * 36},-${430 - i * 90}`} stroke={c} strokeWidth={48 - i * 8} fill="none" strokeLinecap="round" />) : <path d="M0,0 V-300 C110,-330 170,-240 180,-160 C270,-150 330,-70 340,0 Z" />}
@@ -176,12 +241,13 @@ const Cielo = ({ momento, t }) => (
     <rect x={X0} y={PISO + 110} width={AN} height={900} fill={momento === "noche" ? "#8f83c9" : "#ffffff"} />
   </>
 );
-const FUERA = { calle: Calle, parque: Parque, mar: Mar, espacio: Espacio, cielo: Cielo, abstracto: Abstracto };
-export const INTERIORES = Object.keys(TONOS.comico);
+const FUERA = { calle: Calle, playa: Playa, montana: Montana, parque: Parque, mar: Mar, espacio: Espacio, cielo: Cielo, abstracto: Abstracto };
+// lugares donde cabe una ventana en la pared
+export const INTERIORES = ["dormitorio", "sala", "oficina", "cafeteria", "hospital"];
 export const Escenario = ({ tipo, momento, estilo, id, t, ventana, variante = 0 }) => (
   <>
     <defs><Degradado id={`cielo-${id}`} c={CIELOS[momento]} /><Degradado id="agua" c={momento === "noche" ? ["#123a6b", "#0a1f45"] : ["#5cc8e8", "#1f6fb0"]} /><Degradado id="cosmos" c={["#0d0a2e", "#3b2470"]} /></defs>
-    {["calle", "cielo", "parque"].includes(tipo) && <rect x={X0} y={-300} width={AN} height={H + 700} fill={`url(#cielo-${id})`} />}
+    {["calle", "cielo", "parque", "playa", "montana"].includes(tipo) && <rect x={X0} y={-300} width={AN} height={H + 700} fill={`url(#cielo-${id})`} />}
     {tipo in TONOS.comico ? <Interior {...{ tipo, momento, estilo, id, t, ventana, variante }} /> : React.createElement(FUERA[tipo] ?? Cielo, { momento, estilo, id, t, variante })}
   </>
 );

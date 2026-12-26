@@ -1,0 +1,618 @@
+{
+ "tema": "Diálogo: por qué olvidas a qué ibas al entrar a otro cuarto (efecto puerta). Invita a comentar",
+ "titulo": "La puerta que te borra la memoria",
+ "estilo": "comico",
+ "puesta": "duo",
+ "personajes": [
+  {
+   "id": "tomas",
+   "nombre": "Tomás",
+   "voz": "hombre",
+   "especie": "persona",
+   "emoji": "",
+   "piel": "#d99a6c",
+   "peinado": "corto",
+   "color_pelo": "#2b1d18",
+   "barba": true,
+   "gafas": false,
+   "prenda": "camiseta",
+   "color_prenda": "#f2b632",
+   "color_pantalon": "#35507a",
+   "color_zapatos": "#f4f1ea"
+  },
+  {
+   "id": "vera",
+   "nombre": "Vera",
+   "voz": "mujer",
+   "especie": "persona",
+   "emoji": "",
+   "piel": "#8d5a3b",
+   "peinado": "mono",
+   "color_pelo": "#1d1626",
+   "barba": false,
+   "gafas": true,
+   "prenda": "chaqueta",
+   "color_prenda": "#1fa38f",
+   "color_pantalon": "#3a2f55",
+   "color_zapatos": "#ffffff"
+  }
+ ],
+ "cierre": {
+  "tipo": "invitacion",
+  "frase": "Cuéntame en comentarios qué fue lo último que olvidaste al cruzar una puerta."
+ },
+ "escenas": [
+  {
+   "escenario": "cocina",
+   "momento_dia": "dia",
+   "luz": "calida",
+   "transicion": "deslizar",
+   "props": [],
+   "momentos": [
+    {
+     "habla": "tomas",
+     "narracion": "¿Yo a qué venía a la cocina?",
+     "palabra_clave": "venía",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "fijo",
+     "foco": "tomas",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "neutro",
+       "sostiene": "taza",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "pensar",
+       "expresion": "confundido",
+       "sostiene": "ninguno",
+       "entra": true
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Se te borró al cruzar la puerta.",
+     "palabra_clave": "borró",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "sostener",
+       "expresion": "picaro",
+       "sostiene": "taza",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "tomas",
+     "narracion": "¿La puerta?",
+     "palabra_clave": "puerta?",
+     "plano": "primer_plano",
+     "encuadre": "tercio_izquierdo",
+     "movimiento": "acercar",
+     "foco": "tomas",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "picaro",
+       "sostiene": "taza",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "encogerse",
+       "expresion": "asustado",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Sí. Se llama efecto puerta.",
+     "palabra_clave": "efecto",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "hablar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "sorprendido",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "badge",
+       "texto": "Efecto puerta",
+       "iconos": [],
+       "de": "",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "amarillo",
+       "cuando": "efecto"
+      }
+     ],
+     "overlays": []
+    }
+   ]
+  },
+  {
+   "escenario": "abstracto",
+   "momento_dia": "noche",
+   "luz": "fria",
+   "transicion": "puertas",
+   "props": [],
+   "momentos": [
+    {
+     "habla": "vera",
+     "narracion": "Tu cerebro guarda la vida por episodios,",
+     "palabra_clave": "episodios,",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "hablar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "escuchar",
+       "expresion": "neutro",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": [
+      {
+       "tipo": "pasos",
+       "titulo": "",
+       "cuando": "cerebro",
+       "items": [
+        {
+         "texto": "Sala: voy por agua",
+         "icono": "idea",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Cruzas la puerta",
+         "icono": "rayo",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        },
+        {
+         "texto": "Cocina: ¿qué era?",
+         "icono": "pregunta",
+         "valor": 0,
+         "escenario": "",
+         "pose": "",
+         "especie": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "habla": "vera",
+     "narracion": "y cada cuarto abre uno nuevo.",
+     "palabra_clave": "nuevo.",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "fijo",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "invitar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "pensar",
+       "expresion": "confundido",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Tu idea se quedó en el anterior.",
+     "palabra_clave": "anterior.",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "senalar",
+       "expresion": "picaro",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "triste",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": [
+      {
+       "tipo": "ventana",
+       "titulo": "Episodio anterior",
+       "cuando": "",
+       "items": [
+        {
+         "texto": "Voy por agua",
+         "icono": "",
+         "valor": 0,
+         "escenario": "sala",
+         "pose": "hablar",
+         "especie": "persona"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "habla": "vera",
+     "narracion": "Sobre todo si vas con la cabeza llena.",
+     "palabra_clave": "llena.",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "hablar",
+       "expresion": "neutro",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "agobiado",
+       "expresion": "estresado",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "orbita",
+       "texto": "",
+       "iconos": [
+        "mensaje",
+        "reloj",
+        "telefono",
+        "dinero",
+        "calendario"
+       ],
+       "de": "tomas",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "amarillo",
+       "cuando": "cabeza"
+      }
+     ],
+     "overlays": []
+    }
+   ]
+  },
+  {
+   "escenario": "sala",
+   "momento_dia": "dia",
+   "luz": "calida",
+   "transicion": "zoom",
+   "props": [
+    {
+     "tipo": "cuadro",
+     "nombre": "cuadro",
+     "emoji": "",
+     "posicion": "centro"
+    }
+   ],
+   "momentos": [
+    {
+     "habla": "tomas",
+     "narracion": "¿Y si vuelvo a la sala?",
+     "palabra_clave": "vuelvo",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "tomas",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "escuchar",
+       "expresion": "neutro",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "hablar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Lo probaron: volver no ayudó.",
+     "palabra_clave": "no",
+     "plano": "primer_plano",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "encogerse",
+       "expresion": "picaro",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "triste",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "sello",
+       "texto": "No funcionó",
+       "iconos": [],
+       "de": "",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "coral",
+       "cuando": "ayudó"
+      }
+     ],
+     "overlays": []
+    },
+    {
+     "habla": "tomas",
+     "narracion": "¿Y tú a qué venías?",
+     "palabra_clave": "tú",
+     "plano": "primer_plano",
+     "encuadre": "tercio_izquierdo",
+     "movimiento": "acercar",
+     "foco": "tomas",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "de_pie",
+       "expresion": "neutro",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "hablar",
+       "expresion": "picaro",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Ni idea.",
+     "palabra_clave": "idea.",
+     "plano": "primer_plano",
+     "encuadre": "tercio_derecho",
+     "movimiento": "fijo",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "encogerse",
+       "expresion": "asustado",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "risa",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "Cuéntame en comentarios qué fue",
+     "palabra_clave": "comentarios",
+     "plano": "medio",
+     "encuadre": "centrado",
+     "movimiento": "paneo",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "invitar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "de_pie",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [
+      {
+       "tipo": "icono",
+       "texto": "",
+       "iconos": [
+        "mensaje"
+       ],
+       "de": "vera",
+       "zona": "cabeza",
+       "hacia": "",
+       "valor": 0,
+       "color": "amarillo",
+       "cuando": "comentarios"
+      }
+     ],
+     "overlays": []
+    },
+    {
+     "habla": "vera",
+     "narracion": "lo último que olvidaste al cruzar una puerta.",
+     "palabra_clave": "olvidaste",
+     "plano": "general",
+     "encuadre": "centrado",
+     "movimiento": "acercar",
+     "foco": "vera",
+     "personajes": [
+      {
+       "id": "vera",
+       "posicion": "izquierda",
+       "mira": "derecha",
+       "pose": "saludar",
+       "expresion": "feliz",
+       "sostiene": "ninguno",
+       "entra": false
+      },
+      {
+       "id": "tomas",
+       "posicion": "derecha",
+       "mira": "izquierda",
+       "pose": "pensar",
+       "expresion": "confundido",
+       "sostiene": "ninguno",
+       "entra": false
+      }
+     ],
+     "elementos": [],
+     "overlays": []
+    }
+   ]
+  }
+ ]
+}

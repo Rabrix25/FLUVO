@@ -5,8 +5,8 @@ import { FPS, FUENTE, H, W, anchoTexto, cl, lineas, rebote, rnd, suave, tinta } 
 
 const COL = { violeta: "#7c5cf0", verde: "#2fb866", coral: "#ff6b57", azul: "#3f7ff0", amarillo: "#ffc93c", gris: "#5a5872" };
 export const EN_HUD = { badge: 124, sello: 150, checklist: 158, contador: 172 };
-const Sombra = ({ x, y, w, h, r }) => <rect x={x} y={y + 9} width={w} height={h} rx={r} fill="#1a1030" opacity={0.28} />;
-const Txt = ({ fs, c, children, ...r }) => <text fontFamily={FUENTE} fontWeight={800} fontSize={fs} fill={c} textAnchor="middle" dominantBaseline="central" {...r}>{children}</text>;
+export const Sombra = ({ x, y, w, h, r }) => <rect x={x} y={y + 9} width={w} height={h} rx={r} fill="#1a1030" opacity={0.28} />;
+export const Txt = ({ fs, c, children, ...r }) => <text fontFamily={FUENTE} fontWeight={800} fontSize={fs} fill={c} textAnchor="middle" dominantBaseline="central" {...r}>{children}</text>;
 
 // ---------- barra superior ----------
 const Badge = ({ e }) => {
@@ -84,27 +84,16 @@ const Efecto = ({ e, x, y, k, f, lado, destino }) => {
   });
   if (e.tipo === "aura") return [0, 1, 2].map((i) => { const u = (s * 0.5 + i / 3) % 1; return <ellipse key={i} cx={x} cy={y} rx={(120 + u * 250) * k ** 0.5} ry={(110 + u * 220) * k ** 0.5} fill={c} fillOpacity={0.12 * (1 - u)} stroke={c} strokeWidth={9 * (1 - u) + 1} opacity={(1 - u) * ini} />; });
   if (e.tipo === "ondas") return [0, 1, 2, 3].map((i) => { const u = (s * 0.8 + i / 4) % 1, r = (46 + u * 210) * k ** 0.5; return <path key={i} d={`M${x + lado * r * 0.72},${y - r * 0.7} A${r},${r} 0 0 ${lado > 0 ? 1 : 0} ${x + lado * r * 0.72},${y + r * 0.7}`} stroke={c} strokeWidth={13 - u * 6} fill="none" strokeLinecap="round" opacity={(1 - u) * ini} />; });
+  if (e.tipo === "corazones") return Array.from({ length: 4 }, (_, i) => { // un solo soplo, no una cascada
+    const u = s * 0.5 - i * 0.13;
+    if (u <= 0 || u >= 1) return null;
+    const v = u;
+    return <g key={i} transform={`translate(${x + lado * v * 90 + Math.sin(v * 7 + i * 2) * 46},${y - v * 380}) scale(${(0.34 + rnd(i) * 0.5) * Math.min(1, v * 7)}) rotate(${Math.sin(v * 6 + i) * 16})`} opacity={cl((1 - v) * 2.4)}><Icono tipo="corazon" c={["#ff5d73", "#ff8fa3", "#ffffff"][i % 3]} /></g>;
+  });
   // resalte: círculo que late sobre la zona y etiqueta al lado
   const u = rebote(s * 3), w = e.texto ? anchoTexto(e.texto, 42) + 64 : 0;
   const ex = cl(x + lado * (150 + w / 2), 36 + w / 2, W - 36 - w / 2), ey = y + 150;
-  return <><circle cx={x} cy={y} r={(66 + Math.sin(s * 7) * 7) * u} fill={c} fillOpacity={0.24} stroke="#fff" strokeWidth={9} /><circle cx={x} cy={y} r={(66 + Math.sin(s * 7) * 7) * u + 9} fill="none" stroke={c} strokeWidth={6} />{e.texto && <g opacity={cl(s * 4 - 0.6)}><path d={`M${x + lado * 44},${y + 52} L${ex},${ey - 20}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" /><Sombra x={ex - w / 2} y={ey - 38} w={w} h={76} r={22} /><rect x={ex - w / 2} y={ey - 38} width={w} height={76} rx={22} fill={c} /><Txt fs={42} c={tinta(c)} x={ex} y={ey}>{e.texto}</Txt></g>}</>;
-};
-export const EFECTOS = ["particulas", "rastro", "resalte", "aura", "ondas"];
-
-// ---------- tarjeta final: el video termina en una idea o una pregunta, no en un corte ----------
-export const Cierre = ({ cierre, f, t0 }) => {
-  const s = (f - t0) / FPS;
-  if (s < 0 || !cierre?.pantalla) return null;
-  const ls = lineas(cierre.pantalla, 17), fs = Math.min(74, 800 / Math.max(...ls.map((l) => anchoTexto(l, 1)))), h = ls.length * fs * 1.16 + 90, pregunta = cierre.tipo === "pregunta";
-  return (
-    <g transform={`translate(540,${330 + h / 2}) scale(${rebote(s * 3)})`}>
-      <Sombra x={-470} y={-h / 2} w={940} h={h} r={44} />
-      {pregunta && <path d={`M-250,${h / 2 - 8} l-34,84 l120,-84 z`} fill="#fff" />}
-      <rect x={-470} y={-h / 2} width={940} height={h} rx={44} fill="#fff" />
-      {ls.map((l, i) => <Txt key={i} fs={fs} c="#2a2140" y={(i - (ls.length - 1) / 2) * fs * 1.16}>{l}</Txt>)}
-      {pregunta && <g transform={`translate(150,${h / 2 + 62}) scale(${rebote(s * 3 - 0.9)})`}><rect x={-250} y={-42} width={500} height={84} rx={42} fill="#7c5cf0" /><g transform="translate(-196,0) scale(0.5)"><Icono tipo="mensaje" c="#ffffff" /></g><Txt fs={40} c="#fff" x={24}>Te leo abajo</Txt></g>}
-    </g>
-  );
+  return <><circle cx={x} cy={y} r={(54 + Math.sin(s * 5) * 4) * u} fill={c} fillOpacity={0.12} stroke="#fff" strokeWidth={8} /><circle cx={x} cy={y} r={(54 + Math.sin(s * 5) * 4) * u + 9} fill="none" stroke={c} strokeWidth={6} />{e.texto && <g opacity={cl(s * 4 - 0.6)}><path d={`M${x + lado * 44},${y + 52} L${ex},${ey - 20}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" /><Sombra x={ex - w / 2} y={ey - 38} w={w} h={76} r={22} /><rect x={ex - w / 2} y={ey - 38} width={w} height={76} rx={22} fill={c} /><Txt fs={42} c={tinta(c)} x={ex} y={ey}>{e.texto}</Txt></g>}</>;
 };
 
 export const Pegado = ({ e, x, y, k, f, lado, destino }) => {
@@ -113,7 +102,7 @@ export const Pegado = ({ e, x, y, k, f, lado, destino }) => {
   if (e.tipo === "icono") return e.iconos.slice(0, 3).map((ic, i) => <g key={i} transform={`translate(${x + lado * (150 + i * 20) * k},${y - (50 + i * 100) * k + Math.sin(s * 3 + i) * 9}) scale(${rebote((f - e.t - i * 5) / 9) * 1.15})`}><circle r={62} fill="#fff" /><g transform="scale(0.85)"><Icono tipo={ic} /></g></g>);
   if (e.tipo === "orbita") return e.iconos.map((ic, i) => {
     const a = s * 1.5 + (i * Math.PI * 2) / e.iconos.length;
-    return <g key={i} transform={`translate(${x + Math.cos(a) * 235 * Math.min(1.25, k)},${y + Math.sin(a) * 130 * k}) scale(${rebote((f - e.t - i * 3) / 9) * (0.92 + Math.sin(a) * 0.14)})`}><circle r={56} fill="#fff" /><g transform="scale(0.75)"><Icono tipo={ic} /></g></g>;
+    return <g key={i} transform={`translate(${cl(x + Math.cos(a) * 235 * Math.min(1.25, k), 72, W - 72)},${y + Math.sin(a) * 130 * k}) scale(${rebote((f - e.t - i * 3) / 9) * (0.92 + Math.sin(a) * 0.14)})`}><circle r={56} fill="#fff" /><g transform="scale(0.75)"><Icono tipo={ic} /></g></g>;
   });
   if (e.tipo === "gotas") return Array.from({ length: 5 }, (_, i) => {
     const u = (s * 1.3 + i * 0.2) % 1, d = i % 2 ? 1 : -1;

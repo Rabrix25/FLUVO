@@ -27,6 +27,7 @@ class MotorVideo:
     usa_medios: bool = False  # descarga imágenes de Pixabay antes de la voz
     autonomo: str = ""       # script que hace todo el video (guion, voz y render); server.py solo lo lanza
     variantes: tuple[tuple[str, str], ...] = ()  # (id, nombre) de sus estilos; el primero es el de por defecto
+    duraciones: tuple[tuple[str, str], ...] = ()  # (id, nombre) de sus duraciones; la primera es la de por defecto
     estado: str = "estable"  # estable | experimental | respaldo
 
 
@@ -45,6 +46,7 @@ MOTORES: dict[str, MotorVideo] = {m.id: m for m in (
         id="vector2d", nombre="Vector2D", descripcion="Animación 2D plana sobre cualquier tema, guion de Gemini",
         autonomo="herramientas/motor_3_2d/motor3.py", composicion="Vector2D", estado="experimental",
         variantes=(("editorial", "Editorial (sin rostro)"), ("comico", "Cómico (cara animada)")),
+        duraciones=(("corto", "20–30 s"), ("medio", "50–70 s"), ("largo", "90–120 s")),
     ),
     MotorVideo(
         id="clasico", nombre="Classic", descripcion="Motor clásico con imágenes de Pixabay",
@@ -62,7 +64,8 @@ def por_defecto() -> str:
 def listar() -> list[dict]:
     return [
         {"id": m.id, "nombre": m.nombre, "descripcion": m.descripcion, "estado": m.estado, "autonomo": bool(m.autonomo),
-         "variantes": [{"id": i, "nombre": n} for i, n in m.variantes]}
+         "variantes": [{"id": i, "nombre": n} for i, n in m.variantes],
+         "duraciones": [{"id": i, "nombre": n} for i, n in m.duraciones]}
         for m in MOTORES.values()
     ]
 
@@ -75,11 +78,14 @@ def comando_mezcla(m: MotorVideo, python_exe: str) -> list[str]:
     return cmd
 
 
-def comando_autonomo(m: MotorVideo, python_exe: str, tema: str, trabajo: Path, salida: Path, render: bool, variante: str = "") -> list[str]:
+def comando_autonomo(m: MotorVideo, python_exe: str, tema: str, trabajo: Path, salida: Path, render: bool,
+                     variante: str = "", duracion: str = "") -> list[str]:
     cmd = [python_exe, m.autonomo, "--premisa", tema, "--trabajo", str(trabajo), "--mp4", str(salida),
            "--exigir-voz", "--progreso", "--concurrencia", str(max(1, min(6, (os.cpu_count() or 2) // 2)))]
     if m.variantes:
         cmd += ["--estilo", variante or m.variantes[0][0]]
+    if m.duraciones:
+        cmd += ["--duracion", duracion or m.duraciones[0][0]]
     return cmd if render else [*cmd, "--sin-render"]
 
 
